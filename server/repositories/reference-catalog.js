@@ -7,6 +7,26 @@ export const studioReferences = new Map(
   referenceCatalog.offerings.map(item => [item.key, item])
 );
 
+export function samplePrices(item, index) {
+  const offer = Math.round(item.publishedPriceCentavos * 0.9);
+  const buddy = index % 3 === 2 ? null : Math.round(offer * 0.95);
+  return [item.publishedPriceCentavos, offer, buddy];
+}
+
+async function ensurePracticeSessions(client, item, prices) {
+  // Bumi demonstrates choosing between two fictional dates; other activities
+  // demonstrate the single-slot path. Both variants have no actual cutoff.
+  const count = item.key === 'bumi-mug' ? 2 : 1;
+  for (let variant = 1; variant <= count; variant++) {
+    await client.query(
+      `INSERT INTO slots (service_id, demo_variant, capacity, original_price_centavos, offer_price_centavos, buddy_price_centavos)
+       SELECT s.id, $2, 20, $3, $4, $5 FROM services s WHERE s.reference_key = $1 AND s.active
+       ON CONFLICT DO NOTHING`,
+      [item.key, variant, ...prices],
+    );
+  }
+}
+
 // Add only missing references. Never alter saved booking dates, prices or receipts.
 export async function ensureReferenceCatalog(db) {
   return db.transaction(async client => {
@@ -37,12 +57,14 @@ export async function ensureReferenceCatalog(db) {
       let serviceId = addedServices[0]?.id;
       if (!serviceId) {
         // An existing activity with cleared inventory must remain cleared after restart.
-        // Only roll the sample dates forward when every remaining session has already
-        // started, so a long-lived demo deployment never ends up with an empty catalog.
+        // Only roll the sample dates forward when no remaining session can still be booked
+        // (cutoff passed, paused, cancelled, not running, or sold out), so a long-lived demo deployment never ends up with an empty catalog.
         const { rows: [state] } = await client.query(
           `SELECT s.id, COUNT(sl.id)::int AS total,
-             COUNT(sl.id) FILTER (WHERE sl.starts_at > NOW())::int AS upcoming
-           FROM services s LEFT JOIN slots sl ON sl.service_id = s.id
+             COUNT(sl.id) FILTER (WHERE sl.booking_closes_at > NOW() AND sl.status = 'open' AND sl.runs_as_scheduled
+               AND sl.capacity > COALESCE((SELECT SUM(b.quantity) FROM bookings b
+                 WHERE b.slot_id = sl.id AND b.status = 'confirmed'), 0))::int AS upcoming
+           FROM services s LEFT JOIN slots sl ON sl.service_id = s.id AND sl.starts_at IS NOT NULL
            WHERE s.reference_key = $1 AND s.active
            GROUP BY s.id`,
           [item.key]
@@ -50,8 +72,7 @@ export async function ensureReferenceCatalog(db) {
         if (!state || state.total === 0 || state.upcoming > 0) continue;
         serviceId = state.id;
       }
-      const price = Math.round(item.publishedPriceCentavos * 0.9);
-      const buddy = index % 3 === 2 ? null : Math.round(price * 0.95);
+      const prices = samplePrices(item, index);
       await client.query(
         `WITH base AS (
            SELECT (date_trunc('day',NOW() AT TIME ZONE 'Asia/Manila')+INTERVAL '1 day')
@@ -64,8 +85,14 @@ export async function ensureReferenceCatalog(db) {
          FROM base CROSS JOIN (VALUES(0),(24)) AS days(offset_day)
          ON CONFLICT(service_id,starts_at) DO NOTHING`,
         [serviceId, 10 + index, bookingLeadMinutes,
-          item.publishedPriceCentavos, price, buddy]
+          ...prices]
       );
+    }
+
+    for (const [index, item] of referenceCatalog.offerings.entries()) {
+      if (['laro-mug', 'bumi-mug', 'sip-open'].includes(item.key)) {
+        await ensurePracticeSessions(client, item, samplePrices(item, index));
+      }
     }
 
     // Retire only the four historical fictional fixture activities.

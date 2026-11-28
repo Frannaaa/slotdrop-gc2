@@ -1,194 +1,366 @@
-# SlotDrop | Business Case and Real-Studio Research
+# SlotDrop | Business case, market strategy and GC2 implementation
 
-**Business proposal:** Launch a focused Quezon City catalog of released seats in sessions already scheduled to proceed. Start with beginner-friendly creative workshops and test the consistency of supplier availability before expanding. Young professionals are the primary customer hypothesis, with students as a secondary audience.
+*Group 1 · ITMGT 45.03-YZW · 16 November 2026*
 
-The business model uses publicly sourced studio and activity information alongside simulated seat allocations and prices. No supplier partnership, live inventory allocation or validated customer demand is claimed.
+**Empty slot, better price.** SlotDrop helps someone book a seat in a nearby workshop that is already going ahead, while giving a studio a controlled way to sell capacity it might otherwise leave empty. We originally pitched a general last-minute appointments marketplace in GC1. After the feedback, we narrowed our first market to **short-notice creative workshops near Katipunan and nearby Quezon City**.
 
-## Executive decision summary
+That change matters. A fully booked studio has nothing for a last-minute marketplace to sell; a studio with spare places may still lose money if a discount simply replaces a full-price customer. Our plan therefore starts with **a small, explicitly released allocation**, visible booking cutoffs, a studio-controlled offer price and a test of **incremental contribution**—not a promise that every cancellation is recoverable.
 
-| Business question | SlotDrop GC2 response | Decision implication |
+**Evidence boundary:** The [GC2 prototype](https://slotdrop-gc2-group-zx8j.onrender.com/) uses publicly researched studio names and reference prices, but dates, seats, discounts, reservations and payments are **simulated**. No studio partnership, supplier consent for real inventory, actual customer conversion or profit has been established. This document distinguishes working software from the future commercial pilot.
+
+[Full revised GC1 proposal](reference/gc1-revised-business-proposal.md) · [Original research, links and sensitivity calculations](reference/business-research-appendix.md) · [Two-page GC2 business PDF](SlotDrop_GC2_Summary.pdf) · [Architecture](system.md)
+
+## 1. Business concept brief
+
+| Requirement | SlotDrop's specific answer |
+|---|---|
+| **Name and tagline** | **SlotDrop — “Empty slot, better price.”** The live Home page leads with “A free evening. An open seat.” |
+| **E-commerce category** | Two-sided **booking/experiences marketplace**. Studios release limited inventory in already-confirmed workshops; customers choose, quote and complete an online booking. |
+| **Primary customer** | Proposed **22–35-year-old working adults** who live, study or work around Katipunan, UP Village and Teachers Village, and sometimes decide on weekend or after-work plans within three days. Initial **₱35,000–₱80,000 monthly gross income** is a screening hypothesis—not a measured segment or claim of affordability. |
+| **Customer psychographics** | Values experiences with friends, a convenient process, transparency about inclusions and total prices, and reassurance that a short-notice class can actually be attended. A deal alone is not enough if the location, travel or preparation is impractical. |
+| **Secondary customer** | Students and younger adults in the area. Their budget needs must be tested separately; a ₱2,500+ workshop may not be an accessible impulse purchase. |
+| **Supplier** | Independent studios that regularly run workshops and can point to **real, recurring unfilled seats before preparation cutoff**. Laro Ceramics, Bumi & Ashe, Tahanan, AMT and Sip & Gogh are **research candidates only**, not signed partners. |
+| **Customer problem** | Workshops are scattered across provider pages and social posts. Comparing **the actual session, included materials, remaining seats, deadline and full party price** takes work; a short-notice buyer wants certainty before committing. |
+| **Provider problem** | A seat in a class already going ahead may expire unused, but discounting everyone or marketing an unconfirmed cancellation may cost more than it earns. |
+| **Value proposition** | Customers compare a curated set of **provider-released near-term seats** and book with a saved reference. The studio chooses capacity, cutoff and price. SlotDrop must demonstrate *new revenue*, not merely lower prices. |
+
+**Why workshops first?** A workshop has a clear start time, fixed seats and a recognizable “one more guest” decision. We can model that properly with a real database and six-screen booking flow. The 72-hour window is an operating hypothesis, not proof that customers or studios prefer exactly three days.
+
+## 2. Strategic analysis — our chosen two frameworks
+
+### 2.1 SWOT: what would actually make us change course?
+
+| Lens | Finding | Response we would test |
 |---|---|---|
-| Who is this for? | Young professionals making near-term activity plans around Katipunan and neighboring Quezon City areas; students are a secondary hypothesis | Validate spontaneous demand and willingness to pay before expanding beyond the initial area |
-| Where does supply come from? | A studio explicitly releases a **limited allocation** in a class that is already confirmed to run | The allocation must be ring-fenced and kept accurate, rather than assuming every advertised class has vacancies |
-| What creates revenue? | A modeled **10% platform commission** on a confirmed saved booking, deducted from the provider's proceeds | Revenue is realized per successful transaction, not per listing or page view; this is a proposed fee, not a negotiated contract |
-| What are the two distinguishing features? | **Released-seat availability with a booking cutoff** and **optional two-or-more-person buddy pricing** | The first makes released inventory bookable without overselling; the second may convert incremental attendees, but can also discount customers who would have paid more |
-| What makes a trial worth pursuing? | Genuine studio agreement, separately managed inventory, accurate booking/receipt operations, and positive contribution **after** marginal attendance costs | Pilot only where provider proceeds and operational reliability justify the discount; mock bookings and source research do not demonstrate demand |
+| **Strength** | Clear two-sided need, constrained seats, a transparent final price and server-enforced booking logic. | Start with **one studio and one activity type** instead of an empty citywide marketplace. |
+| **Weakness** | Cold-start supply problem, no direct studio-calendar sync, weak brand trust and a thin commission on small transaction volumes. | Obtain a supplier-approved allocation, reconcile it manually, make the booking policies explicit and measure acquisition/support cost per booking. |
+| **Opportunity** | Some scheduled classes may have spare capacity; a pair discount may encourage an extra person to attend. | Measure unsold seats and test standard vs buddy offers on comparable sessions. |
+| **Threat** | **Ghost slots**, popular studios refusing discounts, deal hunters replacing direct buyers, existing booking platforms and provider no-shows. | Ring-fence inventory, agree a **minimum net provider payout** before launch, pause inaccurate offers and monitor direct + platform sales together. A provider-specific payout floor is **proposed, not yet enforced in GC2**. |
 
-**Decision:** Keep a narrow, reliable released-seat pilot rather than launching a broad generic activity marketplace. Offer the buddy tier selectively, not automatically: the worked scenarios in Section 6 show that higher order quantity alone does not mean higher margins.
+The largest weakness is **not the booking code**. It is whether a studio can release attractive inventory early enough and still earn more after any cannibalization, materials cost and commission.
 
-## 1. Positioning, customer and supply
+### 2.2 Business Model Canvas
 
-Working value proposition: Find an activity near you happening within 72 hours, compare the provider-set price and deadline, and book a released seat. Keep GC1’s “Empty slot, better price.” as the idea, without promising that popular studios always have openings or that every direct price is higher.
+| Block | Proposed model |
+|---|---|
+| **Customers** | QC short-notice experience seekers; potentially price-sensitive groups; studios with observable spare capacity |
+| **Value** | One place to see a bookable near-term seat, full price and cutoff; a controlled incremental sales channel for a provider |
+| **Channels** | Studio referrals, local creator/community posts, neighborhood discovery, and the public SlotDrop web app |
+| **Relationships** | Trustworthy listing details, a saved booking number, clear support/escalation; accounts and refunds are future work |
+| **Revenue** | **10% of confirmed booking value**, deducted from the studio's payout in the simulated model; no ad or subscription revenue assumed |
+| **Key activities** | Studio onboarding, seat reconciliation, offer quality checks, local marketing, booking support, performance measurement |
+| **Key resources** | Supplier agreements, verified availability, transactional database/API, a credible local audience and customer support |
+| **Partners** | Initially one consenting studio; then hosting/database providers and eventually payments, notifications and calendar vendors |
+| **Costs** | Acquisition, onboarding, hosting, customer support, handling errors/refunds, future payment costs and founder time |
 
-Primary recruitment hypothesis: young professionals who live, study or work around Katipunan, UP Village and nearby Quezon City; can pay for an occasional leisure activity; and sometimes decide within three days. Recruit by location, leisure spending and planning behavior rather than assuming an income level. Actual age distribution, income, willingness to pay and frequency remain unmeasured. Students are a secondary segment, not the basis for assuming workshops are affordable.
+**Our business-model assessment:** As a narrow pilot, SlotDrop is feasible to build and test. As a marketplace, it remains **commercially unproven**. Getting both sides to participate and proving that studios earn **incremental**, not cannibalized, revenue is the actual business experiment.
 
-Customer job: choose a feasible activity without comparing several disconnected calendars and discovering the cutoff or materials cost late. Show date/time, branch, duration, included materials, collection requirements, total party price and last booking time before asking for contact details.
+## 3. Competitors: direct, indirect and auxiliary
 
-Provider job: earn incremental proceeds from a small allocation in an already-confirmed class. SlotDrop should complement direct booking. It must not require the studio to create an otherwise unviable class or discount all its remaining inventory.
+We revised the generic “booking giants” comparison from GC1. The point is not to claim SlotDrop invented last-minute bookings; it is to identify **which alternatives already satisfy part of the same job**, and what we would need to do better.
 
-Supply cadence is different from customer frequency. A studio may run classes every weekend while one customer attends pottery monthly or less. Recurring provider schedules can replenish the catalog; they do not prove weekly customer use. Painting or dance may offer other repeat occasions, but cross-category retention is still a hypothesis. Start with suppliers that can identify genuinely recurring spare inventory, not simply the most attractive brands.
+### 3.1 Direct competitors — bookable inventory or excess-capacity platforms
 
-Launch geography is a proposed operating boundary, not a distance search feature. Katipunan/UP Village is the first supplier-search area; Cubao, Scout Tobias and Eastwood are separate QC expansion candidates. The app currently filters stored area names; it does not calculate travel time, geolocation or a radius.
+| Player | Relevant offering | Why users/providers might prefer it | What SlotDrop has to test |
+|---|---|---|---|
+| **[Klook](https://www.klook.com/en-PH/activity/116888-pottery-workshop-wabi-sabi/)** | Discovery and booking of Philippine leisure experiences, including pottery | Established booking flow, distribution and activity catalog | A tighter QC inventory window, exact cutoff and released-seat count that are actually more useful than a broad experience list |
+| **[ClassPass](https://classpass.com/partners/faqs)** | Marketplace for fitness/wellness class and appointment availability, including underused capacity | Established demand, provider integrations and **contractual payout floors** | A straightforward peso price and **standalone workshop booking** without customers needing subscription credits; persuade the studio its incremental payout is competitive |
+| **[Fresha](https://www.fresha.com/pricing)** | Salon and appointment scheduling, with marketplace discovery | Operational tools and an existing way to attract new clients; marketplace fees differ from per-booking fees | In our narrowed workshop niche, avoid competing as a full salon-management system; only an adjacent direct threat from the original broader GC1 scope |
 
-## 2. GC1 traceability and deliberate scope changes
+**The hardest benchmark is ClassPass:** it already markets excess capacity. Its partner information describes minimum payouts and inventory management. We should borrow the discipline of protecting direct demand rather than presenting “we sell empty seats” as a unique breakthrough.
 
-| GC1 anchor | GC2 choice and reason |
-| --- | --- |
-| Proposal p.1: “a wide range of people”; “quick and cheap service” | Narrow to near-term leisure activities and a local supplier search. This makes a small catalog easier to compare; segment fit still needs evidence. |
-| Proposal p.1: “Empty slot, better price.”; p.2: “profit off of cancelled/empty appointment slots.” | Use explicit released-seat allocations and provider-set offer prices. An opening is not a guarantee of attendance or a claim that all popular studios have spare seats. |
-| Proposal p.6: “Displays only upcoming slots that are still available.” | Exclude inactive, paused, unconfirmed-to-run, full and expired sessions. Restrict discovery to starts strictly inside the next 72 hours. |
-| Proposal pp.4–6: provider posting/editing and booking flow | Owner publishes/edits an allocation; customer selects quantity, confirms and saves a receipt. Four entities are providers, services, slots and bookings, rather than separate databases for roles. |
-| Feedback p.1: canvas describes commission and featured placements | Model a 10% commission on the accepted booking amount. Featured placement is deferred; the fee is not partner-approved. |
-| Proposal pp.5–7: accounts, integrations and later search | GC2 uses simulated payment and no login, as permitted by its brief. Basic discovery filters move forward to support the required Browse step. Paid add-ons, dynamic price drops, favorites, refunds and real payment/calendar integrations are deferred. |
-| Proposal wireframe: temporary hold | No five-minute hold is implemented. Selection is a preview; seats and price are checked again when saving. Explain this before submission rather than showing a false countdown. |
+### 3.2 Indirect competitors — ways to solve the outing without SlotDrop
 
-## 3. Discovery structure that matches the build
-
-Classify the activity once, then describe its attributes. services.category is the broad creative/active grouping; services.activity_type is the primary activity: pottery, painting, pilates, dance or other. Technique and inclusions describe the same service without creating duplicate inventory. Each slot is one dated session with one released-seat counter.
-
-Browse activity shortcuts: All, Pottery and Canvas painting. Unsupported or unverified supply does not get an empty shortcut. All is a view, not a stored type. Pilates is supported by the data contract and researched as a possible category, but no bookable Pilates supply is claimed. Crafts/jewelry/printmaking remain research prospects; they are not implemented navigation tabs.
-
-Example: a mug-making session remains pottery even when painting is included. Store handbuilding as its technique and painting/materials/firing as inclusions. A painting search may find it through its attributes; both paths open the same slot ID and consume the same seats. Do not copy the session into a second category.
-
-Implemented discovery contract: search text, broad category, area, date choice, people, primary type, one approved attribute and sort. Date controls cover today, tomorrow and weekend within the 72-hour boundary; the default is all eligible upcoming sessions. Price sorting uses the effective per-person rate for the selected party. There is no price-range slider, map-distance filter or public tag creation.
-
-Approved attribute keys are beginner, handbuilding, wheel-throwing, painting-included and materials-included. These are controlled descriptive filters, not claims such as popular or solo-friendly without evidence. A provider-facing free-tag editor and multi-select tag semantics are future work.
-
-## 4. Customer funnel and measures
-
-| Step / screen | Control and why it fits | Route / intended measure |
-| --- | --- | --- |
-| Discover / Home | A short introduction and up to three eligible featured sessions explain the offer and lead visitors into the session catalog. | GET /api/slots. Future measure: eligible Home visits that open Browse or Detail. |
-| Browse | Cards plus search, date, area, people and activity filters support comparison. Show total party price and per-person rate together. | GET /api/slots with validated filters. Future measure: Browse visits that open a session. |
-| Select / Detail | Show the specific branch, start, deadline, duration, inclusions, preparation and available allocation. A link continues with the same slotId. | GET /api/slots/:id. Future measure: eligible Detail visits reaching Selection. |
-| Select / Selection | Quantity selector and fresh server quote show the rate and full booking amount; no seat is reserved here. | GET /api/pricing/quote. Future measure: valid selections reaching Checkout. |
-| Confirm / Checkout | Labeled fictional contact fields, simulated payment choices and an explicit total acceptance prevent ambiguous submission. | POST /api/bookings. Future measure: valid Checkout attempts saved successfully; count each requestId once. |
-| Save / Confirmation | Fetch by returned booking ID so refresh displays the saved receipt, not a browser-calculated success screen. | GET /api/bookings/:id. Measure from saved confirmed receipts; no event conversion rate is currently collected. |
-| Manage / Owner | Separate forms for releasing/editing seats and tables for saved bookings and five metrics support allocation decisions. | GET /api/owner/catalog, GET /api/bookings, GET /api/metrics; POST/PATCH /api/slots. |
-
-## 5. Rules, enforcement and customer result
-
-| Plain-language rule | Enforcement / persistence | Customer result |
-| --- | --- | --- |
-| Only sell a released allocation in an already-going-ahead session. | listSlots() / server/services/discovery.js; slot status, runs_as_scheduled and service active flag. | Ineligible sessions are excluded from discovery; a public product listing alone cannot make one eligible. |
-| Respect each session’s deadline. | Service default cutoff minutes produces a slot deadline; createOffer()/editOffer() validate it. Slot override is allowed. | Different studios can need different lead times. The default is not a universal minimum. |
-| Only discover sessions starting inside the next 72 hours. | listSlots(); future start and future cutoff required. Offer creation may schedule farther ahead. | A valid future session appears only when it enters the window; exactly 72 hours ahead is outside it. |
-| Standard and buddy prices must be valid provider-set offers. | createOffer()/editOffer(), SQL price constraints; standard < regular, optional buddy < standard. | Invalid or negative offers are refused; buddy is optional. |
-| Buddy means two or more seats in one booking for one session. | The server's shared quote and booking services enforce this; bookings persist pricing_type and the accepted unit price. | Two separate one-person bookings do not combine automatically. Browser totals cannot select their own rate. |
-| Never sell more seats than remain. | Booking transaction must lock the slot and recheck confirmed quantities; editOffer() cannot shrink below already sold seats. | Insufficient seats return 409 without saving. Allocation describes SlotDrop seats, not total room capacity. |
-| Recompute price and fee on the server. | One pricing service, integer centavos; persist quantity, selected unit price, total, commission rate, fee and provider payout. | If the accepted total changes, return 409 PRICE_CHANGED and require fresh acceptance. |
-| Retry one booking, rather than creating another. | Unique request_id plus identical-payload retry contract; conflicting reuse returns 409. | A lost response can be retried using the same key. Save is the reservation point; there is no hold. |
-| Keep old receipts stable when offers change. | Offer edits never update saved booking amounts; receipt is read by ID. | Confirmation reflects the purchased price, not today’s offer. |
-| Pause sales without pretending existing bookings disappeared. | Owner edit controls; confirmed bookings prevent cancelling their session; reopening rechecks eligibility. | Pausing stops new discovery. Customer refunds/rebooking are not implemented. |
-| Return useful HTTP errors. | 400 invalid input, 404 absent session/receipt, 409 stock/price/request conflict, 503 unavailable DB; 201 newly saved booking. | An error must not display a successful receipt. Booking and receipt routes return explicit JSON errors without creating a receipt for a rejected order. |
-
-DB constraints support the rules but do not replace transactional booking checks. Main must receive the reviewed implementations before the team calls the official flow complete. Scope does not include production account security, real card handling or synchronization with a studio’s direct calendar.
-
-## 6. Two revenue features and worked conclusions
-
-Feature A — availability: a released allocation, strict deadline and booking-time stock check make a sellable seat reliable. This supports commission income only when a booking is genuinely incremental. Feature B — tiered pricing: optional buddy pricing encourages a shared booking; the server selects the tier and stores its effect. General discounts alone are not being counted as a third custom feature.
-
-The two features have distinct saved data and server enforcement:
-
-| Revenue feature | Persisted fields | Server enforcement and revenue link |
+| Alternative | Why it is a substitute | Implication |
 |---|---|---|
-| **A. Released-seat availability** | `slots.capacity`, `starts_at`, `booking_closes_at`, `status`, `runs_as_scheduled`; saved `bookings.quantity` | Discovery shows eligible allocations; the booking transaction locks the slot and excludes unavailable, full or expired inventory. A completed booking creates the modeled commission, rather than counting a listing as revenue. |
-| **B. Buddy pricing** | `slots.offer_price_centavos`, optional `buddy_price_centavos`; `bookings.pricing_type`, `unit_price_centavos`, `total_price_centavos`, `platform_fee_centavos` | Shared quote and save services select the buddy tier only for a qualifying two-or-more-seat order, recompute totals on the server, and store the accepted amounts. The commercial effect depends on whether the second customer is incremental. |
+| **Direct studio websites / booking** — [Laro](https://laro-ceramics.com/products/mug-making-class-manila), [Bumi & Ashe](https://bumiandashe.com/products/mug-making-workshop-1), [Tahanan](https://tahananpottery.ph/) | Existing studio relationship, up-to-date classes, occasional friend promotions; the studio keeps the full direct sale | We must supply buyers who would otherwise miss the class. Redirecting a full-price buyer to our discounted link hurts the studio. |
+| **Other social activities** — cafés, cinema, malls and cheaper group plans | Compete for the same after-work or weekend time and leisure spending | Inclusions, convenience and the total cost of going out matter more than the discount percentage alone. |
 
-Classroom model: Laro Ceramics advertises its mug-making + painting activity at ₱3,000. The course sample uses that reference price, a simulated standard offer of ₱2,700, an optional simulated buddy rate of ₱2,565 per person and four sample released seats. These offers are not approved by Laro. Commission is 10% of the accepted amount, deducted from provider proceeds; it is not an extra customer fee. All figures below are before platform operating costs and provider attendance costs.
+### 3.3 Auxiliary discovery services and comparable models
 
-| Booking | Customer total | Platform fee | Provider proceeds |
-| --- | --- | --- | --- |
-| 1 standard seat | ₱2,700 | ₱270 | ₱2,430 |
-| 2 standard seats | ₱5,400 | ₱540 | ₱4,860 |
-| 2 buddy seats | ₱5,130 | ₱513 | ₱4,617 |
+**[Google Maps](https://maps.google.com/)** and social posts on Instagram/Facebook help customers discover studios and are more realistically **acquisition channels or discovery substitutes**, not operators of the same completed checkout. A studio's social page may nevertheless divert a customer directly to its own booking link. **[HotelTonight](https://www.hoteltonight.com/faq)** is a useful **last-minute surplus-inventory benchmark from hotels**, *not a local workshop competitor*; hotel rooms do not share workshops' material costs or preparation deadlines.
 
-The same buddy price has very different economics depending on the customer's alternative:
+**Where we could genuinely differentiate:** localized supply **confirmed by the studio**, truthful seats and cutoffs, a quantity-aware final peso quote, and an agreed payout the studio is willing to accept. We cannot yet claim better prices, real availability or superior conversion against these players. Full source notes are in the [research appendix](reference/business-research-appendix.md).
 
-| Counterfactual without buddy pricing | Change when two customers book buddy instead | Decision |
+## 4. Monetization and unit economics
+
+**Who pays?** We model **a 10% commission charged to the studio from each confirmed booking**, not an extra checkout fee. The amount is rounded per seat in centavos and stored with the booking, so the provider payout and saved receipt can be audited. **Paid placement** was mentioned in the original GC1 canvas but is deferred: selling exposure before we have real demand would be premature.
+
+**Why two revenue-enabling features?** The first is *availability of released seats*—without bookable supply, neither side earns anything. The second is *optional buddy pricing* for two or more people in the same booking, which might increase attendance but can also discount buyers who would have paid full price. The server, not the browser, chooses the tier.
+
+### 4.1 Two revenue-supporting features
+
+Both examples use [the seeded Laro Ceramics mug-making session](../db/seed.sql). Laro listed the class at **₱3,000**. In our demo we released **four seats** at **₱2,700 standard** or **₱2,565 per person** for buddies, with a 10% commission.
+
+| Booking | Customer total | SlotDrop fee | Studio payout before attendance costs |
+|---|---:|---:|---:|
+| One standard seat | ₱2,700 | ₱270 | ₱2,430 |
+| Two standard seats | ₱5,400 | ₱540 | ₱4,860 |
+| Two buddy seats | ₱5,130 | ₱513 | ₱4,617 |
+
+#### Feature A. Released-seat availability
+
+When a studio sells an otherwise empty seat at ₱2,700, SlotDrop earns ₱270 and the studio gets ₱2,430 before the extra cost of serving that guest. If the customer would have paid the studio ₱3,000 directly, the same sale cuts the studio’s proceeds by ₱570 before channel cost differences.
+
+We’d ask the studio to release a few seats once direct bookings slow down, while there’s still time to prepare. We’d use its sales records to pick sessions. In the demo, if a pair books two of four released seats, the next group of three gets a 409 and the booking is declined.
+
+The `slots` table holds the allocation and cutoff. [Discovery](../server/services/discovery.js) lists the active releases. The [booking service](../server/services/bookings.js) locks the slot and counts confirmed seats again before saving.
+
+#### Feature B. Buddy pricing
+
+Two friends pay ₱5,130 together. Whether it’s worth offering depends on who would have booked at the standard price.
+
+| Without the buddy price | Change in customer spend | Change in SlotDrop fee | Change in studio payout |
+|---|---:|---:|---:|
+| Both friends would pay standard, ₱5,400 total | −₱270 | −₱27 | −₱243 |
+| One friend would pay standard, ₱2,700, and the other seat would stay empty | +₱2,430 | +₱243 | +₱2,187 |
+
+For SlotDrop, nine buddy bookings that replace two standard seats cost ₱243 in fees. One buddy booking that adds a second attendee makes that back, so the break-even point is **1 in 10**. At an assumed **₱500** cost for the extra attendee, the studio gains ₱1,687 when a buddy booking adds a guest and loses ₱243 when both would have come anyway. The studio breaks even at **12.6%** (₱243 ÷ [₱243 + ₱1,687]), about 13 in 100.
+
+We’d test the buddy rate on some comparable classes and keep the standard price on the others. We’d count total paid seats across SlotDrop and direct sales, then compare what the studio earned after costs.
+
+The optional rate lives in `slots.buddy_price_centavos`. The server uses the buddy rate for groups of two or more when the rate is set. It rounds the fee per seat in centavos, then multiplies by the number of seats. The [worked-number test](../tests/business-worked-numbers.test.js) checks the saved amounts and the Owner figures.
+
+
+### 4.2 Margin logic, not just gross bookings
+
+A standard ₱2,700 seat yields **₱270** in gross fees and **₱2,430** in studio proceeds *before* materials and attendance costs. At a hypothetical **₱500 incremental studio cost**, that seat adds **₱1,930** if it would otherwise go empty. But if the exact same customer would have paid the published **₱3,000** directly, the studio gives up **₱570** of gross proceeds before channel cost differences.
+
+**The buddy decision changes with the counterfactual:** if two customers would already have paid standard, the studio loses **₱243** in payout. If the discount genuinely adds a second person, its added payout is **₱2,187** and added contribution after the assumed ₱500 cost is **₱1,687**. The modeled break-even share of genuinely incremental buddy bookings is about **12.6%**; our team has not measured that share.
+
+### 4.3 Is 10% enough for SlotDrop?
+
+The example pilot later in this document assumes **28 bookings** producing **₱8,532** in gross fees. That is around **₱305 gross fee per booking**. With **₱50 in support per booking** and **₱6,000 in outreach/operating spend**, the surplus is just **₱1,132** before founder time, taxes, future payment processing, refunds or chargebacks. We could lose money if paid acquisition costs slightly more or if we fail to fill the predicted seats.
+
+**Decision:** keep 10% as a transparent *pilot hypothesis*. Do not announce it as proven optimal, or charge an unapproved supplier rate. We would negotiate a minimum payout with the pilot studio, compare against its direct-price promotions, and revisit the fee if realistic costs show the platform or the studio cannot sustain it.
+
+## 5. From GC1 into the working GC2 platform
+
+The original roadmap had the right core journey: post a slot, discover it, book it, confirm it. GC2 now carries that **Browse → Select → Confirm → Save** sequence through actual server routes and a saved PostgreSQL booking, with Home and Detail before checkout and Owner afterward.
+
+The important improvement is that the business rules are backed by the same saved data from Browse through Owner. A listing is not just a picture or a hardcoded discount. The following tables trace the original idea, its feedback, what the team implemented, and how it is enforced.
+
+### 5.1 What changed between GC1 and GC2
+
+These are the parts of GC1 we carried into the build, along with the decisions we made after feedback.
+
+| From GC1 | What we wrote in GC1 | Where it shows up in GC2 |
 |---|---|---|
-| **Two people would both buy standard seats** (₱5,400 combined) | Customer pays **₱270 less**; platform fee falls **₱27**; provider proceeds fall **₱243** | Do not discount two purchases that were already likely to happen |
-| **Only one person would buy standard and the second seat would be empty** (₱2,700 combined) | Customer booking total rises **₱2,430**; platform fee rises **₱243**; provider proceeds rise **₱2,187** | Buddy can add contribution if the incremental guest costs **less than ₱2,187** to serve and does not displace another buyer |
+| Target market | “a wide range of people who are looking for last-minute appointment availability … people in need of a quick and cheap service that they can book on a last minute basis” (p. 1) | We narrowed this to young professionals near Katipunan and UP Village who make some plans within three days. Browse puts the area, start time and booking deadline on one card. Selection gives the party total before Checkout asks for contact details. Students are a secondary group. |
+| Problem statement | “it can be hard for one to get an appointment soon, especially with popular service providers whose next available date is weeks or months away” (p. 1). For the studio, “a lost appointment is still lost money” (p. 2). | A visitor can check multiple workshops in one Browse list. Owner can release a few seats, set a cutoff or pause sales for a specific session. |
+| Value proposition | “Empty slot, better price.” (p. 1). Providers “profit off of empty slots rather than making no money at all” (p. 2). | Home says “A free evening. An open seat.” The session card gives the price, seats left and booking cutoff. Detail explains what the workshop includes, and Selection quotes the total for the actual group size. |
+| Monetization | The feedback notes that GC1 put “a commission and featured placements” in the canvas without specifying the rate. | We model a 10% commission. [`priceQuote()`](../server/services/pricing.js) calculates it for both the quote and the booking. The booking saves the accepted price, fee and studio payout. Paid placements are deferred. |
+| Core features | Phase 1 listed Auth & Roles, Slot Manager, Marketplace Feed, Simulated Booking and User Schedules (pp. 6–7). | Owner publishes offers, Browse lists them, and Confirmation reads the booking that Checkout saved. |
 
-These comparisons are alternatives, not forecasts. No provider marginal-cost, conversion, or acceptance data was collected. If a second attendee displaces a full-price direct booking, the incremental-revenue argument no longer holds.
+| GC1 feature | GC2 decision |
+|---|---|
+| Slot Manager | “Stores service, date/time, location, original price, discounted price, and availability.” Owner creates a dated offer with prices, a cutoff and released seats. The edit route updates the cutoff, offer prices, capacity and sale status. |
+| Marketplace Feed and search | “Displays only upcoming slots that are still available.” The bookable list follows that rule for dated offers. Browse shows six workshops per page and lists each workshop’s upcoming dates together. It keeps closed dates in the archive. Three undated sample bookings have their own section so the instructor can test after the dated offers expire. |
+| Simulated Booking | “Checks availability, marks the slot as booked, and creates a booking record.” We added Detail after the GC1 feedback, followed by quantity and quote on Selection, simulated payment on Checkout, and a saved receipt on Confirmation. The server checks stock and price when the booking is saved. The five-minute hold from the wireframe was dropped. |
+| User Schedules and Provider Analytics | Owner shows saved bookings and five metrics. Personal schedules and role-specific reports are future work. |
+| Auth & Roles, real payments, integrations and paid placements | Outside the scope of the GC2 demo. |
 
-After the two-seat buddy booking, two of four allocated seats remain. A request for three must fail without adding a booking. So allocation checks protect the promise and avoid collecting commission on an impossible booking. Correct inventory is operational support for revenue, not proof of demand.
+#### The instructor's feedback and what we changed
 
-Money convention: store whole centavos. Fee per seat = round(unit price × commission basis points / 10,000); multiply that rounded fee by quantity. Payout = total − fee. Keep quote, save, schema documentation and examples consistent with this rounding rule.
+| GC1 feedback | What we changed | What we’d check in a pilot |
+|---|---|---|
+| The target buyer was vague, and we had no estimate of vacant seats. | Defined a [proposed QC customer segment](#customer-and-supply) and a three-day discovery window. | Interview customers and ask one studio for four weeks of capacity and sales. |
+| We referred to unnamed “booking giants.” | Compared Klook, ClassPass, studio websites and Fresha in [Competitors](#3-competitors-direct-indirect-and-auxiliary). | Check actual local listings and ask what would make customers and studios switch. |
+| We assumed popular studios would have openings to list. | The app offers only seats a studio has released from a class going ahead. | Confirm recurring spare seats and agree on the allocation with the studio. |
+| Studios may resist discounts, and existing customers may move to cheaper offers. | Owners set prices and can pause sales. The server takes confirmed bookings out of the available allocation. | Agree on a minimum payout and compare total sales across SlotDrop and the studio’s own channels. |
+| Commission, app features and stack needed specifics. | Set a 10% studio-paid fee, saved the accepted price and fee with each receipt, and listed the stack in the README. | Check supplier costs, acquisition costs and terms with a pilot studio. |
+| The data design duplicated roles and the customer journey stopped too early. | Used linked PostgreSQL tables, added Detail and connected Checkout, Confirmation and Owner to the same saved booking. | Work out how customer and studio accounts would fit the existing flow. |
 
-## 7. Owner dashboard: five numbers, five decisions
+### 5.2 Customer journey and conversion measures
 
-| Actual metric | Definition / worked value | Decision and limit |
-| --- | --- | --- |
-| bookingCount | Confirmed transactions, not seats. After one 2-seat buddy booking: 1. | Check saved orders against transactions. A two-person order is not two conversions. |
-| platformRevenueCentavos | Sum of stored confirmed booking fees. Example: ₱513. | Use as gross commission, then compare with acquisition/support costs; it is not profit or gross booking value. |
-| averageOrderValueCentavos | Mean full confirmed booking total. Example: ₱5,130. | Compare single and shared order value before expanding buddy offers; order value alone says nothing about margin. |
-| topSellingService | Most confirmed seats by service. Example: Laro Mug-making + painting, 2 seats. | Consider similar supply only after real bookings; seeded examples do not establish popularity. |
-| nearlyFullSessionCount | Eligible open sessions with 1–25% of released seats remaining; excludes sold-out. Example: 2/4 remain → 0. | Ask a provider whether more allocation is actually available. Do not interpret released allocation as whole-class occupancy. |
+The last column is what we’d measure in a pilot. GC2 records bookings and Owner metrics.
 
-Reconciliation check: add a second booking for one standard seat in the same four-seat session. Expected totals are 2 bookings, ₱783 platform fees, ₱3,915 average order value, 3 seats for the top service and 1 nearly-full session because 1/4 remains. Paused/expired sessions leave the nearly-full set; their saved confirmed receipts still contribute to booking totals. No gross-sales or seats-sold KPI card is currently implemented separately.
+| Stage | Screen | What we put there and why | Endpoint | What we’d measure |
+|---|---|---|---|---|
+| Browse | Home | Up to three bookable offers give someone with a free afternoon a quick sense of what’s available. Practice offers are labeled. “Browse all sessions” opens the full list. | `GET /api/slots` | Home visits that open Browse or Detail ÷ Home visits |
+| Browse | Browse | Each workshop lists its bookable dates with their own price, seats and cutoff. Search accepts studio or activity names, the activity buttons narrow the list, and six workshops per page keep it short. | `GET /api/slots?view=workshops&q=…&type=…&page=…&limit=6` | Browse visits that open a bookable session’s Detail page ÷ Browse visits |
+| Select | Detail | A labelled list puts inclusions, preparation, location and the deadline where a customer can scan them before choosing seats. | `GET /api/slots/:id` | Detail visits that continue to Selection ÷ Detail visits |
+| Select | Selection | A number field lets the customer enter the group size directly. The server returns a new price as it changes, so a pair can see what the buddy rate does to the total. | `GET /api/slots/:id`, `GET /api/pricing/quote` | Selection visits that open Checkout ÷ Selection visits |
+| Confirm | Checkout | Labelled contact fields show which entry needs fixing. A dropdown keeps the two simulated payment options in one place. The checkbox sits next to the quote so the customer can see the exact amount they’re accepting. | `GET /api/slots/:id`, `GET /api/pricing/quote`, `POST /api/bookings` | Confirmed saves ÷ unique submitted request IDs |
+| Save | Confirmation | The page fetches the saved booking by its reference. Refreshing it shows the accepted seat count, price and payment choice again. The reference also lets Owner find the same booking. | `GET /api/bookings/:id` | Saved bookings and average booking value |
 
-## 8. Real-studio evidence register
+The studio uses Owner to edit offers and check sales. The bookings table and five metrics come from `GET /api/bookings` and `GET /api/metrics`.
 
-Official sources were checked on 29–30 October 2026 as stated below. Published products prove that a format and price were advertised; they do not prove future seats, supplier consent, spare capacity or permission to resell. The private course catalog now uses real studio identities and published activity facts with source links. Dates, released seats, cutoffs, offers, payments and reservations remain explicitly simulated; this does not establish a partnership. Historical synthetic records remain unchanged. Branch, date, price type, inclusions and policies must be checked together.
+### 5.3 Rules that make the offer credible
 
-A1 — Laro Ceramics, 219 Katipunan Avenue, Blue Ridge A, QC. Mug making + painting is ₱3,000 for three hours; clay/tools, painting, glazing and firing are described. The product offers QC/BGC branch selection, so do not transfer a BGC date to Katipunan. Collection is approximately three months, not same-day take-home. Wheel throwing at ₱3,200 and the three-hour single-session duration were rechecked on the official product/collection pages on 30 October; dated branch availability remains unverified. Fit: local beginner format and companion occasion. Unknown: exact next eligible date, allocated seats, cutoff, costs and partnership.
+Scheduled offers appear within 72 hours of their start and close at the studio’s cutoff. **Closed sessions** shows up to 16 recently closed offers. The three practice offers start with 20 simulated seats each. They stay bookable as long as the activity is active, sales are open and seats remain, so the instructor can still test the flow after the dated offers expire.
 
-Sources: https://laro-ceramics.com/products/mug-making-class-manila | https://laro-ceramics.com/collections/pottery-classes-laro-ceramics
+| Rule, in the owner’s words | Where it’s enforced | What the customer sees |
+|---|---|---|
+| “Only offer seats we’ve released for a class that’s going ahead.” | `createOffer()` requires the class to be marked as running. `listSlots()` filters for active, open, confirmed sessions with seats left. | Browse shows eligible sessions with their remaining allocation. |
+| “Show the next three days. Close each listing at that studio’s cutoff.” | `listSlots()` and `checkBookable()` check the start and cutoff. `createOffer()` and `editOffer()` validate the deadline. | Dated cards show the deadline. Recent offers that were still listed appear in Closed sessions. An attempt to quote or book after cutoff returns 409. |
+| “Set the regular price above the offer price. The buddy price goes lower if we offer it.” | `createOffer()`, `editOffer()` and the price constraints in [`db/schema.sql`](../db/schema.sql). | The card shows the prices side by side and only shows a buddy price when one is set. |
+| “Give the buddy rate to two or more people in the same booking.” | `priceQuote()` selects the tier. `createBooking()` saves it in `bookings.pricing_type`. | Selection displays “Buddy price applied” for a qualifying group. |
+| “Never book more seats than we’ve set aside.” | `createBooking()` locks the `slots` row, then calls `checkBookable()` before the insert. `editOffer()` guards against lowering capacity below sold seats. | A request for three when only two remain is refused with 409 and creates no booking. |
+| “Ask the customer again if their total changes.” | `createBooking()` recomputes the price with `priceQuote()` and compares it with `expectedTotalCentavos`. | Checkout asks the customer to accept a fresh total after `409 PRICE_CHANGED`. |
+| “A retry should give the customer their original receipt.” | `bookings.request_id` is unique. `createBooking()` replays an identical request and rejects a conflicting reuse. | Checkout keeps the original request if the save result is uncertain. A matching retry returns the same reference. |
+| “A price edit should leave earlier receipts alone.” | Booking rows store the accepted prices, fee and payout. `findReceipt()` reads those values by ID. | Confirmation keeps the original total. |
+| “We can pause new sales for a session with bookings.” | `editOffer()` changes the offer status and refuses cancellation if it has confirmed bookings. | The paused offer leaves Browse. Existing receipts stay available. |
+| “Take 10% out of the studio’s share.” | `COMMISSION_BASIS_POINTS` feeds `priceQuote()`. The accepted rate and amounts are saved with the booking. | The customer pays the quoted total. Owner can see the fee and payout separately. |
 
-A2 — Marz Today, 44 Matimtiman Street, Teachers Village, QC. Beginner stamp carving is advertised from ₱2,500. Booking is by appointment; workshop capacity is up to five, while open events can host up to ten. Do not treat the latter as workshop seats. Fit: local craft prospect. Risk: an appointment made on demand may not be an already-going-ahead session. Kat must establish dated group sessions and their release rules first.
+### 5.4 How the studio uses Owner numbers
 
-Sources: https://shop.marz.today/collections/workshops | https://marz.today/booking/
+Here’s what [`GET /api/metrics`](../server/repositories/owner.js) reports after two bookings in the same four-seat release. A pair takes two buddy seats first, then someone books one standard seat.
 
-A3 — Metals & Gems, White Plains/Katipunan Extension, QC; address retained from 28 October contact research pending recheck. Gem-to-Jewelry is ₱5,000 per person per piece, including silver and stone. The current product description says 2.5–3 hours, while its FAQ says approximately five hours: duration is unresolved. Sold-out labels and cart controls coexist; neither proves a dated opening. Fit: premium craft/cost comparison, not current bookable supply.
+| Owner number | Two buddy seats | Plus one standard seat | What we’d do with it |
+|---|---:|---:|---|
+| Confirmed bookings | 1 | 2 | Few bookings despite steady availability? Check where visitors drop out before asking the studio for more seats. |
+| Platform revenue | ₱513 | ₱783 = ₱513 + ₱270 | Compare fees with what we spent getting and supporting those bookings. Hold paid acquisition if those costs eat up the fee. |
+| Average booking value | ₱5,130 | ₱3,915 = (₱5,130 + ₱2,700) ÷ 2 | More bookings can bring in more fees even when the average falls. Check whether larger groups bring extra attendees before expanding buddy pricing. |
+| Top-selling activity by confirmed seats | Mug-making + painting, 2 | Mug-making + painting, 3 | If mug-making leads across several releases, ask that studio for another release and compare how many of those seats sell. |
+| Nearly full sessions | 0, with 2 of 4 left | 1, with 1 of 4 left | Ask if the studio has another seat it can set aside before cutoff. Increase the allocation only after it confirms. |
 
-Sources: https://www.metalsandgems.com.ph/products/gem-to-jewelry-workshop | https://www.metalsandgems.com.ph/pages/contact-us
+Nearly full counts eligible releases with **at least one and at most 25% of released seats left**. A sold-out session leaves that count. Its confirmed bookings still contribute to the other metrics.
 
-B1 — Bumi & Ashe, Cubao Expo candidate; the site also offers Makati, so confirm the selected branch. Mug making shows ₱2,650 sale / ₱3,200 regular, a two-hour class, painting and firing. The FAQ gives 6–8 weeks for collection. The page’s one-mug description conflicts with FAQ wording about three pieces, so confirm the exact package. Mixed sold-out/cart indicators do not establish availability. The free-form + paint product was rechecked on 30 October at ₱3,200 for three hours. Wheel products remain separate research and are not added to booking samples. Fit: creative supply expansion, with collection and schedule constraints.
+The separate utilization figure shows confirmed seats as a share of currently open releases. It updates when a session crosses its cutoff. Use **Refresh data** to get newer bookings or inventory.
 
-Sources: https://bumiandashe.com/products/mug-making-workshop-1 | https://bumiandashe.com/collections/workshops-1
+## 6. Product architecture, technology and feature roadmap
 
-B2 — Tahanan Pottery, 27 Scout Tobias Street, QC. The official overview lists exploratory wheel at ₱2,500 and Saturday 2–5 PM; handbuilding is listed Sunday 9:30 AM–12:30 PM. These are published schedule patterns, not confirmed inventory for a specific coming weekend. Fit: a recurring supply hypothesis. Check the dated product, cutoff and actual allocation.
+### 6.1 End-to-end architecture
 
-Source: https://tahananpottery.ph/collections/pottery-classes-workshops
+`Browser (Home · Browse · Detail · Selection · Checkout · Confirmation · Owner)
+       ↓ HTTP JSON (fetch)
+Express 5 routes (validate requests and return statuses)
+       ↓
+Services: eligibility · 72-hour window · priceQuote() · createBooking()
+       ↓
+Repositories: parameterized SQL and row-locked transactions
+       ↓
+Neon PostgreSQL: providers → services → slots → bookings
+                          ↘ provider_applications
+       ↑
+Saved receipt read by ID → Confirmation and Owner's metrics`
 
-B3 — Sip & Gogh Eastwood, QC. Keep branch/date/price as a verification task. The earlier official FAQ research directs customers to the branch calendar; no current Eastwood price is asserted here. Fit: a separate painting occasion. Do not reuse another branch’s price or call an old calendar current.
+**Customer interface:** HTML/CSS/JavaScript pages with loading, empty and error states. **Back end:** Node.js 22/Express 5; the server rechecks the chosen slot, quantity, cutoff, tier, customer input and accepted total. **Database:** PostgreSQL 16 in CI, five entity-based tables; dates, offer allocations and saved money snapshots are stored in the database rather than browser storage. **Deployment:** Render with persistent Neon storage, GitHub Actions checks and Postman/Newman evidence; local PGlite for the demo/tests.
 
-Source: https://sipandgogh.com/faqs
+A new booking locks its slot row and recalculates availability and commission **before** inserting one confirmed booking. A repeated identical request ID returns the same receipt; a changed price or insufficient seats produces HTTP 409. The confirmation page fetches the saved booking by ID, and Owner reads the same persisted transactions.
 
-B4 — AMT Ceramics, Tandang Sora, QC. The official FAQ advertises handbuilding and wheel exploratory single sessions at ₱2,900 each, Fridays/Saturdays/Sundays 10 AM–1 PM. The sample catalog includes both three-hour activities. A recurring pattern does not confirm a specific date, spare capacity, inclusions or a cutoff. Source: https://amtceramics.com/pages/faqs .
+**Integrations today:** The app runs with its own APIs and database. GC2 **does not** process real payment cards, sync an actual studio calendar, or provide production authentication. **Phase 2 candidates:** React, authenticated customer/provider roles, PayMongo or Xendit, calendar APIs, notifications and provider verification. They are options, not installed integrations or signed contracts.
 
-B5 — Sip & Gogh Century Mall, Makati, separate from the Eastwood prospect. Its published Open Session on 6 November 2026 is ₱1,400, 6–9 PM. This provides a painting price/duration example; it does not prove a QC offering or an eligible live session. The private sample has simulated dates and is not that official reservation. Source: https://www.sipandgogh.com/branches/century-mall/sessions/12100 .
+[Detailed system diagram/data flow](system.md) · [API route contract](routes.md) · [Database schema](schema.md) · [Technology versions](../README.md#stack)
 
-Core Pilates remains a research-only reference: the published ₱1,150 single-session credit is not a dated class reservation, and the exact class duration/timetable has not been verified. Source: https://corestudio.ph/class-packages .
+### 6.2 Core platform features linked to a business outcome
 
-Policy counterexample — Studio Matisse, San Juan, outside the initial catchment. Its published policy requires reservations at least two days ahead. A 72-hour discovery window and 48-hour deadline leave a theoretical 24-hour sales window; a 72-hour-or-longer deadline leaves none. This illustrates operational fit, not a QC partner or a claim that the provider accepts resale.
+| Feature in GC2 | Customer or provider job | Business implication |
+|---|---|---|
+| Source-backed workshop cards and searchable Browse | Find an activity, studio and eligible dates | Discovery-to-Detail conversion (to measure in a real pilot) |
+| Session Detail and per-workshop cutoff | See materials, place, time and whether booking is still feasible | Fewer failed checkouts and surprises |
+| Party-aware server quote and buddy rate | Know **total** spend for two or more friends | Test added attendance rather than merely discounting |
+| Transactional booking and stable receipt ID | Prevent double sale, stale accepted price and repeated charge requests | Trust, stock integrity and recoverable orders |
+| Owner edit/pause tools and saved-booking metrics | Control released capacity and see actual platform activity | Measure fee revenue, popular sessions and whether to release more seats |
+| Separate **undated practice offers** | Permit the instructor to test after all scheduled samples expire | **Course-only exception**; not an actual commercial 72-hour offer |
 
-Source: https://studiomatisse.myshopify.com/pages/studio-policies
+### 6.3 Two-phase roadmap
 
-Research priority: verify Laro’s next dated QC session and Tahanan’s recurring scheduled supply first; use Marz to test whether appointment-based crafts fit the model at all. Keep Metals & Gems as a higher-cost counterexample until duration and availability are resolved. This priority is our proposed next action, not a supplier ranking validated by bookings.
+| Scope | Feature choice | Reason |
+|---|---|---|
+| **Phase 1 / GC2 (built)** | Home, Browse/filters, Detail, Selection, simulated Checkout, saved Confirmation, offer management, transaction-safe seats, tiered pricing and Owner metrics | Proves the proposed core business action can happen end to end |
+| **Phase 1 / reliability (built)** | Cutoffs, server total validation, idempotent retries, responsive layouts, API tests and proof of persisted receipt | Makes the MVP credible; a “discounted seat” has no value if it cannot be booked reliably |
+| **Phase 2 / Final Project (proposed)** | React frontend, secure customer/provider/admin accounts, real payments, cancellation/refund rules, reconciliation with actual provider calendars, notifications, improved analytics | Needed to support real partners and money, not required to demonstrate GC2 |
+| **Later commercial experiments (not yet built)** | Automated price-drop schedules, customer personalization, paid placements, multi-city supplier growth | Launch only after studying supplier inventory, conversion and unit economics |
 
-## 9. Competitors and the reason to choose SlotDrop
+**Roadmap correction after GC1 feedback:** the original listed customer/provider login in MVP despite the assignment permitting no login, and described a five-minute hold. GC2 deliberately omits both. A quote is **not a reservation**; the confirmed database write is the booking point.
 
-| Alternative | What it already does / implication | SlotDrop’s proposed response |
-| --- | --- | --- |
-| ClassPass Manila | A named local alternative for fitness/wellness discovery. Its partner material describes excess-capacity distribution, pricing/inventory tools and rate protection; these are the platform’s own claims. | Keep the manual GC2 offer much smaller: transparent provider-set cash price, one released allocation, no membership or credit wallet. This is a focus choice, not proven superiority. |
-| Studio-direct sites | Laro, Bumi and Tahanan already publish products, schedules and policies; customers can book without a new marketplace. | Offer comparable near-term details across willing studios. A provider needs incremental customers or simpler distribution to justify a fee. |
-| FunNow | Near-term experience-booking analogy. Philippine coverage was not established in this research. | Do not claim that last-minute booking is novel or present FunNow as a verified Philippine competitor. |
 
-Sources: https://classpass.com/search-index/manila | https://classpass.com/partners/faqs | https://www.events.myfunnow.com/whyfunnow-en . ClassPass is a comparison, not evidence that SlotDrop’s 10% fee, manual inventory or customer segment will work.
 
-## 10. Risks, controls and what remains unknown
+## 7. Pilot plan, realistic economics and decision criteria
 
-| Risk from the business case / feedback | Current control | Remaining commercial gap |
-| --- | --- | --- |
-| Ghost slots / external overselling | Dedicated release allocation, future cutoff, runs-as-scheduled flag, pause controls and a transaction lock for saves. | No external calendar sync. A supplier must ring-fence seats or update allocation reliably; locking our database cannot stop direct-channel sales. |
-| Provider refuses discounts or fee | Provider chooses standard/buddy prices and can pause sales. | No signed partner, cost floor or 10% acceptance evidence. Ask minimum net payout and trial conditions. |
-| Discount cannibalizes full-price demand | Release a limited allocation; buddy optional; work through the two-person counterfactual. | No measured direct-channel displacement or incremental demand. |
-| Deal-only customers / weak repeat use | Clear session value, location and inclusions; avoid promising permanent discounts. | No retention or willingness-to-pay study; pottery need not be weekly. |
-| Thin or unsuitable supply | Small geography; verify recurring, already-confirmed sessions and prep deadlines. | Published workshop catalogs are not a supplier pipeline. If too few eligible sessions exist, revisit geography/window rather than fabricate dates. |
-| Materials/prep or collection mismatch | Display technique, inclusions, preparation and collection notes. | Real-provider data must be verified before a pilot; no real cancellations/refunds or payment handling is implemented. |
+Would a studio earn more by using SlotDrop? We’d start with one pottery studio and track what happens to bookings and payout across its sales channels.
 
-## 11. Studio applications, separate from verified supply
+### Customer and supply
 
-ClassPass separates submission of business information from onboarding a profile; Klook reviews merchant applications before access to listing tools. SlotDrop follows Apply → Review → Set up. The reference catalog has a separate studio profile, a validated application form and database-backed pending-status readback. It records authorization as an attestation, not proof; it does not publish a page, grant account access or verify a partnership. Use sample contacts, keep them private, and retain the same request key after an uncertain save. Public profile ownership and real inventory need later verified onboarding. Sources checked 30 October: https://classpass.com/partners/how-it-works | https://merchant.klook.com/introduction .
+We’d start by interviewing working adults **22–35** near Katipunan, UP Village and Teachers Village who sometimes make plans within three days and would consider a **₱2,500–₱3,000** workshop. A gross monthly income of **₱35,000–₱80,000** is a proposed screening range. We’d interview students separately to learn what fits their budget.
+
+The first thing we’d ask a studio for is four weeks of capacity, attendance and cancellations. We need to know which classes are already confirmed and how many seats are still open before the preparation deadline.
+
+### Studio research
+
+We looked at Laro Ceramics, Marz Today, Metals & Gems, Bumi & Ashe, Tahanan Pottery, Sip & Gogh and AMT Ceramics. Laro is close to our pilot area and listed a **₱3,000** mug-making class. Tahanan listed recurring weekend classes. We’d ask each about its exact branch, next session, preparation lead time and seats it could set aside. [Studio research and sources](reference/business-research-appendix.md#a-studios-and-why-each-might-fit)
+
+### Provider economics and business-model benchmarks
+
+For the modeled costs below, we used Laro’s **₱3,000** listed price and assumed **₱500 per extra guest** for clay, finishing, firing and handling. The studio would need to supply its actual costs.
+
+| One seat | Customer pays | Studio receives after our fee | Studio contribution after assumed ₱500 extra cost |
+|---|---:|---:|---:|
+| Direct at published reference price | ₱3,000 | ₱3,000 | **₱2,500** |
+| SlotDrop standard | ₱2,700 | ₱2,430 | **₱1,930** |
+| SlotDrop buddy, per attendee | ₱2,565 | ₱2,308.50 | **₱1,808.50** |
+
+A ₱2,700 sale adds **₱1,930** before fixed class costs if the chair would have stayed empty. If the same buyer would have booked directly for ₱3,000, the studio earns **₱570 less**.
+
+In a four-week example, the studio releases four seats in each of 16 classes that are already going ahead. If half of those 64 seats sell, and we sell 24 at standard and eight as buddy seats in four pairs, that gives us **32 seats and 28 bookings**.
+
+| Hypothetical four-week outcome | Modeled amount |
+|---|---:|
+| Customer booking value | **₱85,320** |
+| SlotDrop gross commission | **₱8,532** |
+| Studio payout before added-attendee costs | **₱76,788** |
+| Studio added-attendee costs, 32 × ₱500 | **(₱16,000)** |
+| Less hypothetical eight displaced direct buyers × ₱2,500, and ₱2,500 studio coordination | **(₱22,500)** |
+| **Studio incremental contribution versus no SlotDrop** | **₱38,288** |
+| **SlotDrop pilot surplus** after 28 × ₱50 support and ₱6,000 outreach/ops | **₱1,132** |
+
+These figures come from our assumptions about fill, sales mix, direct bookings and operating costs. At the same mix, SlotDrop would need to sell about **27 of 64 released seats** to cover the assumed ₱6,000 budget, after ₱50 of support per booking. Founder labor, taxes, real payment costs and refunds sit outside that calculation. [Detailed math and cost sensitivity](reference/business-research-appendix.md#c-detailed-per-seat-and-pilot-calculations)
+
+ClassPass uses credits and agreed partner payouts. Fresha listed a **20% one-time marketplace fee for new customers**, with a minimum, alongside separate software and payment terms. SlotDrop’s **10% on every booking** could cost a studio more if many customers return. Laro also advertised friend discounts of up to ₱500 per person. We’d compare both the studio payout and what the customer actually pays before picking a pilot offer. [Business-model comparison](reference/business-research-appendix.md#d-competing-marketplace-business-models)
+
+### Pilot and risks
+
+| Step | What we'd verify | Decision |
+|---|---|---|
+| Before launch | Four weeks of studio sales and capacity, actual costs, preparation cutoffs, a minimum net payout and a set-aside allocation. | Proceed if the studio has enough spare seats before cutoff. |
+| Weeks 1–2 | Start with the standard offer. Check SlotDrop bookings against the studio calendar and count direct and SlotDrop attendance together. | Pause the release if the calendars disagree. |
+| Weeks 3–4 | Test the buddy rate on comparable sessions. Track how many extra visitors came, how many would have paid full price and what serving them cost. | Keep it where it improves the studio’s contribution. |
+| End of week 4 | Compare incremental studio earnings and SlotDrop fees with the actual costs of getting and supporting bookings. | Expand if both sides gained. |
+
+Our main risks are listing a seat the studio already sold, asking a studio to discount below its minimum, and moving full-price buyers onto a cheaper offer. For a pilot we’d set aside seats with the studio, agree on a payout floor and compare total sales with the studio’s usual results. Calendar reconciliation would be manual.
+
+### Studio applications
+
+A studio can send an application and look up its pending status. Before publishing a real studio page, we’d verify who submitted it, confirm permission and agree on commercial terms. [Studio application contract](routes.md#studio-research-and-applications)
+
+
+## 8. Wireframes / mockups and where to see the real screens
+
+These four layouts fill the specific gap in the original GC1 mockups: a **service Detail page** and an explicit **admin/vendor view**. They describe intended screen structure; the links show the **current customer and Owner implementation** (not a working administrative permissions system).
+
+| Required screen | Key layout and why | Implemented view |
+|---|---|---|
+| **Home** | Tagline → “Explore workshops” primary action → featured cards with a date, area and seat price. Don't force people to register before seeing supply. | [Home](https://slotdrop-gc2-group-zx8j.onrender.com/) |
+| **Detail** | Photo and studio name → time, location, inclusions, preparation, cutoff, available seats and tier prices → “Choose seats.” A real-time allocation is more useful than a generic marketing page. | [Browse](https://slotdrop-gc2-group-zx8j.onrender.com/browse.html) → open a specific session |
+| **Booking / Checkout** | Selected session + group size + server total → fictional guest fields and simulated payment choice → consent to the amount → saved confirmation. There is **no fake five-minute hold**. | Browse → Detail → Selection → Checkout |
+| **Vendor / future admin** | Offer capacity, time, deadline, status and prices → bookings, platform fees and five metrics. Future admin would add verified accounts, dispute resolution and audit tools; these are **not in GC2**. | [Owner](https://slotdrop-gc2-group-zx8j.onrender.com/owner.html) |
+
+**Wireframe structure (for the revised GC1 text proposal):**
+
+`HOME:     [Brand] [Explore] [For studios] → [Promise] [CTA] → [Featured]
+DETAIL:   [Studio/photo] → [Date·Cutoff·Seats] → [Price/inclusions] → [Choose]
+CHECKOUT: [Chosen activity] → [Quantity·Total] → [Contact·Mock pay] → [Confirm]
+OWNER:    [Offer editor] → [Released inventory] → [Bookings] → [Five metrics]
+ADMIN*:   [Provider verification] → [Disputes] → [Audit] (*Phase 2 only)`
+
+The [revised GC1 proposal](reference/gc1-revised-business-proposal.md#7-wireframes--screen-mockups) contains the fuller four-screen sketches. The original GC1 included marketplace, provider and confirmation wireframes; we do not claim the future admin panel already exists.
+
+## 9. What is demonstrated, what is still unknown
+
+| Demonstrated by the GC2 code and evidence | Must be shown in a real-world test |
+|---|---|
+| JSON discovery from a database; actual server price tiers; save and reload one simulated booking; preserved receipts, stock/cutoff checks and owner metrics | Provider-approved allocation that matches its own calendar; *real* bookings and reconciled attendance |
+| Named studio references and public list prices; simulated allocations and 10% fee math; user-facing quote and receipt | Willingness to release seats, agreed payout floor, actual costs of serving a guest, customer willingness to pay |
+| Technical ability to count confirmed bookings, fees, AOV, top activity and near-full releases | Incremental customer acquisition, conversion, deal cannibalization, refunds, payment failure rate and repeat usage |
+
+**Bottom line:** SlotDrop works as a course MVP. The business only earns the right to expand if an actual studio makes **more incremental contribution**, the platform has **positive net unit economics**, and customers can reliably book a real slot before cutoff. We should be willing to narrow the activity, revisit the fee or stop if any of those tests fails.
+
+### References and audit trail
+
+- **Original GC1:** Group 3's initial “SlotDrop Business Proposal” and instructor's written GC1 feedback were used to correct the missing monetization/stack section, vague buyer profile, unnamed competitors, ghost-slot risk and entity model. They remain **historical source documents**, not rewritten past submissions.
+- [**Revised GC1 proposal, structured to cover the full GC1 brief**](reference/gc1-revised-business-proposal.md)
+- [Studio research, competitor source pages, and detailed four-week pilot assumptions](reference/business-research-appendix.md)
+- [System and trace](system.md) · [Schema](schema.md) · [Routes](routes.md) · [Group challenges and test evidence](challenges.md) · [Measured GC2 baseline](baseline.md)
+- [Two-page GC2 business summary](SlotDrop_GC2_Summary.pdf) — a different deliverable from the larger GC1 proposal.

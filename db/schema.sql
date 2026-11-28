@@ -1,4 +1,4 @@
--- Group assignment: Fran. See docs/ownership-and-execution.md.
+-- Group assignment: Fran. See README.md#team.
 -- Group 1 SlotDrop CP0 contract: fictional recurring leisure sessions.
 -- This is a fresh-schema proposal, not a migration for an existing database.
 -- Money is integer PHP centavos; timestamps use TIMESTAMPTZ.
@@ -33,8 +33,10 @@ CREATE TABLE services (
 CREATE TABLE slots (
  id BIGSERIAL PRIMARY KEY,
  service_id BIGINT NOT NULL REFERENCES services(id),
- starts_at TIMESTAMPTZ NOT NULL,
- booking_closes_at TIMESTAMPTZ NOT NULL,
+ starts_at TIMESTAMPTZ,
+ booking_closes_at TIMESTAMPTZ,
+ -- Stable fictional choice number; no actual date or cutoff is implied.
+ demo_variant SMALLINT,
  -- Only seats allocated to SlotDrop; not the venue's complete class capacity.
  capacity INTEGER NOT NULL CHECK (capacity BETWEEN 1 AND 100),
  original_price_centavos INTEGER NOT NULL CHECK (original_price_centavos BETWEEN 1 AND 100000000),
@@ -45,6 +47,8 @@ CREATE TABLE slots (
  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','paused','cancelled')),
  runs_as_scheduled BOOLEAN NOT NULL DEFAULT TRUE,
  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ CONSTRAINT slots_schedule_pair_check CHECK ((starts_at IS NULL) = (booking_closes_at IS NULL)),
+ CONSTRAINT slots_demo_variant_check CHECK (demo_variant IS NULL OR (starts_at IS NULL AND demo_variant BETWEEN 1 AND 2)),
  CHECK (booking_closes_at < starts_at),
  CHECK (offer_price_centavos < original_price_centavos),
  CHECK (buddy_price_centavos IS NULL OR buddy_price_centavos < offer_price_centavos),
@@ -61,7 +65,7 @@ CREATE TABLE bookings (
  payment_method TEXT NOT NULL CHECK (payment_method IN ('mock_card','pay_on_site')),
  status TEXT NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed','cancelled')),
  -- Immutable receipt fields; later offer edits do not rewrite a saved booking.
- session_starts_at TIMESTAMPTZ NOT NULL,
+ session_starts_at TIMESTAMPTZ,
  original_unit_price_centavos INTEGER NOT NULL CHECK (original_unit_price_centavos BETWEEN 1 AND 100000000),
  offer_unit_price_centavos INTEGER NOT NULL CHECK (offer_unit_price_centavos BETWEEN 1 AND 100000000),
  pricing_type TEXT NOT NULL CHECK (pricing_type IN ('standard','buddy')),
@@ -80,6 +84,7 @@ CREATE TABLE bookings (
 );
 CREATE UNIQUE INDEX providers_reference_key_idx ON providers(reference_key);
 CREATE UNIQUE INDEX services_reference_key_idx ON services(reference_key);
+CREATE UNIQUE INDEX slots_practice_variant_idx ON slots(service_id, demo_variant) WHERE starts_at IS NULL AND demo_variant IS NOT NULL;
 CREATE TABLE provider_applications (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   request_id UUID NOT NULL UNIQUE,
@@ -104,6 +109,20 @@ CREATE TABLE provider_applications (
   CHECK(cardinality(activity_types) BETWEEN 1 AND 5),
   CHECK(activity_types <@ ARRAY['pottery','painting','pilates','dance','other']::TEXT[])
  );
+CREATE TABLE seat_holds (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+ request_id UUID NOT NULL UNIQUE,
+ slot_id BIGINT NOT NULL REFERENCES slots(id),
+ quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 100),
+ expires_at TIMESTAMPTZ NOT NULL,
+ status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','released','converted')),
+ booking_id UUID UNIQUE REFERENCES bookings(id),
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ CHECK (expires_at > created_at),
+ CHECK ((status = 'converted') = (booking_id IS NOT NULL))
+);
+CREATE INDEX idx_active_holds_slot_expiry
+ ON seat_holds(slot_id, expires_at) WHERE status = 'active';
 CREATE INDEX idx_slots_status_start ON slots(status, starts_at);
 CREATE INDEX idx_confirmed_bookings_slot ON bookings(slot_id) WHERE status = 'confirmed';
 COMMIT;

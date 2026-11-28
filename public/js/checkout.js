@@ -1,9 +1,13 @@
-// Group assignment: Kaitlyn. See docs/ownership-and-execution.md.
-import { request, retryLimitedBooking, money, date, positive, pageParameters, notice } from "./customer-common.js";
+// Group assignment: Kaitlyn. See README.md#team.
+import {
+  request, retryLimitedBooking, money, date, positive, pageParameters, notice,
+  hasBookingTotal, isBookingId, isBookingReceipt, practiceChoiceLabel,
+} from "./customer-common.js";
 
 const form = document.querySelector("#checkout"),
   button = document.querySelector("#submit"),
   summary = document.querySelector("#summary"),
+  chosenSession = document.querySelector("#chosenSession"),
   status = document.querySelector("#status"),
   ack = document.querySelector("#acceptPrice"),
   retry = document.querySelector("#retry");
@@ -167,19 +171,35 @@ async function readHold() {
   return hold;
 }
 
+function resetQuote() {
+  quote = null;
+  button.disabled = true;
+  ack.checked = false;
+  ack.disabled = true;
+  summary.textContent = "";
+  document.querySelector("#priceLabel").textContent = "I agree to the booking total.";
+}
+
+function matchesQuote(value) {
+  return hasBookingTotal(value) && value.slotId === slotId && value.quantity === quantity;
+}
+
+function bookingRejected(error) {
+  return (error.status === 400 && error.code === "INVALID_INPUT")
+    || (error.status === 404 && error.code === "SLOT_NOT_FOUND")
+    || (error.status === 409 && ["SLOT_UNAVAILABLE", "REQUEST_KEY_CONFLICT"].includes(error.code))
+    || /^HOLD_/.test(error.code || "");
+}
+
 async function load() {
   if (busy || uncertain || navigating) return;
 
   const current = ++generation;
-  quote = null;
-  button.disabled = true;
-  ack.checked = true;
-  ack.disabled = true;
+  resetQuote();
   retry.disabled = true;
-  summary.textContent = "";
 
   notice(status, "Checking your hold and price…");
-  notice(document.querySelector("#chosenSession"), "Loading session details…");
+  notice(chosenSession, "Loading session details…");
 
   try {
     await readHold();
@@ -193,25 +213,29 @@ async function load() {
     ]);
 
     if (current !== generation) return;
+    if (!matchesQuote(loaded))
+      throw new Error("Could not verify the booking price. Refresh quote to try again.");
 
     notice(
-      document.querySelector("#chosenSession"),
-      slot ? slot.serviceName + " · " + date(slot.startsAt) : "Your held session",
+      chosenSession,
+      slot
+        ? slot.serviceName + " · " + (slot.startsAt === null ? practiceChoiceLabel(slot) : date(slot.startsAt))
+        : "Your held session",
     );
 
     quote = loaded;
     if (loaded.holdExpiresAt) setDeadline(loaded.holdExpiresAt);
-    ack.disabled = false;
     showQuote();
+    ack.disabled = false;
     button.disabled = !canSubmit();
     notice(status, "Review the total and enter fictional details.");
   } catch (error) {
     if (current !== generation) return;
 
-    quote = null;
-    button.disabled = true;
+    notice(chosenSession, "");
     notice(status, error.message, true);
-    notice(document.querySelector("#chosenSession"), error.message, true);
+  } finally {
+    if (current === generation) retry.disabled = false;
   }
 }
 
@@ -268,57 +292,56 @@ form.addEventListener("submit", async (event) => {
       },
     });
 
-    clear();
+    if (!isBookingReceipt(receipt)
+      || receipt.slotId !== slotId
+      || receipt.quantity !== quantity
+      || receipt.totalPriceCentavos !== pending.expectedTotalCentavos
+      || receipt.paymentMethod !== pending.paymentMethod) {
+      throw new Error("Invalid booking response.");
+    }
 
+    // Replace the submitted form so Back cannot restore its locked saving state.
+    location.replace("/confirmation.html?id=" + encodeURIComponent(receipt.id));
     navigating = true;
     if (timer) clearInterval(timer);
-    lockDetails(true);
-    ack.disabled = true;
-    retry.disabled = true;
-    button.disabled = true;
-
-    location.replace(
-      "/confirmation.html?id=" + encodeURIComponent(receipt.id),
-    );
+    clear();
   } catch (error) {
-    if (error.code === "PRICE_CHANGED") {
+    if (error.status === 409 && error.code === "PRICE_CHANGED") {
       clear();
-      quote = error.quote;
-      if (quote && quote.holdExpiresAt) setDeadline(quote.holdExpiresAt);
-      showQuote();
-      ack.checked = false;
       uncertain = false;
-
-      notice(
-        status,
-        "The price changed. Review and accept the new total before submitting again.",
-        true,
-      );
-    } else if (error.uncertain || error.status >= 500) {
+      resetQuote();
+      if (matchesQuote(error.quote)) {
+        quote = error.quote;
+        if (quote.holdExpiresAt) setDeadline(quote.holdExpiresAt);
+        showQuote();
+        notice(status, "The price changed. Review and accept the new total before submitting again.", true);
+      } else {
+        notice(status, "The price changed. Refresh quote to see the current total.", true);
+      }
+    } else if (bookingRejected(error) || (!uncertain && error.status === 429 && error.code === "RATE_LIMITED")) {
+      clear();
+      uncertain = false;
+      const holdRejected = /^HOLD_/.test(error.code || "");
+      if (holdRejected) holdDead = true;
+      if (holdRejected || ["SLOT_UNAVAILABLE", "SLOT_NOT_FOUND"].includes(error.code)) resetQuote();
+      notice(status, error.message, true);
+    } else {
       uncertain = true;
 
       notice(
         status,
-        "Could not confirm the result. Your details are locked so Retry booking sends the same request safely.",
+        error.status === 429
+          ? "Booking traffic is high. Wait a moment, then use Retry booking to check your original request."
+          : "Could not confirm the result. Your details are locked so Retry booking sends the same request safely.",
         true,
       );
-    } else {
-      clear();
-      uncertain = false;
-
-      if (/^HOLD_/.test(error.code || "") || error.code === "SLOT_UNAVAILABLE") {
-        quote = null;
-        holdDead = true;
-      }
-
-      notice(status, error.message, true);
     }
   } finally {
     busy = false;
 
     if (!navigating) {
       lockDetails(uncertain);
-      ack.disabled = uncertain;
+      ack.disabled = uncertain || !quote;
       retry.disabled = uncertain;
 
       button.textContent = uncertain
@@ -390,13 +413,10 @@ try {
 
     request("/api/slots/" + slotId)
       .then((slot) => {
-        notice(
-          document.querySelector("#chosenSession"),
-          slot.serviceName + " · " + date(slot.startsAt),
-        );
+        notice(chosenSession, slot.serviceName + " · " + (slot.startsAt === null ? practiceChoiceLabel(slot) : date(slot.startsAt)));
       })
       .catch(() =>
-        notice(document.querySelector("#chosenSession"), "Your held session"),
+        notice(chosenSession, "Your held session"),
       );
   } else {
     clear();
@@ -408,11 +428,7 @@ try {
   ack.disabled = true;
   retry.disabled = true;
 
-  notice(
-    document.querySelector("#chosenSession"),
-    "No valid session selected.",
-    true,
-  );
+  notice(chosenSession, "");
 }
 
 function validPending(value) {
@@ -423,8 +439,7 @@ function validPending(value) {
     value.slotId === slotId &&
     value.quantity === quantity &&
     value.holdId === holdId &&
-    typeof value.requestId === "string" &&
-    /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value.requestId) &&
+    isBookingId(value.requestId) &&
     typeof value.customerName === "string" &&
     value.customerName.trim().length >= 1 &&
     value.customerName.length <= 100 &&
