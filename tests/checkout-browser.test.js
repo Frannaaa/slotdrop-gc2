@@ -56,7 +56,7 @@ test('successful checkout stays locked while confirmation navigation is pending'
     new URL('../public/js/checkout.js', import.meta.url),
     'utf8'
   ))
-    .replace(/^import[^\n]*\r?\n/m, '')
+    .replace(/^import\s*\{[\s\S]*?\}\s*from\s*['"][^'"]+['"];?\r?\n/m, '')
     .replace(
       /\ntry\s*\{\s*const params = pageParameters[\s\S]*$/,
       ''
@@ -97,7 +97,7 @@ test('successful checkout stays locked while confirmation navigation is pending'
 
     location: {
       search: '?slotId=1&quantity=1',
-      assign() {
+      replace() {
         navigationStarted = true;
       },
     },
@@ -109,6 +109,7 @@ test('successful checkout stays locked while confirmation navigation is pending'
       const body = JSON.parse(options.body);
       assert.equal(body.requestId, '12345678-1234-1234-1234-123456789abc');
       assert.equal(body.expectedTotalCentavos, 1000);
+      assert.equal(body.holdId, 'hold-1');
       return context.request(path, options);
     },
 
@@ -118,11 +119,11 @@ test('successful checkout stays locked while confirmation navigation is pending'
 
         if (sent.length === 1) {
           return new Promise(resolve => {
-            finishRequest = () => resolve({ id: 42 });
+            finishRequest = () => resolve({ id: 42, slotId: 1, quantity: 1, totalPriceCentavos: 1000, paymentMethod: 'mock_card' });
           });
         }
 
-        return { id: 43 };
+        return { id: 43, slotId: 1, quantity: 1, totalPriceCentavos: 1000, paymentMethod: 'mock_card' };
       }
 
       throw new Error('Unexpected request: ' + path);
@@ -131,6 +132,10 @@ test('successful checkout stays locked while confirmation navigation is pending'
     money: value => String(value),
     date: value => String(value),
     positive: value => Number(value),
+    hasBookingTotal: () => true,
+    isBookingId: () => true,
+    isBookingReceipt: () => true,
+    practiceChoiceLabel: () => '',
 
     pageParameters: () =>
       new URLSearchParams('slotId=1&quantity=1'),
@@ -144,6 +149,7 @@ test('successful checkout stays locked while confirmation navigation is pending'
     source + `
       slotId = 1;
       quantity = 1;
+      holdId = 'hold-1';
       storageKey = 'test';
       quote = {
         unitPriceCentavos: 1000,
