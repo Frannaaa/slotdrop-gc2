@@ -8,15 +8,25 @@ const form = document.querySelector("#checkout"),
   ack = document.querySelector("#acceptPrice"),
   retry = document.querySelector("#retry");
 
+const HOLD_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const DEAD_HOLD_STATUSES = new Set(["expired", "released", "cancelled", "canceled", "converted", "booked", "consumed"]);
+
 let slotId,
   quantity,
+  holdId,
   quote,
   pending = null,
   busy = false,
   uncertain = false,
   navigating = false,
+  holdDead = false,
   storageKey,
-  generation = 0;
+  generation = 0,
+  holdExpiresAt = null,
+  expiresMs = null,
+  skew = 0,
+  timer = null,
+  lastHoldText = "";
 
 function lockDetails(locked) {
   for (const name of ["customerName", "customerEmail", "paymentMethod"])
@@ -46,25 +56,139 @@ function showQuote() {
     `I agree to the simulated booking total of ${money(quote.totalPriceCentavos)}.`;
 }
 
+function holdLine() {
+  let el = document.querySelector("#holdStatus");
+  if (!el) {
+    el = document.createElement("p");
+    el.id = "holdStatus";
+    el.setAttribute("role", "status");
+    summary.after(el);
+  }
+  return el;
+}
+
+function showHold(text, isError = false) {
+  if (text === lastHoldText) return;
+  lastHoldText = text;
+  notice(holdLine(), text, isError);
+}
+
+function holdLapsed() {
+  return expiresMs !== null && Date.now() + skew >= expiresMs;
+}
+
+function canSubmit() {
+  return !busy && !navigating && !!quote && ack.checked &&
+    (uncertain || (!holdDead && !holdLapsed()));
+}
+
+function clock(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+function tick() {
+  if (expiresMs === null || navigating) return;
+  const left = expiresMs - (Date.now() + skew);
+
+  if (left > 0) {
+    showHold(`Held for you until ${date(holdExpiresAt)} · ${clock(left)} left.`);
+    return;
+  }
+
+  if (pending || uncertain) {
+    showHold(
+      "The hold deadline has passed. Retry booking sends your original request so the server can confirm whether it was saved.",
+      true,
+    );
+    return;
+  }
+
+  showHold("This hold has expired. Choose a session again.", true);
+  if (!busy) {
+    button.disabled = true;
+    ack.disabled = true;
+  }
+}
+
+function setDeadline(expiresAtIso, serverNowIso) {
+  const expires = Date.parse(expiresAtIso);
+  if (Number.isNaN(expires)) return false;
+
+  holdExpiresAt = expiresAtIso;
+  expiresMs = expires;
+
+  if (serverNowIso !== undefined) {
+    const serverMs = Date.parse(serverNowIso);
+    if (!Number.isNaN(serverMs)) skew = serverMs - Date.now();
+  }
+
+  lastHoldText = "";
+  if (!timer) timer = setInterval(tick, 1000);
+  tick();
+  return true;
+}
+
+async function readHold() {
+  const received = Date.now();
+  const hold = await request("/api/holds/" + encodeURIComponent(holdId));
+
+  if (
+    (hold.id !== undefined && String(hold.id) !== holdId) ||
+    String(hold.slotId) !== String(slotId) ||
+    Number(hold.quantity) !== quantity
+  )
+    throw new Error("This hold does not match the selected session. Choose your session again.");
+
+  const expires = Date.parse(hold.expiresAt);
+  const serverMs = Date.parse(hold.serverNow);
+  if (Number.isNaN(expires) || Number.isNaN(serverMs))
+    throw new Error("Could not read the hold deadline. Please refresh.");
+
+  holdExpiresAt = hold.expiresAt;
+  expiresMs = expires;
+  skew = serverMs - received;
+  lastHoldText = "";
+  if (!timer) timer = setInterval(tick, 1000);
+
+  const state = String(hold.status || "").toLowerCase();
+  if (DEAD_HOLD_STATUSES.has(state) || expires <= serverMs) {
+    holdDead = true;
+    tick();
+    throw new Error(
+      state === "converted" || state === "booked" || state === "consumed"
+        ? "This hold was already used for a booking."
+        : "This hold has expired. Choose a session again.",
+    );
+  }
+
+  holdDead = false;
+  tick();
+  return hold;
+}
+
 async function load() {
   if (busy || uncertain || navigating) return;
 
   const current = ++generation;
   quote = null;
-  button.disabled = false;
+  button.disabled = true;
   ack.checked = true;
   ack.disabled = true;
-  retry.disabled=true;
+  retry.disabled = true;
   summary.textContent = "";
 
-  notice(status, "Checking session and price…");
+  notice(status, "Checking your hold and price…");
   notice(document.querySelector("#chosenSession"), "Loading session details…");
 
   try {
+    await readHold();
+    if (current !== generation) return;
+
     const [slot, loaded] = await Promise.all([
-      request("/api/slots/" + slotId),
+      request("/api/slots/" + slotId).catch(() => null),
       request(
-        "/api/pricing/quote?" + new URLSearchParams({ slotId, quantity }),
+        "/api/pricing/quote?" + new URLSearchParams({ slotId, quantity, holdId }),
       ),
     ]);
 
@@ -72,36 +196,33 @@ async function load() {
 
     notice(
       document.querySelector("#chosenSession"),
-      slot.serviceName + " · " + date(slot.startsAt),
+      slot ? slot.serviceName + " · " + date(slot.startsAt) : "Your held session",
     );
 
     quote = loaded;
+    if (loaded.holdExpiresAt) setDeadline(loaded.holdExpiresAt);
     ack.disabled = false;
     showQuote();
+    button.disabled = !canSubmit();
     notice(status, "Review the total and enter fictional details.");
   } catch (error) {
     if (current !== generation) return;
 
     quote = null;
+    button.disabled = true;
     notice(status, error.message, true);
     notice(document.querySelector("#chosenSession"), error.message, true);
   }
 }
 
 ack.addEventListener("change", () => {
-  button.disabled = busy || navigating || !quote || !ack.checked;
+  button.disabled = !canSubmit();
 });
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (
-    busy ||
-    navigating ||
-    !quote ||
-    !ack.checked ||
-    !form.reportValidity()
-  ) return;
+  if (!canSubmit() || !form.reportValidity()) return;
 
   if (!pending) {
     const data = new FormData(form);
@@ -110,6 +231,7 @@ form.addEventListener("submit", async (event) => {
       requestId: crypto.randomUUID(),
       slotId,
       quantity,
+      holdId,
       customerName: String(data.get("customerName")).trim(),
       customerEmail: String(data.get("customerEmail")).trim(),
       paymentMethod: data.get("paymentMethod"),
@@ -138,7 +260,6 @@ form.addEventListener("submit", async (event) => {
   try {
     const receipt = await retryLimitedBooking("/api/bookings", {
       method: "POST",
-      // Persisted before send: 429 retry reuses this exact request ID and body.
       body: JSON.stringify(pending),
     }, {
       maxRetries: 1,
@@ -149,20 +270,21 @@ form.addEventListener("submit", async (event) => {
 
     clear();
 
-    // Keep checkout locked while confirmation navigation is pending.
     navigating = true;
+    if (timer) clearInterval(timer);
     lockDetails(true);
     ack.disabled = true;
     retry.disabled = true;
     button.disabled = true;
 
-    location.assign(
+    location.replace(
       "/confirmation.html?id=" + encodeURIComponent(receipt.id),
     );
   } catch (error) {
     if (error.code === "PRICE_CHANGED") {
       clear();
       quote = error.quote;
+      if (quote && quote.holdExpiresAt) setDeadline(quote.holdExpiresAt);
       showQuote();
       ack.checked = false;
       uncertain = false;
@@ -184,14 +306,16 @@ form.addEventListener("submit", async (event) => {
       clear();
       uncertain = false;
 
-      if (error.code === "SLOT_UNAVAILABLE") quote = null;
+      if (/^HOLD_/.test(error.code || "") || error.code === "SLOT_UNAVAILABLE") {
+        quote = null;
+        holdDead = true;
+      }
 
       notice(status, error.message, true);
     }
   } finally {
     busy = false;
 
-    // Never unlock checkout after a successful booking.
     if (!navigating) {
       lockDetails(uncertain);
       ack.disabled = uncertain;
@@ -201,7 +325,8 @@ form.addEventListener("submit", async (event) => {
         ? "Retry booking"
         : "Confirm simulated booking";
 
-      button.disabled = !quote || !ack.checked;
+      button.disabled = !canSubmit();
+      tick();
     }
   }
 });
@@ -209,11 +334,20 @@ form.addEventListener("submit", async (event) => {
 retry.addEventListener("click", load);
 
 try {
-  const params = pageParameters(location.search, ["slotId", "quantity"]);
+  const params = pageParameters(location.search, [
+    "slotId",
+    "quantity",
+    "holdId",
+    "expiresAt",
+    "serverNow",
+  ]);
 
   slotId = positive(params.get("slotId"));
   quantity = positive(params.get("quantity"), 100);
-  storageKey = `slotdrop-pending-${slotId}-${quantity}`;
+  holdId = params.get("holdId");
+  if (!HOLD_ID.test(holdId || "")) throw new Error("Open checkout from a held session.");
+
+  storageKey = `slotdrop-pending-hold-${holdId}`;
 
   let saved;
 
@@ -247,6 +381,13 @@ try {
       "An earlier request needs confirmation. Retry uses the same request ID.",
     );
 
+    readHold().catch((error) =>
+      showHold(
+        `${error.message} Retry booking still sends your original request so the server can confirm it.`,
+        true,
+      ),
+    );
+
     request("/api/slots/" + slotId)
       .then((slot) => {
         notice(
@@ -254,12 +395,8 @@ try {
           slot.serviceName + " · " + date(slot.startsAt),
         );
       })
-      .catch((error) =>
-        notice(
-          document.querySelector("#chosenSession"),
-          error.message,
-          true,
-        ),
+      .catch(() =>
+        notice(document.querySelector("#chosenSession"), "Your held session"),
       );
   } else {
     clear();
@@ -285,6 +422,7 @@ function validPending(value) {
     !Array.isArray(value) &&
     value.slotId === slotId &&
     value.quantity === quantity &&
+    value.holdId === holdId &&
     typeof value.requestId === "string" &&
     /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value.requestId) &&
     typeof value.customerName === "string" &&
