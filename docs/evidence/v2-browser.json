@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-27T06:58:05.417Z",
-  "sourceCommit": "9cb05bb98d04ab96bdcfa0bd3a7e3513c27995eb",
+  "checkedAt": "2026-11-30T14:14:13.273Z",
+  "sourceCommit": "local working copy",
   "environment": "Actual Chromium pages and HTTP routes; disposable PGlite fixture, never deployed data",
   "checks": [
     {
@@ -27,8 +27,9 @@
     {
       "name": "Rapid duplicate Confirm saves exactly one booking",
       "status": "passed",
-      "receiptId": "7d32c7a6-3ef5-43cb-ae25-231bf01afa04",
-      "bookingPosts": 1
+      "receiptId": "8555826d-30e0-4bf7-ac44-7a7a948739c4",
+      "bookingPosts": 1,
+      "bookedSeatIncrement": 1
     },
     {
       "name": "Back after a saved booking returns to usable Selection",
@@ -38,7 +39,7 @@
     {
       "name": "Confirmation refresh reads the saved ID without a new save",
       "status": "passed",
-      "receiptId": "7d32c7a6-3ef5-43cb-ae25-231bf01afa04",
+      "receiptId": "8555826d-30e0-4bf7-ac44-7a7a948739c4",
       "bookingPosts": 1
     },
     {
@@ -60,10 +61,11 @@
   ],
   "pageErrors": [],
   "uspIntegration": {
-    "status": "pending",
-    "observedStatus": 400,
-    "observedMessage": "Unsupported quote field: holdId",
-    "required": "Kat hold creation/handoff; Kaitlyn visible countdown/expiry; Janelle validated quote and atomic conversion. Tinker passes do not establish the integrated USP."
+    "status": "basic_handoff_verified",
+    "receiptHoldId": "509aa072-f8f5-4a89-a0cd-7feff4c766b2",
+    "unknownHoldRefusalStatus": 404,
+    "unknownHoldRefusalMessage": "Seat hold not found. Start a new reservation.",
+    "additionalEvidence": "Run tools/check-final-hold-browser.mjs for expiry, own-held zero availability, refresh and uncertain-result retry."
   },
   "passed": 10,
   "failed": 0

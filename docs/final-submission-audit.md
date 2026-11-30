@@ -1,13 +1,13 @@
 # Final V2 execution checklist
 
-Updated 28 November 2026 after Kat's Selection handoff. Grounded in Ma'am Nirel Marie M. Ibarra's Nov 27 V2 announcement, the supplied assignment and verified project status. Historical GC2 evidence remains unchanged.
+Updated 30 November 2026 after Janelle's PR96 approval and Kaitlyn's published PR98/99. Grounded in Ma'am Nirel Marie M. Ibarra's Nov 27 V2 announcement, the supplied assignment and verified project status. Historical GC2 evidence remains unchanged.
 
 ## Submission and defense
 
 | Item | Requirement and current status |
 | --- | --- |
-| Prototype | A visible USP and ONE highest-impact GC2 feedback choice. Home PR93, V2/browser fixes PR94 and hold-aware quote/atomic conversion PR95 are merged. Kat/Kaitlyn's visible Selection/Checkout hold handoff and countdown remain pending. |
-| Reflection | Exactly two pages, PDF, Times New Roman 10 pt, single spacing. Fran owns the complete shared paper. Current PDF/source/previews are in PR96 and need Janelle's independent review. |
+| Prototype | A visible USP and ONE highest-impact GC2 feedback choice. Home PR93, V2/browser fixes PR94 and hold-aware quote/atomic conversion PR95 are merged. The captain integration branch now passes ten actual-browser hold scenarios. Independent review, merge and deployed verification remain pending. |
+| Reflection | Exactly two pages, PDF, Times New Roman 10 pt, single spacing. Fran owns the complete shared paper. PR96 was independently approved by Janelle and merged. The updated November 30 PDF/source/previews accompany the integration branch for review. |
 | Repository | Reviewed, tested main tagged `final-v1.0`; deployed link OR runnable README; AI-USAGE current through Dec 1. The final tag is not yet created. Keep `gc2-v1.0` fixed. |
 | Deadline | December 1, 11:59 PM PHT. Use the date because the supplied announcement's weekday is inconsistent with the 2026 calendar. |
 | Defense | December 2, SOM 205, 15-minute presentation/live demo and 5-minute Q&A. Slides and live demo are required. Five presenters; Chonel's absence is teacher-approved. |
@@ -18,12 +18,12 @@ Cancelled deliverables: `docs/refusals.md`, `docs/changes-since-gc2.md`, `docs/g
 
 ## Verified implementation
 
-Reviewed group main is `00feaa5f8186f3d98db9470ba9acd228d02ee91d`. Main CI passed and Render deployed the same commit.
+PR96 merged as main `a5d1af553f91f5484d3645a79f29aa916b4757ca` after Janelle's exact-head approval. Main deployment is checked separately; the new frontend integration is not yet a reviewed main release.
 
 - PR93: Fran independently reviewed, approved and merged Chonel's Home implementation. Grouped cards, full booking/receipt/Owner read-back, Home empty/error/retry and mobile checks passed. Chonel retains authorship.
 - PR94: Janelle approved the V2 clarification and browser Back/quantity fixes, and it was merged.
 - PR95: Fran reviewed and merged Janelle's hold-aware quote and atomic conversion. A matching hold is accepted by quote and booking. The former unsupported-holdId HTTP 400 is resolved.
-- PR96: the updated single reflection, sources and measured page previews pass CI on the reviewed head. New changes require fresh exact-head CI and Janelle's independent review before merge.
+- PR96: Janelle approved head 2331a02 and it was merged. PR98/99 retain Kaitlyn's authorship in the captain integration branch. Fran adds the published Selection bridge, recovery fixes and missing/restored regression coverage; these new changes need independent review.
 - The hold server owns expiry. It ends a reservation at the earlier of ten minutes or the studio cutoff. Effective expiry removes held seats from availability even if the old row still exists.
 - Saving inserts one booking and converts its hold in one transaction. Remaining availability is computed from capacity, confirmed bookings and active unexpired holds.
 
@@ -41,16 +41,16 @@ Implemented response: health route, ten-minute ping schedule, presentation warm-
 
 | Member | Concrete finish | Review/status |
 | --- | --- | --- |
-| Janelle | Support Kat/Kaitlyn's quote/save contract; independently review the current reflection/preparation PR96 | PR95 is merged. PR94 review is complete. |
-| Kat | Selection hold implementation and tests reported complete; publish the Selection-only PR carrying slotId, quantity, holdId, expiresAt and serverNow | Awaiting publication/independent review. Kaitlyn reviews. Kat reviews Checkout. |
-| Kaitlyn | Own Checkout/Confirmation receiving the five browser fields, authoritative hold revalidation/countdown, same-hold quote/save and stable retry/receipt | [Issue 97](https://github.com/Frannaaa/slotdrop-gc2/issues/97). PR target Nov 29 noon; Kat reviews by 2 PM. |
+| Janelle | Backend quote/conversion complete; PR96 independently approved and merged | Independent review of the new captain integration is required. |
+| Kat | Original Selection ownership and local hold report retained | No new Selection hold PR was published during this sweep. Fran bridges the published screen; Kat reviews/explains that handoff without claiming her unpublished code was used. |
+| Kaitlyn | PR98/99 published: held Checkout and receipt reference | Commit histories retained in the integration branch; captain fixes and regression checks await independent review. |
 | Kirsten | Check shared reservation/expiry/error states and Owner labels at 320/390 px; prepare one question for another group | Home review/merge is complete. Fran/Janelle cover style reviews during Chonel's absence. |
 | Chonel | All required Home work complete; original authorship retained | PR93 merged/live and Home issue 3 closed. No new task during approved absence. Fran owns remaining Home/integration/style-review follow-ups and later presentation coordination. |
-| Fran | Integrate reviewed changes, verify four proofs/seven tinker cases, maintain the single paper and disclosure, prepare content/run sheet, release and submit the reviewed build | PR94 is merged. Current paper is in PR96. Slide content and visual directions are prepared; actual deck assembly is deferred at Fran's request. |
+| Fran | Selection bridge, integration/recovery fixes, complete group paper, run sheet and release checks | Local checks pass. Independent review, main/deployment verification, final tag and Canvas submission remain. Actual deck assembly is still deferred. |
 
 Fran writes the complete group reflection with Codex assistance. Separate member sections or two reflection bullets are not required. Teammates may correct project facts.
 
-Current finishing targets, PHT: Kat publishes Selection tonight, Nov 28; Kaitlyn Checkout PR Nov 29 noon; paired review and Janelle's PR96 review Nov 29, 2 PM; Fran integrated tinker/four-proof checks Nov 29, 8 PM, after reviews and CI. Two timed 15-minute rehearsals plus Q&A remain Nov 30. Slide content is prepared; actual deck assembly remains deferred at Fran's request. The original Nov 27/28 code/review targets are superseded by this finishing sequence.
+Next gates: independently review the November 30 integration branch; merge after CI; verify the deployed main commit; create final-v1.0 without moving gc2-v1.0; then submit by December 1, 11:59 PM PHT. Rehearsals and actual slide assembly remain human tasks. Earlier November 28/29 internal targets are historical, not new deadlines.
 
 ## Four live proofs
 

@@ -86,22 +86,25 @@ try {
   });
   await check("Rapid duplicate Confirm saves exactly one booking", async () => {
     const before = await count();
-    const beforeSeats = (await (await fetch(url("/api/slots/1"))).json()).remainingSeats;
+    const soldBefore = Number((await f.db.query("SELECT COALESCE(SUM(quantity),0) AS n FROM bookings WHERE status='confirmed'")).rows[0].n);
     await checkout();
+    const heldPublicSeats = (await (await fetch(url("/api/slots/1"))).json()).remainingSeats;
     await page.locator('[name="customerName"]').fill("V2 browser fixture");
     await page.locator('[name="customerEmail"]').fill("v2-browser@example.com");
     await page.locator("#acceptPrice").check();
     await page.locator("#submit").evaluate(button => { button.click(); button.click(); button.click(); });
     await page.waitForURL(/confirmation\.html\?id=/);
-    await page.locator("#receipt .reference").waitFor();
+    await page.locator("#receipt .reference").first().waitFor();
     receiptId = new URL(page.url()).searchParams.get("id");
     assert.equal(await count(), before + 1);
     assert.equal(bookingPosts, 1);
     const receipt = await (await fetch(url("/api/bookings/" + receiptId))).json();
     assert.equal(receipt.id, receiptId);
     const afterSlot = await (await fetch(url("/api/slots/1"))).json();
-    assert.equal(afterSlot.remainingSeats, beforeSeats - 1);
-    return { receiptId, bookingPosts };
+    assert.equal(afterSlot.remainingSeats, heldPublicSeats, 'Converting the customer hold must not consume its seats twice');
+    const soldAfter = Number((await f.db.query("SELECT COALESCE(SUM(quantity),0) AS n FROM bookings WHERE status='confirmed'")).rows[0].n);
+    assert.equal(soldAfter, soldBefore + 1);
+    return { receiptId, bookingPosts, bookedSeatIncrement: soldAfter - soldBefore };
   });
   await check("Back after a saved booking returns to usable Selection", async () => {
     await backToSelection();
@@ -112,10 +115,10 @@ try {
     assert.ok(receiptId, "Booking must complete first");
     const before = await count();
     await page.goto(url("/confirmation.html?id=" + receiptId));
-    await page.locator("#receipt .reference").waitFor();
+    await page.locator("#receipt .reference").first().waitFor();
     await page.reload();
-    await page.locator("#receipt .reference").waitFor();
-    assert.equal(await page.locator("#receipt .reference").textContent(), receiptId);
+    await page.locator("#receipt .reference").first().waitFor();
+    assert.equal(await page.locator("#receipt .reference").first().textContent(), receiptId);
     assert.equal(await count(), before); assert.equal(bookingPosts, 1);
     return { receiptId, bookingPosts };
   });
@@ -155,9 +158,11 @@ try {
   await check("No uncaught browser JavaScript errors", async () => assert.deepEqual(errors, []));
   const holdResponse = await fetch(url("/api/pricing/quote?slotId=1&quantity=1&holdId=00000000-0000-4000-8000-000000000001"));
   const holdBody = await holdResponse.json();
-  report.uspIntegration = { status: "pending", observedStatus: holdResponse.status,
-    observedMessage: holdBody.error?.message,
-    required: "Kat hold creation/handoff; Kaitlyn visible countdown/expiry; Janelle validated quote and atomic conversion. Tinker passes do not establish the integrated USP." };
+  const savedReceipt = receiptId ? await (await fetch(url("/api/bookings/" + receiptId))).json() : null;
+  report.uspIntegration = { status: savedReceipt?.holdId ? "basic_handoff_verified" : "not_verified",
+    receiptHoldId: savedReceipt?.holdId || null, unknownHoldRefusalStatus: holdResponse.status,
+    unknownHoldRefusalMessage: holdBody.error?.message,
+    additionalEvidence: "Run tools/check-final-hold-browser.mjs for expiry, own-held zero availability, refresh and uncertain-result retry." };
 } finally {
   await browser.close();
   await f.close();

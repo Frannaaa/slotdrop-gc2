@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-11-30T14:17:31.940Z",
+  "sourceCommit": "local working tree",
+  "environment": "Actual Chromium, HTTP routes and disposable PGlite/PostgreSQL fixtures. Controlled server clock for expiry; no deployed writes.",
+  "checks": [
+    {
+      "name": "Full Browse flow, five-field handoff, own-held zero availability and duplicate Confirm",
+      "status": "passed",
+      "holdId": "689b4a26-0ec6-46ae-8532-e744156a4032",
+      "receiptId": "c24b03aa-a4a3-484b-8013-5bc857932246",
+      "bookings": 1,
+      "bookingPosts": 1,
+      "publicSeatsWhileHeld": 0
+    },
+    {
+      "name": "Back after a one-seat save returns to usable Selection without a stale hold",
+      "status": "passed",
+      "continueEnabled": true,
+      "staleHoldCleared": true,
+      "holdRows": 1,
+      "bookings": 1
+    },
+    {
+      "name": "Checkout refresh ignores forged URL clocks and creates no second hold",
+      "status": "passed",
+      "holdId": "7c3aaf45-31df-4fca-9f8d-66efbf96f28f",
+      "expiresAt": "2026-11-30T14:27:40.297Z",
+      "holdRows": 1
+    },
+    {
+      "name": "Lost hold response and Selection refresh replay one reservation request",
+      "status": "passed",
+      "holdRows": 1,
+      "identicalRequest": true,
+      "bookings": 0
+    },
+    {
+      "name": "Back restores the same hold; Change seats releases it before another hold",
+      "status": "passed",
+      "releasedHoldId": "473f1014-83d9-4f46-aa80-8d10a9098368",
+      "activeHoldId": "42e7f94c-fd6c-46be-9e61-54bbdba88da6",
+      "bookings": 0
+    },
+    {
+      "name": "Expired, released and unknown holds refuse with no booking",
+      "status": "passed",
+      "bookings": 0,
+      "states": [
+        "expired",
+        "released",
+        "mismatched",
+        "malformed",
+        "unknown"
+      ]
+    },
+    {
+      "name": "Lost booking response, Refresh and later expiry recover the original receipt",
+      "status": "passed",
+      "holdId": "0698e6c8-1efe-4dd8-a00f-a8ab8f245fed",
+      "bookings": 1,
+      "identicalRequest": true
+    },
+    {
+      "name": "Manual retry after bounded 429 retries retains the exact booking body",
+      "status": "passed",
+      "attempts": 3,
+      "identicalRequest": true,
+      "bookings": 1
+    },
+    {
+      "name": "Legacy Checkout links remain usable and wrong hold quotes cannot enable Confirm",
+      "status": "passed",
+      "legacyQuoteLoaded": true,
+      "wrongHoldRefused": true,
+      "holdId": "ac73e657-3d63-4a23-b364-665faef4289c",
+      "bookings": 0
+    },
+    {
+      "name": "Changed price requires a new acknowledgement before a single saved booking",
+      "status": "passed",
+      "refusedOldPrice": true,
+      "bookings": 1
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}

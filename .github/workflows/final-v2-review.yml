@@ -1,14 +1,29 @@
 name: Final V2 browser and reflection review
 on:
   push:
-    branches: ['g1/m1-final-testing-clarification']
+    branches: ['g1/m1-final-testing-clarification', 'g1/m1-final-hold-integration-20261130']
     paths:
       - '.github/workflows/final-v2-review.yml'
       - 'tools/build-final-reflection.py'
       - 'tools/check-v2-browser.mjs'
+      - 'tools/check-final-hold-browser.mjs'
       - 'docs/SlotDrop_Final_Reflection.source.json'
       - 'public/js/selection.js'
       - 'public/js/checkout.js'
+      - 'public/js/confirmation.js'
+      - 'public/selection.html'
+      - 'public/checkout.html'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/final-v2-review.yml'
+      - 'tools/check-v2-browser.mjs'
+      - 'tools/check-final-hold-browser.mjs'
+      - 'public/js/selection.js'
+      - 'public/js/checkout.js'
+      - 'public/js/confirmation.js'
+      - 'public/selection.html'
+      - 'public/checkout.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,11 +45,14 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tools/check-v2-browser.mjs
+      - run: node tools/check-final-hold-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: final-v2-browser
-          path: docs/evidence/v2-browser.json
+          path: |
+            docs/evidence/v2-browser.json
+            docs/evidence/final-hold-browser.json
   reflection:
     needs: browser
     runs-on: windows-latest

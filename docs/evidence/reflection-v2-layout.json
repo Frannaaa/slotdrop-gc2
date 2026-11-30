@@ -12,7 +12,7 @@
   ],
   "bodyLeadingPoints": 10,
   "lineSpacing": 1,
-  "wordCount": 1501,
-  "pdfBytes": 97617,
-  "visualInspection": "Passed: both Poppler-rendered pages inspected on 2026-11-27; no clipping, overflow or missing final numerical decision."
+  "wordCount": 1500,
+  "pdfBytes": 97579,
+  "visualInspection": "Both rendered pages inspected on 2026-11-30: readable Times New Roman 10 pt, no clipping/overflow; numerical final decision retained."
 }
