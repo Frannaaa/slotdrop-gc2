@@ -23,3 +23,8 @@ The Claude brief specifies nine main slides and three backups, brand rules, exac
 ## Remaining release and human steps
 
 Independently review/merge this follow-up, verify its deploy and freeze reviewed main as `final-v1.0`. Actual deck assembly, group rehearsals, Canvas submission, questions and the in-room peer ballot remain unconfirmed. Chonel's completed Home work and approved absence require no new task. Individual scripts/recordings and their assistance stay outside the group repository.
+
+
+## Rubric cross-check correction
+
+The full supplied V2 brief explicitly requires the reflection to END with a decision containing a number. The prior revision placed that decision in section 5. Its closing sentence now states the 10% pilot commission and modeled 27-of-64-seat checkpoint. Source validation and a deterministic Windows rebuild guard the two-page output and correct closing. See final-v2-rubric-proof-map.md for the seven deliverables across submission and defense, rubric weights, screenshot roles and remaining gates. New computer-control proof runs were not completed because the connected session and tool became unavailable.

@@ -5,6 +5,7 @@ import os
 import re
 from html import escape
 
+from reportlab import rl_config
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.pagesizes import A4
@@ -14,6 +15,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak
 from pypdf import PdfReader
 import pypdfium2 as pdfium
 
+# Keep generated review artifacts stable between CI runs.
+rl_config.invariant = True
 root = Path(__file__).resolve().parents[1]
 source = json.loads((root / "docs/SlotDrop_Final_Reflection.source.json").read_text(encoding="utf-8"))
 font_dir = (Path(os.environ["SLOTDROP_REFLECTION_FONT_DIR"])
@@ -26,6 +29,9 @@ pdfmetrics.registerFont(TTFont("ReflectionTimes", str(font_dir / "times.ttf")))
 pdfmetrics.registerFont(TTFont("ReflectionTimesBold", str(font_dir / "timesbd.ttf")))
 assert source["fontSize"] == 10 and source["lineSpacing"] == 1
 assert len(source["pages"]) == 2
+closing = source["pages"][-1][-1]
+assert isinstance(closing, str) and "decision" in closing.lower()
+assert "10%" in closing and "27 of 64" in closing, "End with the numerical pilot decision required by V2."
 out = root / "docs/SlotDrop_Final_Reflection.pdf"
 evidence = root / "docs/evidence"
 evidence.mkdir(exist_ok=True)
