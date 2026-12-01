@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-11-30T14:17:31.940Z",
+  "checkedAt": "2026-12-01T11:11:12.157Z",
   "sourceCommit": "local working tree",
   "environment": "Actual Chromium, HTTP routes and disposable PGlite/PostgreSQL fixtures. Controlled server clock for expiry; no deployed writes.",
   "checks": [
     {
       "name": "Full Browse flow, five-field handoff, own-held zero availability and duplicate Confirm",
       "status": "passed",
-      "holdId": "689b4a26-0ec6-46ae-8532-e744156a4032",
-      "receiptId": "c24b03aa-a4a3-484b-8013-5bc857932246",
+      "holdId": "3b993aa3-6c6e-4cfc-8a93-e389cde7e1bf",
+      "receiptId": "d8308e1a-8473-4364-b6dd-dd3232528fc6",
       "bookings": 1,
       "bookingPosts": 1,
       "publicSeatsWhileHeld": 0
@@ -23,8 +23,8 @@
     {
       "name": "Checkout refresh ignores forged URL clocks and creates no second hold",
       "status": "passed",
-      "holdId": "7c3aaf45-31df-4fca-9f8d-66efbf96f28f",
-      "expiresAt": "2026-11-30T14:27:40.297Z",
+      "holdId": "1bf5a086-1359-43d2-9fb2-52ad3fdb6019",
+      "expiresAt": "2026-12-01T11:21:18.276Z",
       "holdRows": 1
     },
     {
@@ -35,10 +35,18 @@
       "bookings": 0
     },
     {
+      "name": "A rate-limited retry after a lost hold response keeps one reservation identity",
+      "status": "passed",
+      "attempts": 3,
+      "holdRows": 1,
+      "identicalRequest": true,
+      "bookings": 0
+    },
+    {
       "name": "Back restores the same hold; Change seats releases it before another hold",
       "status": "passed",
-      "releasedHoldId": "473f1014-83d9-4f46-aa80-8d10a9098368",
-      "activeHoldId": "42e7f94c-fd6c-46be-9e61-54bbdba88da6",
+      "releasedHoldId": "3bb015df-1308-4a3a-8916-9209d9bccbfc",
+      "activeHoldId": "e1e3b404-e8ee-4cc6-9107-66c4ca989ae9",
       "bookings": 0
     },
     {
@@ -56,7 +64,7 @@
     {
       "name": "Lost booking response, Refresh and later expiry recover the original receipt",
       "status": "passed",
-      "holdId": "0698e6c8-1efe-4dd8-a00f-a8ab8f245fed",
+      "holdId": "0eee8343-e143-4c68-aa0c-dbee09bb9cb1",
       "bookings": 1,
       "identicalRequest": true
     },
@@ -72,7 +80,7 @@
       "status": "passed",
       "legacyQuoteLoaded": true,
       "wrongHoldRefused": true,
-      "holdId": "ac73e657-3d63-4a23-b364-665faef4289c",
+      "holdId": "36d0e3a2-64cf-42ad-8405-a0fa863a7da5",
       "bookings": 0
     },
     {
@@ -82,6 +90,6 @@
       "bookings": 1
     }
   ],
-  "passed": 10,
+  "passed": 11,
   "failed": 0
 }

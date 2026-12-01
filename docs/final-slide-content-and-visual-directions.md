@@ -1,12 +1,12 @@
 # SlotDrop: slide content and visual directions
 
-Updated 30 November 2026 for the group Final V2 defense. This is a content brief for the group to build into slides later.
+Updated 1 December 2026 for the group Final V2 defense. This is a content brief for the group to build into slides later.
 
 ## Build status
 
-Janelle approved PR96, now merged as main `a5d1af5`. This integration branch combines Kaitlyn's published PR98/99 with Fran's Selection bridge, recovery fixes and restored regression coverage. Ten actual-browser hold checks pass locally; independent review, merge and deployed verification remain required. Kat's unpublished local hold implementation was not used or described as reviewed.
+Janelle independently approved PR100 at head 8aa2ba5. It was merged as main 6cfb873 and verified live December 1. The December 1 follow-up preserves a hold request after a transient refusal following a lost response; this additional fix and reflection revision require their own review. Kat's unpublished Selection code is not represented as incorporated.
 
-The slide content supports the mandatory live demo. Use the integrated build for rehearsal; claim the final release only after review, CI and the main/deployment checks pass. Actual slide-deck assembly remains deferred.
+The actual slide deck is still to be assembled from this brief. The December 1 screenshot pack contains real app captures from an isolated local fixture using the current group UI. Its records are synthetic and cannot establish production sales or replace the mandatory live demo. Screenshot provenance identifies the source and values.
 
 ## Overall visual direction
 
@@ -127,7 +127,7 @@ Use one large two-row table. Highlight the active state with the brand blue and 
 
 **Speaker and timing:** Kat and Kaitlyn, 8:00-11:00. Run the feature itself in under one minute; use the remaining time to explain the result.
 
-**Current gate:** The backend is implemented. The visible countdown and screen-to-screen handoff have not yet been verified on integrated main.
+**Verified baseline:** PR100 includes the visible countdown and handoff and is independently reviewed, merged and live. The December 1 retry follow-up awaits its own independent review.
 
 **Live-demo cues**
 - Show one session, quantity, hold ID and expiry carried from Selection through quote and booking.
@@ -307,14 +307,14 @@ Chonel's absence is approved. His Home code handoff is complete. No additional v
 
 ## Sources and update rules
 
-Code facts are grounded in reviewed group main `00feaa5f8186f3d98db9470ba9acd228d02ee91d`:
-- [Booking route](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/server/routes/bookings.js)
-- [Booking service](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/server/services/bookings.js)
-- [Hold service](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/server/services/holds.js)
-- [Hold repository](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/server/repositories/holds.js)
-- [Pricing and refusal rules](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/server/services/pricing.js)
-- [Business model and calculations](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/docs/business.md)
-- [Run sheet](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/docs/final-v2-run-sheet.md)
-- [Current group reflection](https://github.com/Frannaaa/slotdrop-gc2/blob/8640fea4e4f9769b0874c4f4f441848bb2729545/docs/SlotDrop_Final_Reflection.md)
+Code facts are grounded in reviewed group main `6cfb87328fa9a3654c4221c2db6610c344c4d732`:
+- [Booking route](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/server/routes/bookings.js)
+- [Booking service](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/server/services/bookings.js)
+- [Hold service](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/server/services/holds.js)
+- [Hold repository](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/server/repositories/holds.js)
+- [Pricing and refusal rules](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/server/services/pricing.js)
+- [Business model and calculations](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/docs/business.md)
+- [Run sheet](https://github.com/Frannaaa/slotdrop-gc2/blob/6cfb87328fa9a3654c4221c2db6610c344c4d732/docs/final-v2-run-sheet.md)
+- [Current group reflection](https://github.com/Frannaaa/slotdrop-gc2/blob/g1/m1-final-sweep-reflection-20261201/docs/SlotDrop_Final_Reflection.md)
 
-The visible hold checks now pass in the integration branch; recheck the reviewed main and deployed build before treating Slide 5 as release-ready. Keep actual receipt IDs, Owner figures and proof results tied to the demonstrated build. Fran prepared this brief with Codex assistance. It is for the group Final, not the individual assignment's recording.
+The original twenty browser checks passed and Janelle reviewed the released baseline. Eleven hold scenarios now include the new lost-response/rate-limit regression in the follow-up branch. Rehearse the final reviewed build and verify actual starting inventory. Keep actual receipt IDs, Owner figures and proof results tied to the demonstrated build. Fran prepared this brief with Codex assistance. It is for the group Final, not the individual assignment's recording.
