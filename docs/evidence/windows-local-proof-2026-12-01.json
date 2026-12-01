@@ -1,0 +1,108 @@
+{
+  "sourceCommit": "ef9301c432f1d0b3b5c8a5f4f098b448e1670b31",
+  "environment": "Visible Windows Chrome, actual local SlotDrop app and genuine Chrome DevTools; persistent isolated PGlite. Fictional demo guests; no production bookings.",
+  "screenshotCount": 34,
+  "proofs": [
+    {
+      "type": "uninterrupted-flow-and-persistence",
+      "holdId": "adb2236f-98ea-42fc-9efe-58811a6f90c9",
+      "receiptId": "396c4cf6-f0b4-4161-a6ac-cde28d4c3a46",
+      "before": 4,
+      "after": 2,
+      "confirmedSeats": 2,
+      "heldSeats": 0,
+      "bookings": 1,
+      "refreshReadback": true
+    },
+    {
+      "type": "identical-confirm-retry",
+      "initialStatus": 201,
+      "retryStatus": 200,
+      "receiptId": "396c4cf6-f0b4-4161-a6ac-cde28d4c3a46",
+      "bookingsAfterRetry": 1
+    },
+    {
+      "type": "server-recomputes-price",
+      "sentTotalCentavos": 1,
+      "status": 409,
+      "code": "PRICE_CHANGED",
+      "freshQuote": {
+        "slotId": 9,
+        "quantity": 1,
+        "originalUnitPriceCentavos": 290000,
+        "offerUnitPriceCentavos": 261000,
+        "unitPriceCentavos": 261000,
+        "pricingType": "standard",
+        "groupSavingsCentavos": 0,
+        "totalPriceCentavos": 261000,
+        "platformFeeCentavos": 26100,
+        "providerPayoutCentavos": 234900,
+        "discountPercent": 10,
+        "quotedAt": "2026-12-01T12:20:50.962Z"
+      },
+      "bookings": 1
+    },
+    {
+      "type": "natural-hold-expiry",
+      "slotId": 22,
+      "holdId": "107781c7-48a8-4261-8173-80e246a918cd",
+      "expiresAt": "2026-12-01T12:21:00.000Z",
+      "observedServerNow": "2026-12-01T12:22:39.299Z",
+      "bookingStatus": 409,
+      "code": "HOLD_EXPIRED",
+      "bookingCount": 1,
+      "heldSeatsAfter": 0,
+      "seatsAfterExpiry": 2,
+      "clock": "Actual server clock; normal Owner cutoff, no clock manipulation."
+    },
+    {
+      "type": "manual-quantity-and-server-validation",
+      "uiQuantities": [
+        3,
+        0,
+        1.5
+      ],
+      "apiFractionStatus": 400,
+      "bookings": 1
+    },
+    {
+      "type": "final-state",
+      "bookings": 1,
+      "receiptId": "396c4cf6-f0b4-4161-a6ac-cde28d4c3a46",
+      "bookedSlot": 9,
+      "remainingSeats": 2,
+      "uncaughtPageErrors": 0
+    },
+    {
+      "type": "persistent-data-after-local-server-restart",
+      "receiptId": "396c4cf6-f0b4-4161-a6ac-cde28d4c3a46",
+      "bookingCount": 1,
+      "totalCentavos": 495900,
+      "remainingSeats": 2,
+      "backAndForward": "Detail → Selection → Back → Forward stays coherent",
+      "uncaughtPageErrors": 0,
+      "checkedAt": "2026-12-01T12:59:10.420Z"
+    }
+  ],
+  "capturedAt": "2026-12-01T12:22:44.590Z",
+  "scope": "Actual local Windows Chrome and genuine DevTools with fictional data; not a production booking run, not an external-group test, and not a completed group rehearsal.",
+  "artifact": "SlotDrop_Slide_Pack.zip, delivered separately; 12 slide examples and 34 Windows captures use distinct datasets.",
+  "productionReadOnlyCheck": {
+    "pages": [
+      "Home",
+      "Browse",
+      "Dated Detail"
+    ],
+    "result": "loaded through connected browser service",
+    "writes": 0,
+    "screenshotExportAvailable": false
+  },
+  "remaining": [
+    "independent teammate approval of PR101",
+    "merge and verify final main deployment/checks",
+    "create final-v1.0 on final reviewed main",
+    "verify final submission receipt",
+    "finish deck and timed group rehearsals",
+    "signed reasoned peer ballot in room"
+  ]
+}

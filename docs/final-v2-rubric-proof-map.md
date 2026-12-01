@@ -27,7 +27,7 @@ The 2-page paper must answer improvements/why, visible USP, exactly one prioriti
 
 ## Screenshots: what they do and do not satisfy
 
-There is no separate required screenshot submission in V2. The 12-image SlotDrop_Slide_Pack supports slide assembly and illustrates real application behavior with clearly synthetic local data. It does not replace the live demo, an uninterrupted recording, or a new run on Fran's physical Windows laptop.
+There is no separate required screenshot submission in V2. The updated SlotDrop_Slide_Pack contains 12 slide illustrations and 34 Windows browser/DevTools proof captures, with separate provenance and clearly synthetic local data. It does not replace the live demo, an uninterrupted recording, or a new run on Fran's physical Windows laptop.
 
 The image set covers discovery, Detail, visible holds in Selection/Checkout, receipt, matching Owner ID/metrics, expiry, over-capacity refusal and phone width. Browse's 20-seat practice examples are separate from the scheduled 4-seat example in 02b. Do not mix those starting counts.
 
@@ -41,4 +41,4 @@ Bring the actual deck and the working laptop with seeded data to SOM 205. Rehear
 
 There is no new mandatory group video or second formal outside-group test. The old refusals, changes-since-GC2 and GC2-feedback-response files are cancelled. Do not spend the remaining rehearsal time recreating those documents.
 
-Computer control disconnected during the physical-proof request. The shared cloud screenshots are preserved; new UI proof runs and the Windows-laptop check remain unverified. No Canvas submission or final tag is claimed.
+The earlier desktop-control disconnect was followed by successful operation of a separate Windows Chrome instance. Local proofs now cover booking, matching Owner/readback, natural expiry, server refusals, identical retry, typed quantities, server restart persistence, and Back/Forward. See docs/evidence/windows-local-proof-2026-12-01.json. The group still needs the announced presentation-laptop repetitions and aloud rehearsals. Deployed Home/Browse/Detail loaded through a connected browser, which could not export screenshots. No Canvas submission or final tag is claimed.
