@@ -1,12 +1,12 @@
 # SlotDrop: slide content and visual directions
 
-Prepared 28 November 2026 for the group Final V2 defense. This is a content brief for the group to build into slides later.
+Updated 30 November 2026 for the group Final V2 defense. This is a content brief for the group to build into slides later.
 
 ## Build status
 
-Group main is `00feaa5`: Home, persisted holds, hold-aware quotes and atomic hold conversion are merged. Kat and Kaitlyn's visible Selection/Checkout hold handoff and countdown remain pending.
+Janelle approved PR96, now merged as main `a5d1af5`. This integration branch combines Kaitlyn's published PR98/99 with Fran's Selection bridge, recovery fixes and restored regression coverage. Ten actual-browser hold checks pass locally; independent review, merge and deployed verification remain required. Kat's unpublished local hold implementation was not used or described as reviewed.
 
-Slide 5 describes the intended live proof. Keep that proof marked pending in the working deck until it passes on integrated main. Slides support the mandatory live demo. A diagram, screenshot or recording does not complete a live proof.
+The slide content supports the mandatory live demo. Use the integrated build for rehearsal; claim the final release only after review, CI and the main/deployment checks pass. Actual slide-deck assembly remains deferred.
 
 ## Overall visual direction
 
@@ -36,7 +36,7 @@ Group 1 · ITMGT 45.03 · Final V2
 
 Use a large wordmark on the left and the existing `laro-mug.webp` reference photo on the right. Keep the tagline smaller than the name. Use a paper background and a single blue accent. Do not add an interface mockup.
 
-**Speaker and timing:** Fran, 0:00–0:20.
+**Speaker and timing:** Fran, 0:00-0:20.
 
 **Presenter cue:** Introduce a specific situation: a workshop is already going ahead, but some seats may remain empty before its preparation cutoff.
 
@@ -56,7 +56,7 @@ Classroom prototype. Studio partnerships and actual sales remain unvalidated.
 
 Make “up to ten minutes” the largest phrase after the title. Beside it, show a simple sequence of three labels: seat available, reservation active, booked or expired. Leave the underlying rule explanation to the speaker.
 
-**Speaker and timing:** Fran, 0:20–1:30.
+**Speaker and timing:** Fran, 0:20-1:30.
 
 **Presenter cue:** Explain the difference from tracking interest in a spreadsheet: the server applies one availability rule across competing requests, expires the reservation and converts it into a saved booking. The hold ends at the earlier of ten minutes or the session cutoff. State the 10% pilot fee and roughly 27-seat modeled break-even. Mention that the one prioritized GC2 comment was the approximately 22-second first visit.
 
@@ -78,7 +78,7 @@ Render hosts the app. GitHub Actions runs its checks.
 
 Use a clear four-step architecture diagram with large labels. Put customer and Owner views beside the same browser layer. Keep database and server labels distinct. The group build uses PostgreSQL on Neon; React and Supabase belong to Fran's separate individual project.
 
-**Speaker and timing:** Kirsten, 1:30–2:30.
+**Speaker and timing:** Kirsten, 1:30-3:00.
 
 **Presenter cue:** Explain the route/service/database boundary. A browser total acknowledges a quote. The server recalculates it before saving.
 
@@ -98,7 +98,7 @@ Find the same booking ID in Owner.
 
 Use a plain transition slide, then switch to the live application. Keep the receipt ID and Owner row large enough to read. Do not print a made-up booking ID on the slide.
 
-**Speaker and timing:** Fran operates; Janelle explains the quote and save. 2:30–7:30.
+**Speaker and timing:** Fran operates Browse to Selection, 3:00-5:00. Janelle owns Checkout, saved receipt readback and refusal, 5:00-8:00.
 
 **Live-demo cues**
 1. For a controlled local rehearsal, use a fresh seeded Laro mug-making release: four available seats, PHP 2,700 standard or PHP 2,565 each for two buddies.
@@ -125,7 +125,7 @@ The browser shows the time. The server enforces the deadline.
 
 Use one large two-row table. Highlight the active state with the brand blue and the expired state with restrained warning text. During the demo, switch to Selection/Checkout and show the actual reservation status, countdown and refusal message. Do not manufacture a countdown in the slide.
 
-**Speaker and timing:** Kat and Kaitlyn, 7:30–11:30. Run the feature itself in under one minute; use the remaining time to explain the result.
+**Speaker and timing:** Kat and Kaitlyn, 8:00-11:00. Run the feature itself in under one minute; use the remaining time to explain the result.
 
 **Current gate:** The backend is implemented. The visible countdown and screen-to-screen handoff have not yet been verified on integrated main.
 
@@ -154,7 +154,7 @@ Wrong accepted total: `409 PRICE_CHANGED`
 
 Use four readable steps with short file/function labels. Open the actual editor and trace the booking created during the demo. Show only the relevant function, not a screenshot of an entire file.
 
-**Speaker and timing:** Fran, with Janelle supporting, 11:30–12:30.
+**Speaker and timing:** Fran, with Janelle supporting, 11:00-12:00.
 
 **Presenter cue:** The route is in `server/routes/bookings.js`. `createBooking()` in `server/services/bookings.js` locks the slot, checks for a prior request again, validates the hold, recalculates the quote, inserts the booking and converts the hold in one transaction. Availability derives from released capacity minus confirmed bookings and active, unexpired holds. There is no separate browser-owned stock counter. A wrong total returns the fresh quote before an insert occurs.
 
@@ -176,7 +176,7 @@ Five server-computed figures from saved records.
 
 Keep the five labels readable in a simple vertical list, then switch to the live Owner screen. Use the current values there. Do not fill the slide with invented totals or treat utilization as a replacement for one of the five figures.
 
-**Speaker and timing:** Fran, 12:30–13:00.
+**Speaker and timing:** Fran, 12:00-12:30.
 
 **Presenter cue:** Explicitly claim the optional Owner analytics bonus. “Nearly full” means an eligible release has at least one seat left and at most 25% of its released allocation remaining. A sold-out session does not count as nearly full.
 
@@ -197,7 +197,7 @@ Reliable first access lets people reach the prototype.
 
 Give “22 seconds” one clear visual emphasis. Keep a small actual workflow-log excerpt available in presenter notes or a backup tab. Do not claim a new load-time benchmark or guaranteed continuous uptime.
 
-**Speaker and timing:** Fran, 13:00–13:30.
+**Speaker and timing:** Fran, 12:30-13:00.
 
 **Presenter cue:** Explain the priority: existing price, lock and retry rules already earned positive feedback, while the delay affected a first-time user's ability to reach any feature. The schedule's successful runs are evidence of execution, not a promise that every request stays warm.
 
@@ -226,7 +226,7 @@ Expand only when actual studio contribution and platform margin are positive.
 
 Use an editable financial table with right-aligned numbers. Make “10%” and “27 of 64” the visual anchors. Add a short footnote: “Assumptions exclude founder pay, taxes, real payment costs and refunds.” Avoid a growth chart because the project has no actual sales history.
 
-**Speaker and timing:** Kirsten closes, 13:30–14:30. Keep 14:30–15:00 as a recovery buffer.
+**Speaker and timing:** Fran closes, 13:00-14:30. Keep 14:30-15:00 as a recovery buffer.
 
 **Presenter cue:** These are modeled results. A discounted sale is useful only if it adds attendance or improves total contribution. The next step is a consenting studio, an agreed allocation and actual cost/attendance records.
 
@@ -290,16 +290,18 @@ Which business number determines whether you would keep your upgrade?
 
 ## Timing and ownership
 
+Working timings reconcile Janelle's November 30 review: Kirsten 1:30 for architecture, Janelle 3:00 for Checkout through refusal, and Kat/Kaitlyn 3:00 for the USP. Fran handles the customer opening, technical trace and numerical close. Rehearse this complete table before the defense.
+
 | Segment | Owner | Time |
 | --- | --- | --- |
-| Slides 1–2 | Fran | 0:00–1:30 |
-| Slide 3 | Kirsten | 1:30–2:30 |
-| Slide 4, live transaction and refusal | Fran + Janelle | 2:30–7:30 |
-| Slide 5, visible USP | Kat + Kaitlyn | 7:30–11:30 |
-| Slides 6–8 | Fran, Janelle supports | 11:30–13:30 |
-| Slide 9 and closing | Kirsten | 13:30–14:30 |
-| Recovery buffer | All | 14:30–15:00 |
-| Questions and answers | Five presenters | 15:00–20:00 |
+| Slides 1–2 | Fran | 0:00-1:30 |
+| Slide 3 | Kirsten | 1:30-3:00 |
+| Slide 4, live transaction and refusal | Fran + Janelle | 3:00-8:00 |
+| Slide 5, visible USP | Kat + Kaitlyn | 8:00-11:00 |
+| Slides 6–8 | Fran, Janelle supports | 11:00-13:00 |
+| Slide 9 and closing | Fran | 13:00-14:30 |
+| Recovery buffer | All | 14:30-15:00 |
+| Questions and answers | Five presenters | 15:00-20:00 |
 
 Chonel's absence is approved. His Home code handoff is complete. No additional video or speaking slot is assigned to him.
 
@@ -315,4 +317,4 @@ Code facts are grounded in reviewed group main `00feaa5f8186f3d98db9470ba9acd228
 - [Run sheet](https://github.com/Frannaaa/slotdrop-gc2/blob/00feaa5f8186f3d98db9470ba9acd228d02ee91d/docs/final-v2-run-sheet.md)
 - [Current group reflection](https://github.com/Frannaaa/slotdrop-gc2/blob/8640fea4e4f9769b0874c4f4f441848bb2729545/docs/SlotDrop_Final_Reflection.md)
 
-Recheck the visible hold integration before changing Slide 5's pending status. Keep actual receipt IDs, Owner figures and proof results tied to the demonstrated build. Fran prepared this brief with Codex assistance. It is for the group Final, not the individual assignment's recording.
+The visible hold checks now pass in the integration branch; recheck the reviewed main and deployed build before treating Slide 5 as release-ready. Keep actual receipt IDs, Owner figures and proof results tied to the demonstrated build. Fran prepared this brief with Codex assistance. It is for the group Final, not the individual assignment's recording.

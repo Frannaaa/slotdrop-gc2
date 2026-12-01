@@ -11,7 +11,9 @@ December 2, SOM 205. **15-minute hard stop, then 5-minute Q&A.** Chonel's absenc
 | 11:30–13:30 | Fran, Janelle supports | Trace the real saved ID through browser handler, POST route, booking service and bookings table. Name actual hold rule and conversion files. Explain client wrong-total refusal and retry. Show five Owner metrics if claiming bonus. |
 | 13:30–15:00 | All, Kirsten closes | Recovery buffer; optional one concrete next pilot learning if all four proofs already landed. Stop at 15:00. |
 
-Do not present the complete hold feature until the integration gate passes. Prepare an expired fixture before the slot; never lower production expiry or wait ten minutes live.
+Local browser integration passes; independent review, main CI and deployed verification remain the release gate. Prepare an expired fixture before the slot; never lower production expiry or wait ten minutes live.
+
+Working timings reconcile Janelle's November 30 review. Kirsten has 1:30, Janelle has 3:00 and Kat/Kaitlyn share 3:00. Fran covers the remaining material and operates the app. No speaking slot or new recording is assigned to Chonel.
 
 ## Open and rehearse
 

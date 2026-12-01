@@ -1,4 +1,4 @@
-# Final V2 testing, 27 November 2026
+# Final V2 testing, 30 November 2026
 
 V2 supersedes the earlier Final checklist. Retain the completed November 16 GC2 outside-group iPhone test and matching saved receipt; Final requires no second outsider or new recording.
 
@@ -20,6 +20,6 @@ Show the full transaction uninterrupted; read the saved ID in Confirmation/Owner
 
 For the hold USP, prepare an expired hold before the slot. Do not make the room wait ten minutes. API-only success is insufficient: hold status/countdown, availability and successful/expired outcomes must be on screen. Hold-aware quote/save remains an integration gate.
 
-`node tools/check-v2-browser.mjs` uses an isolated fixture and a real browser. Its report separates tinker passes from the pending USP. `npm run check:final` intentionally exits nonzero while hold conversion is absent.
+`node tools/check-v2-browser.mjs` uses an isolated fixture and a real browser. Its report separates the basic handoff from the dedicated hold checks. Run `node tools/check-final-hold-browser.mjs` for ten full browser scenarios covering own-held zero public availability, expiry, Back/Refresh, rate-limit/manual retry and recovery after a lost response crosses expiry. `npm run check:final` verifies the backend conversion and Owner arithmetic. Local passes do not replace independent review, deployed verification or the live rehearsal.
 
 Run two full 15-minute rehearsals out loud, with named speakers and a five-minute Q&A practice. Complete three successful full-flow rehearsals on the final build, check first-click responsiveness, and bring a tested local fallback.

@@ -75,6 +75,7 @@ export async function request(path, options = {}) {
   try {
     const response = await fetch(path, {
       ...options,
+      cache: "no-store",
       signal: controller.signal,
       headers: { "Content-Type": "application/json", ...options.headers },
     });

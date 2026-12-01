@@ -28,6 +28,8 @@ test('holding seats updates discovery, Detail, quotes and Owner without creating
   const result = await send(f, '/api/holds', hold());
   assert.equal(result.status, 201);
   assert.equal(result.body.status, 'active');
+  const freshRead = await fetch(f.base + '/api/holds/' + result.body.id);
+  assert.equal(freshRead.headers.get('cache-control'), 'no-store');
   assert.equal(result.body.remainingSeats, 2);
   assert.equal(Date.parse(result.body.expiresAt) - Date.parse(result.body.serverNow), 600000);
   const detail = await (await fetch(f.base + '/api/slots/1')).json();

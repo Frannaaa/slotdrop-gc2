@@ -133,3 +133,28 @@ test('confirmation waits for a complete receipt matching the link', async () => 
   assert.match(page.get('receipt').innerHTML, /Your demo booking is saved.*Practice booking/s);
   assert.equal(page.get('retry').hidden, true);
 });
+
+test('held receipts display their escaped hold reference', async () => {
+  const receipt = {
+    id: validId, slotId: 1, quantity: 1, status: 'confirmed', pricingType: 'standard',
+    paymentMethod: 'pay_on_site', serviceName: 'Demo session', providerName: 'Demo studio',
+    sessionStartsAt: null, unitPriceCentavos: 1000, totalPriceCentavos: 1000,
+    holdId: '<hold&reference>',
+  };
+  const page = await openConfirmation('?id=' + validId, async () => receipt);
+  assert.match(page.get('receipt').innerHTML, /Hold reference<\/dt><dd class="reference">&lt;hold&amp;reference&gt;<\/dd>/);
+  assert.doesNotMatch(page.get('receipt').innerHTML, /<hold&reference>/);
+});
+
+test('legacy receipts omit the hold reference when null or absent', async () => {
+  for (const extra of [{}, { holdId: null }]) {
+    const receipt = {
+      id: validId, slotId: 1, quantity: 1, status: 'confirmed', pricingType: 'standard',
+      paymentMethod: 'pay_on_site', serviceName: 'Demo session', providerName: 'Demo studio',
+      sessionStartsAt: null, unitPriceCentavos: 1000, totalPriceCentavos: 1000, ...extra,
+    };
+    const page = await openConfirmation('?id=' + validId, async () => receipt);
+    assert.match(page.get('receipt').innerHTML, /Your demo booking is saved/);
+    assert.doesNotMatch(page.get('receipt').innerHTML, /Hold reference/);
+  }
+});
