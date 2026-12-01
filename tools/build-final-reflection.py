@@ -16,7 +16,12 @@ import pypdfium2 as pdfium
 
 root = Path(__file__).resolve().parents[1]
 source = json.loads((root / "docs/SlotDrop_Final_Reflection.source.json").read_text(encoding="utf-8"))
-font_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+font_dir = (Path(os.environ["SLOTDROP_REFLECTION_FONT_DIR"])
+            if os.environ.get("SLOTDROP_REFLECTION_FONT_DIR")
+            else Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts")
+if not all((font_dir / name).is_file() for name in ("times.ttf", "timesbd.ttf")):
+    raise SystemExit("Install genuine Times New Roman regular/bold fonts or set "
+                     "SLOTDROP_REFLECTION_FONT_DIR to their directory. No substitute is used.")
 pdfmetrics.registerFont(TTFont("ReflectionTimes", str(font_dir / "times.ttf")))
 pdfmetrics.registerFont(TTFont("ReflectionTimesBold", str(font_dir / "timesbd.ttf")))
 assert source["fontSize"] == 10 and source["lineSpacing"] == 1
@@ -29,6 +34,8 @@ body = ParagraphStyle("body", fontName="ReflectionTimes", fontSize=10, leading=1
 title = ParagraphStyle("title", parent=body, fontName="ReflectionTimesBold",
                        alignment=TA_CENTER, spaceAfter=7)
 subtitle = ParagraphStyle("subtitle", parent=body, alignment=TA_CENTER, spaceAfter=14)
+heading = ParagraphStyle("heading", parent=body, fontName="ReflectionTimesBold",
+                         alignment=0, spaceBefore=5, spaceAfter=4, keepWithNext=True)
 
 def footer(canvas, document):
     canvas.saveState()
@@ -44,8 +51,11 @@ for index, paragraphs in enumerate(source["pages"]):
     else:
         story.extend([Paragraph(escape(source["title"]), title),
                       Paragraph(escape(source["subtitle"]), subtitle)])
-    for text in paragraphs:
-        story.append(Paragraph(escape(text), body))
+    for item in paragraphs:
+        if isinstance(item, dict):
+            story.append(Paragraph(escape(item["heading"]), heading))
+        else:
+            story.append(Paragraph(escape(item), body))
 SimpleDocTemplate(str(out), pagesize=A4, leftMargin=54, rightMargin=54,
                   topMargin=48, bottomMargin=50,
                   title=source["title"], author="SlotDrop Group 1").build(
@@ -76,7 +86,9 @@ rendered.close()
 layout = {"pageCount": len(reader.pages), "pageSize": "A4",
           "fontFamily": "Times New Roman", "fontSizes": sorted(sizes),
           "fonts": sorted(fonts), "bodyLeadingPoints": 10, "lineSpacing": 1,
-          "wordCount": len(re.findall(r"\S+", " ".join(sum(source["pages"], [])))),
+          "wordCount": len(re.findall(r"\S+", " ".join(
+              item["heading"] if isinstance(item, dict) else item
+              for page in source["pages"] for item in page))),
           "pdfBytes": out.stat().st_size, "visualInspection": "Required after rendering"}
 (evidence / "reflection-v2-layout.json").write_text(json.dumps(layout, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(layout, indent=2))
