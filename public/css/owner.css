@@ -130,3 +130,9 @@
 .owner-page .inventory-readiness { padding: 15px 18px; background: white; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 6px; margin: 4px 0 20px; font-size: 14px; }
 .owner-page .inventory-readiness[data-state='empty'], .owner-page .inventory-readiness[data-state='soon'] { border-left-color: var(--error); }
 .owner-page .inventory-readiness:empty { display: none; }
+.owner-page #reset-bookings { margin: 0 0 16px; }
+.owner-page #reset-bookings-panel .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.owner-page #reset-bookings-message { overflow-wrap: anywhere; }
+.owner-page #reset-bookings-message.error { color: var(--error); }
+.owner-page #show-past-sessions { width: 100%; margin-top: 16px; }
+.owner-page #editor-context { overflow-wrap: anywhere; }

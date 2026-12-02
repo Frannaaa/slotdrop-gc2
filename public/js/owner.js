@@ -4,6 +4,7 @@ import {
   suggestedCutoff,
   cutoffRequestValue,
   changedOfferFields,
+  ownerSessionOrder,
   salesState,
   preferredServiceId,
   demoInventoryStatus,
@@ -42,6 +43,8 @@ let editingCutoff = null;
 let editingSnapshot = null;
 let salesViews = [];
 let savedBookings = [];
+let resetPreview = null;
+let showPastSessions = false;
 function element(tag, text, className) {
   const item = document.createElement(tag);
   if (text !== undefined) item.textContent = text;
@@ -57,6 +60,11 @@ function setBusy(value) {
   $("offer-fields").disabled = value;
   $("reset").disabled = value;
   $("refresh").disabled = value;
+  $("reset-bookings").disabled = value || !loaded;
+  $("confirm-reset-bookings").disabled = value || !loaded || !resetPreview ||
+    (!resetPreview.bookingIds.length && !resetPreview.holdIds.length);
+  $("cancel-reset-bookings").disabled = value;
+  $("show-past-sessions").disabled = value || !catalog.slots.some(slot => Date.parse(slot.startsAt) <= Date.now());
   $("sessions").inert = value;
   $("save").disabled =
     value ||
@@ -87,6 +95,10 @@ function preview() {
     }
     const standard = cents(field("offerPriceCentavos").value),
       buddy = cents(field("buddyPriceCentavos").value, true);
+    if (buddy !== null && buddy >= standard) {
+      $("net-preview").textContent = "Lower the buddy price below the offer price, or clear it to turn off buddy pricing.";
+      return;
+    }
     const net = (price) =>
       price - commissionPerSeat(price, catalog.commissionBasisPoints);
     $("net-preview").textContent =
@@ -101,6 +113,10 @@ function preview() {
   }
 }
 function defaultCutoff() {
+  if (editingSnapshot?.startsAt === null) {
+    $("cutoff-hint").textContent = "Practice booking · No booking cutoff.";
+    return;
+  }
   const service = catalog.services.find(
     (item) => item.id === Number($("service").value),
   );
@@ -129,6 +145,7 @@ function reset() {
   // form.reset() can reselect a retired fixture after the catalog migration.
   $("service").value = preferredServiceId(catalog.services, $("service").value);
   $("editor-title").textContent = "Create a session";
+  $("editor-context").textContent = "Create a new dated offer. To change an existing offer, choose Edit offer on its card.";
   $("save").textContent = "Save session offer";
   $("status-field").hidden = true;
   for (const name of ["serviceId", "startsAt", "originalPriceCentavos"])
@@ -141,7 +158,7 @@ function reset() {
   message("form-message", "");
   setBusy(false);
 }
-function edit(slot) {
+function edit(slot, reveal = true) {
   if (busy || Date.parse(slot.startsAt) <= Date.now()) return;
   reset();
   editingSnapshot = { ...slot };
@@ -149,6 +166,9 @@ function edit(slot) {
   editing = slot.id;
   manualCutoff = true;
   $("editor-title").textContent = "Edit session #" + slot.id;
+  $("editor-context").textContent = slot.serviceName + " · " + slot.providerName + " · " +
+    (slot.startsAt === null ? practiceChoiceLabel(slot) : time(slot.startsAt)) +
+    ". Change the offer price, buddy price or released seats below. Buddy price must stay below the offer price, or leave it blank.";
   $("save").textContent = "Save session changes";
   $("status-field").hidden = false;
   $("service").value = String(slot.serviceId);
@@ -180,8 +200,10 @@ function edit(slot) {
     ? "Practice booking · No booking cutoff."
     : "This deadline belongs to this session. An elapsed deadline closes new bookings.";
   preview();
-  $("editor-title").scrollIntoView({ behavior: "smooth", block: "start" });
-  (practice ? field("offerPriceCentavos") : $("cutoff")).focus({ preventScroll: true });
+  if (reveal) {
+    $("editor-title").scrollIntoView({ behavior: "instant", block: "start" });
+    field("offerPriceCentavos").focus({ preventScroll: true });
+  }
   setBusy(false);
 }
 function renderMetrics(metrics) {
@@ -268,12 +290,17 @@ function refreshSalesStates() {
 function renderSessions() {
   salesViews = [];
   $("sessions").replaceChildren();
-  $("session-count").textContent = catalog.slots.length + " sessions";
-  if (!catalog.slots.length) {
-    $("sessions").textContent = "No sessions yet. Create your first offer.";
+  const now = Date.now();
+  const past = catalog.slots.filter(slot => Date.parse(slot.startsAt) <= now).length;
+  $("session-count").textContent = (catalog.slots.length - past) + " current / practice · " + past + " past";
+  $("show-past-sessions").textContent = showPastSessions ? "Hide past sessions" : "Show past sessions (" + past + ")";
+  $("show-past-sessions").hidden = past === 0;
+  const visibleSlots = ownerSessionOrder(catalog.slots, now).filter(slot => showPastSessions || !(Date.parse(slot.startsAt) <= now));
+  if (!visibleSlots.length) {
+    $("sessions").textContent = past ? "No current offers. Create a new session or view past sessions below." : "No sessions yet. Create your first offer.";
     return;
   }
-  for (const slot of catalog.slots) {
+  for (const slot of visibleSlots) {
     const viewSlot = {
       ...slot,
       serviceActive: catalog.services.find(
@@ -426,6 +453,7 @@ async function load() {
       api("/api/bookings"),
     ]);
     catalog = next;
+    $("reset-bookings").hidden = !catalog.demoResetEnabled;
     savedBookings = bookings;
     const selected = $("service").value;
     $("service").replaceChildren();
@@ -476,6 +504,8 @@ form.addEventListener("submit", async (event) => {
       offerPriceCentavos: cents(field("offerPriceCentavos").value),
       buddyPriceCentavos: cents(field("buddyPriceCentavos").value, true),
     };
+    if (body.buddyPriceCentavos !== null && body.buddyPriceCentavos >= body.offerPriceCentavos)
+      throw new Error("Buddy price must be below the offer price. Lower the buddy price or leave it blank to turn off buddy pricing.");
     if (editingSnapshot?.startsAt !== null) {
       body.bookingClosesAt = cutoffRequestValue($("cutoff").value, editingCutoff);
     }
@@ -495,13 +525,18 @@ form.addEventListener("submit", async (event) => {
       });
     setBusy(true);
     message("form-message", "Saving…");
+    const savedId = editing;
     await api(editing ? "/api/slots/" + editing : "/api/slots", {
       method: editing ? "PATCH" : "POST",
       body: JSON.stringify(body),
     });
     setBusy(false);
-    reset();
+    if (savedId === null) reset();
     const refreshed = await load();
+    if (savedId !== null && refreshed) {
+      const savedOffer = catalog.slots.find(slot => slot.id === savedId);
+      if (savedOffer) edit(savedOffer, false);
+    }
     message(
       "form-message",
       refreshed
@@ -514,6 +549,67 @@ form.addEventListener("submit", async (event) => {
   } finally {
     setBusy(false);
   }
+});
+async function startBookingReset() {
+  if (busy || !loaded) return;
+  setBusy(true);
+  resetPreview = null;
+  $("reset-bookings-panel").hidden = true;
+  message("reset-bookings-message", "Checking demo bookings and seat holds…");
+  try {
+    const next = await api("/api/owner/reset-bookings");
+    if (!next || ![next.bookingIds, next.holdIds].every(list => Array.isArray(list) && list.length <= 200 && list.every(id => typeof id === "string")) ||
+      ![next.bookedSeats, next.heldSeats].every(count => Number.isSafeInteger(count) && count >= 0))
+      throw new Error("The reset preview could not be read. Click Reset demo bookings to try again.");
+    resetPreview = next;
+    $("reset-bookings-summary").textContent =
+      `Demo bookings: ${resetPreview.bookingIds.length} (${resetPreview.bookedSeats} seats). Active holds: ${resetPreview.holdIds.length} (${resetPreview.heldSeats} seats).` +
+      (resetPreview.hasMore ? " More records remain; repeat with a new preview after this batch." : "") +
+      " Bookings made after this preview are kept. Closed or past sessions will stay closed.";
+    $("reset-bookings-panel").hidden = false;
+    message("reset-bookings-message", resetPreview.bookingIds.length || resetPreview.holdIds.length ? "Review this reset before confirming." : "There are no bookings or active holds to reset.");
+  } catch (error) {
+    message("reset-bookings-message", error.message, true);
+  } finally {
+    setBusy(false);
+  }
+}
+async function confirmBookingReset() {
+  if (busy || !loaded || !resetPreview) return;
+  setBusy(true);
+  message("reset-bookings-message", "Restoring demo seats…");
+  try {
+    const result = await api("/api/owner/reset-bookings", {
+      method: "POST",
+      body: JSON.stringify({ bookingIds: resetPreview.bookingIds, holdIds: resetPreview.holdIds, confirmation: "RESET DEMO BOOKINGS" }),
+    });
+    resetPreview = null;
+    $("reset-bookings-panel").hidden = true;
+    setBusy(false);
+    const refreshed = await load();
+    message("reset-bookings-message", `Seats restored: ${result.restoredSeats}. Demo bookings cancelled: ${result.cancelledBookings}. Holds released: ${result.releasedHolds}.` +
+      (refreshed ? " Saved receipts remain in Your bookings." : " Reset saved, but data could not refresh. Use Refresh data to check."), !refreshed);
+  } catch (error) {
+    // Keep exactly the original IDs: a lost response must never reset later bookings.
+    message("reset-bookings-message", error.message + " Confirm reset again to retry the same preview; later bookings will be kept.", true);
+  } finally {
+    setBusy(false);
+  }
+}
+$("reset-bookings").addEventListener("click", startBookingReset);
+$("confirm-reset-bookings").addEventListener("click", confirmBookingReset);
+$("cancel-reset-bookings").addEventListener("click", () => {
+  if (busy) return;
+  resetPreview = null;
+  $("reset-bookings-panel").hidden = true;
+  message("reset-bookings-message", "Bookings kept. Nothing was reset.");
+  $("reset-bookings").focus();
+});
+$("show-past-sessions").addEventListener("click", () => {
+  if (busy) return;
+  showPastSessions = !showPastSessions;
+  renderSessions();
+  refreshSalesStates();
 });
 $("service").addEventListener("change", defaultCutoff);
 $("starts").addEventListener("input", defaultCutoff);

@@ -16,6 +16,16 @@ import pypdfium2 as pdfium
 
 root = Path(__file__).resolve().parents[1]
 source = json.loads((root / "docs/SlotDrop_Final_Reflection.source.json").read_text(encoding="utf-8"))
+markdown = ["# " + source["title"], source["subtitle"]]
+headings = {(item["page"], item["beforeParagraph"]): item["title"]
+            for item in source.get("sectionHeadings", [])}
+for page_index, paragraphs in enumerate(source["pages"]):
+    for paragraph_index, text in enumerate(paragraphs):
+        heading = headings.get((page_index + 1, paragraph_index))
+        if heading:
+            markdown.append("## " + heading)
+        markdown.append(text)
+(root / "docs/SlotDrop_Final_Reflection.md").write_text("\n\n".join(markdown) + "\n", encoding="utf-8")
 font_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
 pdfmetrics.registerFont(TTFont("ReflectionTimes", str(font_dir / "times.ttf")))
 pdfmetrics.registerFont(TTFont("ReflectionTimesBold", str(font_dir / "timesbd.ttf")))
@@ -29,11 +39,13 @@ body = ParagraphStyle("body", fontName="ReflectionTimes", fontSize=10, leading=1
 title = ParagraphStyle("title", parent=body, fontName="ReflectionTimesBold",
                        alignment=TA_CENTER, spaceAfter=7)
 subtitle = ParagraphStyle("subtitle", parent=body, alignment=TA_CENTER, spaceAfter=14)
+section = ParagraphStyle("section", parent=body, fontName="ReflectionTimesBold",
+                         alignment=0, spaceBefore=4, spaceAfter=4, keepWithNext=True)
 
 def footer(canvas, document):
     canvas.saveState()
     canvas.setFont("ReflectionTimes", 10)
-    canvas.drawString(54, 34, "SlotDrop, Group 1")
+    canvas.drawString(54, 34, "SlotDrop, Group 3")
     canvas.drawRightString(A4[0] - 54, 34, str(document.page))
     canvas.restoreState()
 
@@ -44,11 +56,14 @@ for index, paragraphs in enumerate(source["pages"]):
     else:
         story.extend([Paragraph(escape(source["title"]), title),
                       Paragraph(escape(source["subtitle"]), subtitle)])
-    for text in paragraphs:
+    for paragraph_index, text in enumerate(paragraphs):
+        heading = headings.get((index + 1, paragraph_index))
+        if heading:
+            story.append(Paragraph(escape(heading), section))
         story.append(Paragraph(escape(text), body))
 SimpleDocTemplate(str(out), pagesize=A4, leftMargin=54, rightMargin=54,
                   topMargin=48, bottomMargin=50,
-                  title=source["title"], author="SlotDrop Group 1").build(
+                  title=source["title"], author="SlotDrop Group 3").build(
                       story, onFirstPage=footer, onLaterPages=footer)
 reader = PdfReader(str(out))
 assert len(reader.pages) == 2, f"Expected exactly 2 pages, got {len(reader.pages)}"
@@ -77,6 +92,7 @@ layout = {"pageCount": len(reader.pages), "pageSize": "A4",
           "fontFamily": "Times New Roman", "fontSizes": sorted(sizes),
           "fonts": sorted(fonts), "bodyLeadingPoints": 10, "lineSpacing": 1,
           "wordCount": len(re.findall(r"\S+", " ".join(sum(source["pages"], [])))),
+          "sectionHeadings": list(headings.values()),
           "pdfBytes": out.stat().st_size, "visualInspection": "Required after rendering"}
 (evidence / "reflection-v2-layout.json").write_text(json.dumps(layout, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(layout, indent=2))

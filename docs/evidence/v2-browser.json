@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T14:14:13.273Z",
-  "sourceCommit": "local working copy",
+  "checkedAt": "2026-12-02T14:03:12.004Z",
+  "sourceCommit": "040725c92852544a823c25eae59f986c8a569b8c",
   "environment": "Actual Chromium pages and HTTP routes; disposable PGlite fixture, never deployed data",
   "checks": [
     {
@@ -25,9 +25,15 @@
       }
     },
     {
+      "name": "Selection request failures end Loading and Retry recovers without saving",
+      "status": "passed",
+      "bookingCountUnchanged": true,
+      "recovered": true
+    },
+    {
       "name": "Rapid duplicate Confirm saves exactly one booking",
       "status": "passed",
-      "receiptId": "8555826d-30e0-4bf7-ac44-7a7a948739c4",
+      "receiptId": "07f90eec-ba2c-4617-a69d-fef296f4031c",
       "bookingPosts": 1,
       "bookedSeatIncrement": 1
     },
@@ -39,7 +45,7 @@
     {
       "name": "Confirmation refresh reads the saved ID without a new save",
       "status": "passed",
-      "receiptId": "8555826d-30e0-4bf7-ac44-7a7a948739c4",
+      "receiptId": "07f90eec-ba2c-4617-a69d-fef296f4031c",
       "bookingPosts": 1
     },
     {
@@ -62,11 +68,11 @@
   "pageErrors": [],
   "uspIntegration": {
     "status": "basic_handoff_verified",
-    "receiptHoldId": "509aa072-f8f5-4a89-a0cd-7feff4c766b2",
+    "receiptHoldId": "5acdf2bf-a565-4e7d-91f6-28d8052bf525",
     "unknownHoldRefusalStatus": 404,
     "unknownHoldRefusalMessage": "Seat hold not found. Start a new reservation.",
     "additionalEvidence": "Run tools/check-final-hold-browser.mjs for expiry, own-held zero availability, refresh and uncertain-result retry."
   },
-  "passed": 10,
+  "passed": 11,
   "failed": 0
 }

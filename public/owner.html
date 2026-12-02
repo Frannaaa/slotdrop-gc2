@@ -45,6 +45,17 @@
         <p class="eyebrow">SAVED TRANSACTIONS</p>
         <h2 id="receipts-title">Your bookings.</h2>
         <p class="hint">Amounts and session dates are saved at booking time. Later offer edits leave these receipts unchanged.</p>
+        <button id="reset-bookings" type="button" hidden>Reset demo bookings</button>
+        <div id="reset-bookings-panel" class="demo-note" hidden role="region" aria-label="Confirm demo booking reset">
+          <strong>Refill seats for another demo</strong>
+          <p id="reset-bookings-summary"></p>
+          <p>Saved receipts will be marked cancelled. Active holds in this preview will be released. Prices, seat allocations and session dates stay the same. No real payment or refund takes place.</p>
+          <div class="actions">
+            <button id="confirm-reset-bookings" type="button">Confirm reset</button>
+            <button id="cancel-reset-bookings" type="button">Keep bookings</button>
+          </div>
+        </div>
+        <p id="reset-bookings-message" role="status" aria-live="polite"></p>
         <div id="bookings" class="panel">Loading bookings…</div>
       </section>
       <div class="workspace">
@@ -54,6 +65,7 @@
             <button type="button" id="reset">New session</button>
           </div>
           <form id="offer-form">
+            <p id="editor-context" class="hint"></p>
             <fieldset id="offer-fields">
             <label
               >Activity<select name="serviceId" id="service" required></select
@@ -140,6 +152,7 @@
             <span id="session-count"></span>
           </div>
           <div id="sessions">Loading sessions…</div>
+          <button id="show-past-sessions" type="button">Show past sessions</button>
         </section>
       </div>
     </main>

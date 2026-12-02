@@ -3,6 +3,28 @@ import { test } from 'node:test';
 import { fixture } from './helpers.js';
 import { changedOfferFields } from '../public/js/owner-policy.js';
 
+test('practice prices and capacity save without a date or cutoff while preserving buddy-price rules', async () => {
+  const f = await fixture();
+  try {
+    await f.db.query('UPDATE slots SET starts_at=NULL,booking_closes_at=NULL WHERE id=1');
+    const patch = async body => {
+      const response = await fetch(f.base+'/api/slots/1', {
+        method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
+      });
+      return { status:response.status, body:await response.json() };
+    };
+    const saved = await patch({capacity:20,offerPriceCentavos:150000,buddyPriceCentavos:140000});
+    assert.equal(saved.status,200);
+    assert.equal(saved.body.capacity,20);
+    assert.equal(saved.body.startsAt,null);
+    assert.equal(saved.body.bookingClosesAt,null);
+    assert.equal(saved.body.offerPriceCentavos,150000);
+    assert.equal(saved.body.buddyPriceCentavos,140000);
+    assert.equal((await patch({offerPriceCentavos:130000})).status,400);
+    assert.equal((await patch({offerPriceCentavos:130000,buddyPriceCentavos:null})).status,200);
+  } finally { await f.close(); }
+});
+
 test('a stale price-only editor preserves a later pause, capacity and deadline change', async () => {
   const f = await fixture();
   try {

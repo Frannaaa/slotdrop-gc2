@@ -13,7 +13,7 @@ export function errorHandler(error, _req, res, next) {
   if (['charset.unsupported', 'encoding.unsupported'].includes(error.type)) {
     return res.status(415).json({ error: { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Use UTF-8 JSON with a supported content encoding.' } });
   }
-  if ([400, 404, 409, 503].includes(error.status) && typeof error.code === 'string') {
+  if ([400, 403, 404, 409, 503].includes(error.status) && typeof error.code === 'string') {
     // details carries safe extras such as the fresh quote on PRICE_CHANGED.
     return res.status(error.status).json({ error: { code: error.code, message: error.message, ...error.details } });
   }

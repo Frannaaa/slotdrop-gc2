@@ -3,7 +3,7 @@
   "pageSize": "A4",
   "fontFamily": "Times New Roman",
   "fontSizes": [
-    10
+    10.0
   ],
   "fonts": [
     "/AAAAAA+TimesNewRomanPS-BoldMT",
@@ -12,7 +12,14 @@
   ],
   "bodyLeadingPoints": 10,
   "lineSpacing": 1,
-  "wordCount": 1500,
-  "pdfBytes": 97579,
-  "visualInspection": "Both rendered pages inspected on 2026-11-30: readable Times New Roman 10 pt, no clipping/overflow; numerical final decision retained."
+  "wordCount": 1728,
+  "sectionHeadings": [
+    "1. What we improved, and why",
+    "2. Our USP, visible on screen",
+    "3. The one GC2 comment we prioritized",
+    "4. What broke, and what we learned from fixing it",
+    "5. What we know now, and what we would build next"
+  ],
+  "pdfBytes": 98567,
+  "visualInspection": "Required after rendering"
 }

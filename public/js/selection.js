@@ -115,8 +115,6 @@ async function refresh() {
     return;
   }
 
-  notice(chosenSession, "Loading session details...");
-
   let activeHold = null;
   if (reservation) {
     try {
@@ -135,6 +133,8 @@ async function refresh() {
     }
   }
 
+  notice(chosenSession, "Loading session details...");
+
   const sessionRequest = request("/api/slots/" + slotId)
     .then(slot => {
       if (current === generation) {
@@ -144,6 +144,7 @@ async function refresh() {
     })
   .catch(error => {
     if (current === generation) {
+      notice(chosenSession, "Session details could not be loaded. Refresh quote to try again.", true);
       notice(status, error.message, true);
     }
     return { ok: false, error };
@@ -220,7 +221,11 @@ form.addEventListener("submit", async (event) => {
       holdId: hold.id, expiresAt: hold.expiresAt, serverNow: hold.serverNow }));
     navigating = true;
   } catch (error) {
-    if (error.holdInactive || (error.status >= 400 && error.status < 500 && !reservation?.id)) clearReservation();
+    // A transient refusal can follow an earlier POST whose reply was lost.
+    // Keep its request ID so the next attempt recovers that hold instead of
+    // reserving the same customer's seats again.
+    const transientRefusal = error.status === 408 || error.status === 425 || error.status === 429;
+    if (error.holdInactive || (error.status >= 400 && error.status < 500 && !transientRefusal && !reservation?.id)) clearReservation();
     notice(status, error.uncertain
       ? "Could not confirm your seat hold. Retry seat hold sends the same reservation request."
       : error.message, true);

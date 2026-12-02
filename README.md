@@ -1,6 +1,6 @@
 # SlotDrop
 
-Group 1 · ITMGT 45.03-YZW
+Group 3 · ITMGT 45.03-YZW
 
 SlotDrop helps people near Katipunan find and book released workshop seats. Studios set their own allocation, booking cutoff and optional buddy price. The course demo uses sourced studio details and simulates all offers, bookings and payments.
 
@@ -33,7 +33,7 @@ The current brief replaces the older Final document list. Submit the [two-page g
 
 Use [the V2 execution checklist](docs/final-submission-audit.md), [timed run sheet](docs/final-v2-run-sheet.md) and [testing checklist](docs/final-testing-requirements.md). The older report, refusal document, changes document and GC2-feedback-response document are historical references, not required V2 submissions. No new outsider test or GC2 recording is required.
 
-Our USP is a server-enforced ten-minute workshop seat hold. The integration branch connects Selection, held Checkout and the saved receipt, including visible countdowns and atomic hold-to-booking conversion. See [the integration QA](docs/qa-final-hold-integration-2026-11-30.md) and [API handoff](docs/routes.md#seat-holds-and-teammate-handoff). Independent review, main/deployment verification and the final tag remain release gates; local browser evidence is not a completed live defense.
+Our USP is a server-enforced ten-minute workshop seat hold. Selection, held Checkout and the saved receipt are integrated on reviewed main, including visible countdowns and atomic hold-to-booking conversion. Janelle approved PR100 before its December 1 merge and deployment. See [the integration QA](docs/qa-final-hold-integration-2026-11-30.md), [API handoff](docs/routes.md#seat-holds-and-teammate-handoff) and [current Final checklist](docs/final-submission-audit.md). The separate December 2 Owner reset/editor update in PR104 still needs independent review. The `final-v1.0` tag and Canvas submission must be verified separately; automated evidence does not establish what was performed in the room.
 
 We chose ONE actual GC2 comment: the approximately 22-second cold start. Health pings are configured every ten minutes; successful automatic executions and HTTP 200 have been observed. Warm and test the site before the defense and keep the local backup ready. A scheduled pinger does not guarantee uninterrupted responsiveness.
 
@@ -51,6 +51,10 @@ npm run demo
 ```
 
 Open [Home](http://localhost:3000/) or [Owner](http://localhost:3000/owner.html). The demo keeps its PGlite data in `.local-data/`. Run `npm run check`, `npm test` and `npm run check:sql` to check code, API behavior and schema constraints.
+
+Owner lists reusable practice offers and upcoming dates first. Choose **Edit offer**, change the price, buddy price, released seats or dated booking deadline, then **Save session changes**. The saved offer stays selected. If the offer price drops below its existing buddy price, lower or clear the buddy price too. Past sessions are read-only under **Show past sessions**.
+
+For another classroom run, choose **Reset demo bookings** under **Your bookings**, review the seat counts, then **Confirm reset**. It cancels only the previewed demo bookings and releases the previewed active holds, refreshing availability and metrics. Saved receipt IDs and amounts remain visible. New bookings made after the preview are kept; retrying the same preview cannot cancel them. A reset does not reopen expired sessions, change allocations or process refunds. `npm run demo` enables this control; other servers require `DEMO_RESET_ENABLED=true`. This public Owner workspace and its reset control are for simulated data only.
 
 ## PostgreSQL and deployment
 

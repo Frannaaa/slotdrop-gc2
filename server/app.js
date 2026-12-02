@@ -17,6 +17,7 @@ export function createApp({
   clock = () => new Date(),
   checkDatabaseHealth = process.env.NODE_ENV === 'production',
   bookingRateLimit,
+  demoResetEnabled = process.env.DEMO_RESET_ENABLED === 'true',
 } = {}) {
   const app = express();
   app.use(express.json({ limit: '16kb' }));
@@ -25,7 +26,7 @@ export function createApp({
   app.use('/api/slots', slotRouter(db, clock));
   app.use('/api/pricing', pricingRouter(db, clock));
   app.use('/api/holds', holdRouter(db, clock));
-  app.use('/api', ownerRouter(db, clock));
+  app.use('/api', ownerRouter(db, clock, demoResetEnabled));
   app.use('/api', providerRouter(db, clock));
   app.use('/api/bookings', bookingRateLimiter(bookingRateLimit));
   app.use('/api/bookings', bookingRouter(db, clock));

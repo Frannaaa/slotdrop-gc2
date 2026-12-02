@@ -1,6 +1,6 @@
 # Assistance record
 
-This records Group 1’s AI assistance. Each teammate records their own uses and links the relevant entry from their PR.
+This records Group 3’s AI assistance. Each teammate records their own uses and links the relevant entry from their PR.
 
 | Date | Member | Tool | What we asked for | What we kept or changed | How we checked it |
 |---|---|---|---|---|---|
@@ -210,3 +210,37 @@ Fran used Codex to review Janelle's exact-head approval of PR96 and merge that r
 Codex helped implement stable hold request storage, authoritative hold reads/countdowns, the five-field browser handoff, explicit seat-change release and expired-hold recovery; preserve legacy Checkout links; retain the exact pending booking through manual 429 retry; validate quote/receipt hold identity; prevent cached/stale hold state after Back; restore the regression cases removed by PR99; and add held/null/missing/escaped receipt checks. Browser fixtures use real routes and isolated databases, a controlled clock and deliberately lost/limited responses. No live booking data was written by this sweep.
 
 Ten hold-browser scenarios passed locally, including full Browse-to-receipt flow, all seats held by one customer, Back after save, Refresh, expiry/refusal, lost-response recovery after expiry, 429 retry, wrong-hold quote rejection and price re-acceptance. The tinker runner and full suite are rerun after these changes; measured results are recorded in docs/qa-final-hold-integration-2026-11-30.md and the JSON evidence. CI rechecks real PostgreSQL and browser behavior before merge. Codex also revised the two-page reflection and reconciled the written run sheet with Janelle's November 30 timing feedback. No final tag, independent approval of Fran's new code, deployed frontend release or Canvas submission is claimed.
+
+## 2026-12-02 - Owner demo reset and offer editor
+
+Fran asked Codex to add a reset button that refills demo seats and investigate Edit offer. Codex inspected the deployed Owner UI read-only, identified old disabled sessions preceding editable inventory, and verified the buddy-price restriction. It implemented the opt-in reset preview/confirmation and transactional cancellation/release of explicit IDs, preserving receipt amounts and later bookings. It also put current/practice offers before the archive, improved editing guidance and price validation, retained the saved editor, and fixed the practice cutoff explanation after refresh.
+
+Codex helped write API and UI recovery tests, update the route contract/README, and inspect actual Chrome flows with isolated fixture data, including phone layout. The full local suite passed 188 tests with three PostgreSQL-only skips; six focused tests passed after the last hint fix. Syntax, SQL scenarios and whitespace checks passed. See [the detailed QA note](docs/qa-owner-controls-2026-12-02.md). Real PostgreSQL CI and an independent teammate review remain merge gates. No deployed bookings were reset by these checks, no release tag was moved, and the individual assignment is outside this change.
+
+## 2026-12-02 - Final V2 requirements and current release evidence
+
+Fran supplied the Final Phase 2 V2 brief and asked Codex to continue the Owner release and verify the requirements. Codex checked PR100's actual independent approval/deployment, found the missing final-v1.0 tag, distinguished the individual cover PDF from the two-page group reflection, and reconciled stale active checklist/README/reflection statements. The reflection preserves all five answers and the 10% commission / 27-of-64-seat final decision. The builder now exports its matching Markdown from the same source.
+
+December 2 deployed read-only preflight passed all 16 checks and found 21 available demo offers. Disposable HTTP Final checks and transaction smoke passed, including five Owner metrics, hold conversion/expiry and duplicate-request recovery. The numerical business example was recomputed from its stated assumptions. No live booking was reset. The latest observed scheduled ping is recorded honestly rather than treated as a guarantee of warmth.
+
+The laptop execution environment disconnected before these document edits were written locally. Codex continued through the existing GitHub connection, scoped the existing browser/PDF workflow to the feature branch, and arranged regeneration of the two-page PDF, previews and measured reports on that branch. Fresh workflow results and visual inspection are recorded with the release review. Independent teammate approval, the reviewed-main release/tag and Canvas or in-room actions are not claimed before they occur.
+
+Fresh verification for this audit: source ac0a26d passed the V2 workflow (10 tinker/browser checks, 10 hold/browser scenarios and four HTTP/Owner rehearsal groups) and PostgreSQL CI. The Windows build committed generated artifacts as 77cda18. The PDF has two A4 pages, TNR 10 pt, single spacing and 1,499 words. Codex inspected both generated page images and found no clipping or overlap; matching Markdown was checked against its source. A new health-ping and deployed read-only preflight passed. Independent review, final release/tag and Canvas/in-room actions remain unclaimed.
+
+## 2026-12-02 - Expanded reflection and Final V2 bug sweep
+
+Fran asked Codex to use the available reflection space while keeping it structured, and to sweep the app against the final specs. Codex kept the five required answers, added matching numbered headings and expanded the business promise, ten-minute trade-off, receipt-preserving reset and phased pilot. The regenerated reflection has 1,728 words on exactly two A4 pages, Times New Roman 10 pt and single spacing. Both final pages were visually inspected; the numerical closing decision and modeled assumptions remain intact.
+
+The sweep reproduced a Selection recovery bug: a failed session request left the details region saying Loading alongside its error. Codex added a failing regression, replaced that stale loading text, and verified successful Retry without a save. It also added an actual-browser Owner runner covering offer edits, reset cancellation/confirmation, preserved receipt amounts, safe retry after a lost reset response, later bookings/holds, request recovery and phone widths. The existing V2 workflow now runs and retains that report.
+
+Local verification passed 190 of 193 tests with zero failures and three PostgreSQL-only skips, all 11 tinker/browser checks, ten hold/browser scenarios, eight Owner/browser scenarios, eight SQL groups and four HTTP rehearsal groups. Fresh PostgreSQL CI is a release gate. No live booking mutation, independent review, final tag, room performance or submission is claimed. See docs/qa-final-sweep-2026-12-02.md for the measured scope and limits.
+
+The first follow-up source passed 193 of 193 tests on real PostgreSQL with no skips. One of its two browser jobs exposed an existing test-helper navigation race while the other passed. Codex replaced absent-element readiness predicates with exact destination-URL and existing-control waits, retaining the same Back and no-save assertions. The corrected runner is rechecked locally and in CI before reporting the branch complete.
+
+## 2026-12-02 - Group 3 correction and pending-PR retry integration
+
+Fran explicitly corrected the class group number to Group 3. Codex corrected the active README, reflection subtitle, PDF footer/author and slide-content label. Existing branch names and historical commits keep their legacy g1 identifiers. The corrected reflection remains two pages, 1,728 words, TNR 10 pt and single spacing; both pages were inspected.
+
+Checking the open PRs found Fran's unmerged PR101 retry fix. Codex reproduced its lost hold response followed by HTTP 429 on the current candidate: the next attempt created two holds instead of one. It retained PR101's Selection correction and real-browser regression in PR104, preserving the newer reflection and current Owner work. The corrected regression now makes three attempts with one identical request body, one hold and no booking. All eleven hold-browser scenarios passed locally; the full suite and all thirty browser scenarios are rerun for this updated candidate. PR101 remains open as an explicitly superseded source, not a separate final PDF to merge. PR90 is an older approved Home change; PR73/74 are backup branches. No old PR was merged or closed by this check.
+
+The latest supplied Final Phase 2 V2 brief was read again. No extra cancelled written deliverables were introduced. The GC message is a draft only; no group message or review-request notification was sent.

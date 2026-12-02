@@ -27,19 +27,31 @@ async function selection() {
   await page.goto(url("/detail.html?slotId=1"));
   await page.locator("#continue").waitFor({ state: "visible" });
   await page.locator("#continue").click();
-  await page.waitForFunction(() => !document.querySelector("#continue")?.disabled);
+  await page.waitForURL(/\/selection\.html\?/);
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#continue");
+    return button?.tagName === "BUTTON" && !button.disabled;
+  });
 }
 async function checkout() {
   await selection();
   await page.locator("#continue").click();
-  await page.waitForFunction(() => !document.querySelector("#acceptPrice")?.disabled);
+  await page.waitForURL(/\/checkout\.html\?/);
+  await page.waitForFunction(() => {
+    const checkbox = document.querySelector("#acceptPrice");
+    return checkbox && !checkbox.disabled;
+  });
 }
 async function backToSelection() {
   // BFCache can restore a page without a new load event.
   try { await page.goBack({ waitUntil: "commit", timeout: 4000 }); }
   catch (error) { if (!page.url().includes("/selection.html?")) throw error; }
+  await page.waitForURL(/\/selection\.html\?/);
   assert.ok(page.url().includes("/selection.html?"), "Back should return to Selection");
-  await page.waitForFunction(() => !document.querySelector("#continue")?.disabled);
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#continue");
+    return button?.tagName === "BUTTON" && !button.disabled;
+  });
 }
 try {
   await check("Back midway through the flow", async () => {
@@ -78,6 +90,23 @@ try {
     }
     assert.equal(await count(), before);
     return { messages };
+  });
+  await check("Selection request failures end Loading and Retry recovers without saving", async () => {
+    const before = await count();
+    const sessionPath = "**/api/slots/1";
+    await page.route(sessionPath, route => route.fulfill({ status: 503,
+      contentType: "application/json", body: JSON.stringify({ error: { code: "DATABASE_UNAVAILABLE", message: "Session temporarily unavailable" } }) }));
+    try {
+      await page.goto(url("/selection.html?slotId=1"));
+      await page.waitForFunction(() => /temporarily unavailable/.test(document.querySelector("#status").textContent));
+      assert.match(await page.locator("#chosenSession").textContent(), /could not be loaded/i);
+      assert.equal(await page.locator("#continue").isDisabled(), true);
+    } finally { await page.unroute(sessionPath); }
+    await page.locator("#retry").click();
+    await page.waitForFunction(() => !document.querySelector("#continue").disabled);
+    assert.doesNotMatch(await page.locator("#chosenSession").textContent(), /loading|could not/i);
+    assert.equal(await count(), before);
+    return { bookingCountUnchanged: true, recovered: true };
   });
   let receiptId;
   let bookingPosts = 0;

@@ -144,6 +144,36 @@ try {
     assert.equal(await t.holdCount(),1); assert.equal(await t.count(),0);
     return {holdRows:1,identicalRequest:true,bookings:0};
   });
+  await check('A rate-limited retry after a lost hold response keeps one reservation identity', async t => {
+    let attempts = 0;
+    await t.page.route('**/api/holds', async route => {
+      if (route.request().method() !== 'POST') return route.continue();
+      attempts++;
+      if (attempts === 1) {
+        await route.fetch();
+        return route.abort('failed');
+      }
+      if (attempts === 2) return route.fulfill({ status: 429, contentType: 'application/json',
+        body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'Hold traffic is high. Retry the same reservation.', retryAfterSeconds: 1 } }) });
+      return route.continue();
+    });
+    await t.page.goto(t.f.base + '/selection.html?slotId=1&quantity=1');
+    await t.page.waitForFunction(() => !document.querySelector('#continue').disabled);
+    await t.page.locator('#continue').click();
+    await t.page.waitForFunction(() => /Could not confirm your seat hold/.test(document.querySelector('#status').textContent));
+    assert.equal(await t.holdCount(), 1);
+    await t.page.locator('#continue').click();
+    await t.page.waitForFunction(() => /Hold traffic is high/.test(document.querySelector('#status').textContent));
+    await t.page.locator('#continue').click();
+    await t.page.waitForURL(/checkout\.html\?/);
+    await t.page.waitForFunction(() => !document.querySelector('#acceptPrice').disabled);
+    const posts = t.calls.filter(x => x.path === '/api/holds');
+    assert.equal(await t.holdCount(), 1, 'An uncertain hold retry must not reserve a second seat');
+    assert.equal(posts.length, 3);
+    assert.ok(posts.every(p => p.body === posts[0].body), 'All attempts preserve the first request ID and payload');
+    assert.equal(await t.count(), 0);
+    return { attempts, holdRows: 1, identicalRequest: true, bookings: 0 };
+  });
   await check('Back restores the same hold; Change seats releases it before another hold', async t => {
     const id = await t.heldCheckout();
     await t.page.goBack();

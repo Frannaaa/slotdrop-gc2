@@ -22,4 +22,6 @@ For the hold USP, prepare an expired hold before the slot. Do not make the room 
 
 `node tools/check-v2-browser.mjs` uses an isolated fixture and a real browser. Its report separates the basic handoff from the dedicated hold checks. Run `node tools/check-final-hold-browser.mjs` for ten full browser scenarios covering own-held zero public availability, expiry, Back/Refresh, rate-limit/manual retry and recovery after a lost response crosses expiry. `npm run check:final` verifies the backend conversion and Owner arithmetic. Local passes do not replace independent review, deployed verification or the live rehearsal.
 
+The December 2 follow-up adds Selection request-failure recovery to the V2 runner, bringing it to eleven checks. `node tools/check-owner-browser.mjs` adds eight real-browser checks for the Owner editor/reset, including lost-response retry and 320/375/390 px controls. All mutations in these runners use disposable fixtures. See [the follow-up sweep](qa-final-sweep-2026-12-02.md) for the updated reflection and measured results.
+
 Run two full 15-minute rehearsals out loud, with named speakers and a five-minute Q&A practice. Complete three successful full-flow rehearsals on the final build, check first-click responsiveness, and bring a tested local fallback.
