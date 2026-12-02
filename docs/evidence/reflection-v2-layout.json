@@ -3,7 +3,7 @@
   "pageSize": "A4",
   "fontFamily": "Times New Roman",
   "fontSizes": [
-    10
+    10.0
   ],
   "fonts": [
     "/AAAAAA+TimesNewRomanPS-BoldMT",
@@ -12,7 +12,7 @@
   ],
   "bodyLeadingPoints": 10,
   "lineSpacing": 1,
-  "wordCount": 1500,
-  "pdfBytes": 97579,
-  "visualInspection": "Both rendered pages inspected on 2026-11-30: readable Times New Roman 10 pt, no clipping/overflow; numerical final decision retained."
+  "wordCount": 1499,
+  "pdfBytes": 97580,
+  "visualInspection": "Required after rendering"
 }

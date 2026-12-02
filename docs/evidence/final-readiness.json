@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-11-30T14:15:41.335Z",
-  "sourceBaseCommit": "d7d5a49d915b053b0599e267b39c8663c7dd9ba0",
+  "checkedAt": "2026-12-02T11:44:22.137Z",
+  "sourceBaseCommit": "ac0a26d54b709534dcf9f03f894d6083bdee5191",
   "environment": "Disposable local database and actual HTTP routes; not a deployed release",
-  "node": "v24.19.0",
+  "node": "v22.23.5",
   "backendReady": true,
   "checks": [
     {
@@ -27,7 +27,7 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "02e3792a-7a8d-47bb-bc38-98692d025b73",
+        "requestId": "cd653d27-b479-447b-b8fe-424133ead2cf",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
@@ -37,14 +37,14 @@
       },
       "status": 201,
       "body": {
-        "id": "0016ae81-1920-4b01-abe2-fe83944d9ec9",
+        "id": "16b47bd1-79d9-4ab3-b4fe-b433ee9bb40e",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -55,7 +55,7 @@
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
         "holdId": null,
-        "createdAt": "2026-11-30T14:15:41.402Z"
+        "createdAt": "2026-12-02T11:44:22.178Z"
       }
     },
     {
@@ -74,14 +74,14 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "discountPercent": 14.5,
-        "quotedAt": "2026-11-30T14:15:41.321Z"
+        "quotedAt": "2026-12-02T11:44:22.126Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "69b473a6-1825-44f1-873b-d0b06f16f3bd",
+        "requestId": "36c6998a-1de4-4bf6-9753-3edaae996424",
         "slotId": 1,
         "quantity": 2,
         "customerName": "Final rehearsal fixture",
@@ -91,14 +91,14 @@
       },
       "status": 201,
       "body": {
-        "id": "d1f9413d-3594-4ad0-8965-111e1f1b7ae2",
+        "id": "86603b08-c4f5-49ab-add2-3cfeeada9874",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -109,22 +109,22 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-11-30T14:15:41.460Z"
+        "createdAt": "2026-12-02T11:44:22.206Z"
       }
     },
     {
       "method": "GET",
-      "path": "/api/bookings/d1f9413d-3594-4ad0-8965-111e1f1b7ae2",
+      "path": "/api/bookings/86603b08-c4f5-49ab-add2-3cfeeada9874",
       "status": 200,
       "body": {
-        "id": "d1f9413d-3594-4ad0-8965-111e1f1b7ae2",
+        "id": "86603b08-c4f5-49ab-add2-3cfeeada9874",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -135,14 +135,14 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-11-30T14:15:41.460Z"
+        "createdAt": "2026-12-02T11:44:22.206Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "69b473a6-1825-44f1-873b-d0b06f16f3bd",
+        "requestId": "36c6998a-1de4-4bf6-9753-3edaae996424",
         "slotId": 1,
         "quantity": 2,
         "customerName": "Final rehearsal fixture",
@@ -152,14 +152,14 @@
       },
       "status": 200,
       "body": {
-        "id": "d1f9413d-3594-4ad0-8965-111e1f1b7ae2",
+        "id": "86603b08-c4f5-49ab-add2-3cfeeada9874",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -170,7 +170,7 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-11-30T14:15:41.460Z"
+        "createdAt": "2026-12-02T11:44:22.206Z"
       }
     },
     {
@@ -179,11 +179,11 @@
       "status": 200,
       "body": [
         {
-          "id": "d1f9413d-3594-4ad0-8965-111e1f1b7ae2",
+          "id": "86603b08-c4f5-49ab-add2-3cfeeada9874",
           "slotId": 1,
           "quantity": 2,
           "status": "confirmed",
-          "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+          "sessionStartsAt": "2026-12-03T02:00:00.000Z",
           "originalUnitPriceCentavos": 300000,
           "offerUnitPriceCentavos": 270000,
           "pricingType": "buddy",
@@ -192,16 +192,16 @@
           "totalPriceCentavos": 513000,
           "platformFeeCentavos": 51300,
           "providerPayoutCentavos": 461700,
-          "createdAt": "2026-11-30T14:15:41.460Z",
+          "createdAt": "2026-12-02T11:44:22.206Z",
           "serviceName": "Beginner Mug Handbuilding",
           "providerName": "Demo Clay Corner"
         },
         {
-          "id": "0016ae81-1920-4b01-abe2-fe83944d9ec9",
+          "id": "16b47bd1-79d9-4ab3-b4fe-b433ee9bb40e",
           "slotId": 1,
           "quantity": 1,
           "status": "confirmed",
-          "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+          "sessionStartsAt": "2026-12-03T02:00:00.000Z",
           "originalUnitPriceCentavos": 300000,
           "offerUnitPriceCentavos": 270000,
           "pricingType": "standard",
@@ -210,7 +210,7 @@
           "totalPriceCentavos": 270000,
           "platformFeeCentavos": 27000,
           "providerPayoutCentavos": 243000,
-          "createdAt": "2026-11-30T14:15:41.402Z",
+          "createdAt": "2026-12-02T11:44:22.178Z",
           "serviceName": "Beginner Mug Handbuilding",
           "providerName": "Demo Clay Corner"
         }
@@ -236,18 +236,18 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "33a2c860-cf19-4fb5-a808-03d6be6be903",
+        "requestId": "71b5708b-df0c-4286-a973-9c488c5f040f",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "4ecfe8b6-b9e6-4e26-979d-8305d337c863",
+        "id": "5bad43ee-16a6-4619-879d-37bbf8270249",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-11-30T14:25:41.321Z",
-        "serverNow": "2026-11-30T14:15:41.321Z",
+        "expiresAt": "2026-12-02T11:54:22.126Z",
+        "serverNow": "2026-12-02T11:44:22.126Z",
         "remainingSeats": 0
       }
     },
@@ -255,7 +255,7 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "51893104-c0b9-405e-8166-1e8a82f2e032",
+        "requestId": "48675c5e-8e9c-4edb-9564-9f7bcecfbd9d",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
@@ -289,15 +289,15 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/holds/4ecfe8b6-b9e6-4e26-979d-8305d337c863",
+      "path": "/api/holds/5bad43ee-16a6-4619-879d-37bbf8270249",
       "status": 200,
       "body": {
-        "id": "4ecfe8b6-b9e6-4e26-979d-8305d337c863",
+        "id": "5bad43ee-16a6-4619-879d-37bbf8270249",
         "slotId": 1,
         "quantity": 1,
         "status": "released",
-        "expiresAt": "2026-11-30T14:25:41.321Z",
-        "serverNow": "2026-11-30T14:15:41.321Z",
+        "expiresAt": "2026-12-02T11:54:22.126Z",
+        "serverNow": "2026-12-02T11:44:22.126Z",
         "remainingSeats": 1
       }
     },
@@ -305,32 +305,32 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "caa8bab9-989c-4256-8a66-9be1a92026c3",
+        "requestId": "6c34c08d-7c36-4d29-8344-de794c0ad4ab",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "8b564d64-6017-445c-9996-fdea0336ba7a",
+        "id": "d9e5b34d-a0c0-4642-af64-bb4276fd18cb",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-11-30T14:25:41.321Z",
-        "serverNow": "2026-11-30T14:15:41.321Z",
+        "expiresAt": "2026-12-02T11:54:22.126Z",
+        "serverNow": "2026-12-02T11:44:22.126Z",
         "remainingSeats": 0
       }
     },
     {
       "method": "GET",
-      "path": "/api/holds/8b564d64-6017-445c-9996-fdea0336ba7a",
+      "path": "/api/holds/d9e5b34d-a0c0-4642-af64-bb4276fd18cb",
       "status": 200,
       "body": {
-        "id": "8b564d64-6017-445c-9996-fdea0336ba7a",
+        "id": "d9e5b34d-a0c0-4642-af64-bb4276fd18cb",
         "slotId": 1,
         "quantity": 1,
         "status": "expired",
-        "expiresAt": "2026-11-30T14:25:41.321Z",
-        "serverNow": "2026-11-30T14:25:41.321Z",
+        "expiresAt": "2026-12-02T11:54:22.126Z",
+        "serverNow": "2026-12-02T11:54:22.126Z",
         "remainingSeats": 1
       }
     },
@@ -338,24 +338,24 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "3f7f8e49-45bc-46a3-9b07-ae7a0b9a87a4",
+        "requestId": "a490efb6-277a-4e3c-a1be-16ac6c53d1b2",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
+        "id": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-11-30T14:35:41.321Z",
-        "serverNow": "2026-11-30T14:25:41.321Z",
+        "expiresAt": "2026-12-02T12:04:22.126Z",
+        "serverNow": "2026-12-02T11:54:22.126Z",
         "remainingSeats": 0
       }
     },
     {
       "method": "GET",
-      "path": "/api/pricing/quote?slotId=1&quantity=1&holdId=4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
+      "path": "/api/pricing/quote?slotId=1&quantity=1&holdId=a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
       "status": 200,
       "body": {
         "slotId": 1,
@@ -369,14 +369,14 @@
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
         "discountPercent": 10,
-        "quotedAt": "2026-11-30T14:25:41.321Z",
-        "holdId": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
-        "holdExpiresAt": "2026-11-30T14:35:41.321Z"
+        "quotedAt": "2026-12-02T11:54:22.126Z",
+        "holdId": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
+        "holdExpiresAt": "2026-12-02T12:04:22.126Z"
       }
     },
     {
       "method": "GET",
-      "path": "/api/pricing/quote?slotId=2&quantity=1&holdId=4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
+      "path": "/api/pricing/quote?slotId=2&quantity=1&holdId=a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
       "status": 409,
       "body": {
         "error": {
@@ -389,25 +389,25 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "4a00f69e-1878-4326-95eb-0e4f1f03f984",
+        "requestId": "f36ec2d4-c586-48c7-9ffd-5593d6492144",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 270000,
-        "holdId": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c"
+        "holdId": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d"
       },
       "status": 201,
       "body": {
-        "id": "81285102-d973-48c0-9ced-c9c0e011b46f",
+        "id": "a8f7b38c-6d59-4758-9a79-d515525b0042",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -417,8 +417,8 @@
         "totalPriceCentavos": 270000,
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
-        "holdId": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
-        "createdAt": "2026-11-30T14:15:41.677Z"
+        "holdId": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
+        "createdAt": "2026-12-02T11:44:22.305Z"
       }
     },
     {
@@ -446,9 +446,9 @@
         "area": "Katipunan",
         "durationMinutes": 120,
         "beginnerFriendly": true,
-        "startsAt": "2026-12-01T02:00:00.000Z",
+        "startsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
-        "bookingClosesAt": "2026-11-30T23:00:00.000Z",
+        "bookingClosesAt": "2026-12-02T23:00:00.000Z",
         "capacity": 4,
         "remainingSeats": 0,
         "confirmedSeats": 4,
@@ -466,7 +466,7 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/holds/4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
+      "path": "/api/holds/a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
       "status": 409,
       "body": {
         "error": {
@@ -479,25 +479,25 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "4a00f69e-1878-4326-95eb-0e4f1f03f984",
+        "requestId": "f36ec2d4-c586-48c7-9ffd-5593d6492144",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 270000,
-        "holdId": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c"
+        "holdId": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d"
       },
       "status": 200,
       "body": {
-        "id": "81285102-d973-48c0-9ced-c9c0e011b46f",
+        "id": "a8f7b38c-6d59-4758-9a79-d515525b0042",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
         "status": "confirmed",
         "serviceName": "Beginner Mug Handbuilding",
         "providerName": "Demo Clay Corner",
-        "sessionStartsAt": "2026-12-01T02:00:00.000Z",
+        "sessionStartsAt": "2026-12-03T02:00:00.000Z",
         "demoVariant": null,
         "originalUnitPriceCentavos": 300000,
         "offerUnitPriceCentavos": 270000,
@@ -507,26 +507,26 @@
         "totalPriceCentavos": 270000,
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
-        "holdId": "4b7c8b72-346d-4fe6-a4d3-1da520795b5c",
-        "createdAt": "2026-11-30T14:15:41.677Z"
+        "holdId": "a18cb4fd-5f17-4c10-aeb6-a7953ca6515d",
+        "createdAt": "2026-12-02T11:44:22.305Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "015daf89-a9e8-4868-841b-e8d19f96a93a",
+        "requestId": "8b0226f8-4694-4389-91a1-61e2e5420060",
         "slotId": 2,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "8b60461f-fb23-4974-8a90-59a73d98f30b",
+        "id": "953f9dc4-457f-4967-86c3-835e64165388",
         "slotId": 2,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-11-30T14:45:41.321Z",
-        "serverNow": "2026-11-30T14:35:41.321Z",
+        "expiresAt": "2026-12-02T12:14:22.126Z",
+        "serverNow": "2026-12-02T12:04:22.126Z",
         "remainingSeats": 5
       }
     },
@@ -534,14 +534,14 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "42009804-9625-43ac-b5a6-de6125bbf10e",
+        "requestId": "01e86f51-23e7-4e11-b6e4-d2a617f15f29",
         "slotId": 2,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 95000,
-        "holdId": "8b60461f-fb23-4974-8a90-59a73d98f30b"
+        "holdId": "953f9dc4-457f-4967-86c3-835e64165388"
       },
       "status": 409,
       "body": {
@@ -574,8 +574,8 @@
     },
     "totalBookingValueCentavos": 783000,
     "receiptIds": [
-      "0016ae81-1920-4b01-abe2-fe83944d9ec9",
-      "d1f9413d-3594-4ad0-8965-111e1f1b7ae2"
+      "16b47bd1-79d9-4ab3-b4fe-b433ee9bb40e",
+      "86603b08-c4f5-49ab-add2-3cfeeada9874"
     ],
     "remainingSeats": 1,
     "capacity": 4
