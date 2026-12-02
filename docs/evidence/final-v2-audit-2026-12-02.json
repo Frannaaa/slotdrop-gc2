@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-02T11:49:10.125Z",
+  "scope": "Group Final Phase 2 V2 and Owner reset/editor candidate; separate individual tag unchanged",
+  "reviewedLiveCommit": "6cfb87328fa9a3654c4221c2db6610c344c4d732",
+  "testedSourceCommit": "ac0a26d54b709534dcf9f03f894d6083bdee5191",
+  "generatedArtifactCommit": "77cda18abae00c22648336af22fe48192e444242",
+  "applicationCodeBase": "3ff37a949556bfb3754edea71463777d7e62f3fc",
+  "checks": {
+    "postgresTests": 192,
+    "postgresFailures": 0,
+    "postgresSkips": 0,
+    "v2BrowserScenarios": 10,
+    "holdBrowserScenarios": 10,
+    "httpRehearsalGroups": 4,
+    "deployedReadOnlyChecks": 16,
+    "availableOffersObserved": 21,
+    "visualInspectionPassed": true
+  },
+  "reflection": {
+    "pageCount": 2,
+    "pageSize": "A4",
+    "fontFamily": "Times New Roman",
+    "fontSizes": [
+      10
+    ],
+    "fonts": [
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT",
+      "/Helvetica"
+    ],
+    "bodyLeadingPoints": 10,
+    "lineSpacing": 1,
+    "wordCount": 1499,
+    "pdfBytes": 97580,
+    "visualInspection": "Codex inspected both generated pages on 2026-12-02: legible Times New Roman 10 pt; no clipping or overlap; updated deployment sentence, numerical final decision and footers intact."
+  },
+  "economics": {
+    "seats": 32,
+    "bookings": 28,
+    "singleBookings": 24,
+    "buddyBookings": 4,
+    "fee": 8532,
+    "support": 1400,
+    "fixed": 6000,
+    "profit": 1132,
+    "breakEvenSeats": 27,
+    "standardStudioPair": 4860,
+    "buddyStudioPair": 4617,
+    "studioDifference": 243
+  },
+  "evidenceRuns": {
+    "postgres": 46873997508,
+    "browserAndPDF": 46873987510,
+    "healthAndReadiness": 46873997683
+  },
+  "liveBookingMutationsPerformed": false,
+  "outstanding": [
+    "Independent teammate approval of finished PR104 head",
+    "Merge and verify actual Render release commit",
+    "Create final-v1.0 on reviewed/tested main",
+    "Confirm Canvas submission and in-room slides, speaking, live proofs and signed peer ballot"
+  ],
+  "finalTagCreated": false
+}

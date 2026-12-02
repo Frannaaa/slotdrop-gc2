@@ -36,3 +36,7 @@ All mutations used an isolated in-memory PGlite fixture and the real HTTP routes
 ## Release boundary
 
 The hosted group service deploys reviewed main after checks pass. Independent teammate review remains required by CONTRIBUTING.md. This branch does not change a submission tag or the separate individual-assignment repository. The public Owner/reset interface must only operate on simulated course data; it is not an authenticated production administration system.
+
+## Final V2 follow-up
+
+The December 2 checklist audit passed the current deployed 16-check read-only preflight and found 21 available offers. Source `ac0a26d` passed the existing V2 workflow with ten tinker/browser checks, ten dedicated hold/browser scenarios and four HTTP/Owner rehearsal groups. PostgreSQL CI and the new health/readiness workflow also passed. The generated two-page reflection and both page renders are committed as `77cda18`; both were visually inspected with no clipping. The active requirement mapping and remaining human/release gates are in [the Final audit](final-submission-audit.md). This records tested behavior and prepared files, not a completed room demonstration or Canvas submission.
