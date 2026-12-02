@@ -2,6 +2,8 @@
 
 This is the active checklist for the supplied Final Project Phase 2 V2 brief. Historical November QA reports remain unchanged. The separate individual React/Supabase assignment and its ia-b-v1.0 tag are not the group Final.
 
+The [latest December 2 follow-up](qa-final-sweep-2026-12-02.md) supersedes the earlier reflection size and browser counts below: 1,728 words, five headings, two inspected pages; eleven V2, ten hold and eight Owner browser scenarios. It also records a newly reproduced and fixed Selection loading/error bug. Earlier commit-specific results remain historical evidence.
+
 ## Current build and review boundary
 
 - Reviewed main: `6cfb87328fa9a3654c4221c2db6610c344c4d732`. Janelle approved PR100 at its exact head `8aa2ba5` on December 1; the merge was deployed that day.

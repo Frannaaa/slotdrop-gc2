@@ -79,6 +79,23 @@ try {
     assert.equal(await count(), before);
     return { messages };
   });
+  await check("Selection request failures end Loading and Retry recovers without saving", async () => {
+    const before = await count();
+    const sessionPath = "**/api/slots/1";
+    await page.route(sessionPath, route => route.fulfill({ status: 503,
+      contentType: "application/json", body: JSON.stringify({ error: { code: "DATABASE_UNAVAILABLE", message: "Session temporarily unavailable" } }) }));
+    try {
+      await page.goto(url("/selection.html?slotId=1"));
+      await page.waitForFunction(() => /temporarily unavailable/.test(document.querySelector("#status").textContent));
+      assert.match(await page.locator("#chosenSession").textContent(), /could not be loaded/i);
+      assert.equal(await page.locator("#continue").isDisabled(), true);
+    } finally { await page.unroute(sessionPath); }
+    await page.locator("#retry").click();
+    await page.waitForFunction(() => !document.querySelector("#continue").disabled);
+    assert.doesNotMatch(await page.locator("#chosenSession").textContent(), /loading|could not/i);
+    assert.equal(await count(), before);
+    return { bookingCountUnchanged: true, recovered: true };
+  });
   let receiptId;
   let bookingPosts = 0;
   page.on("request", req => {

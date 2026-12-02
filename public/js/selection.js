@@ -115,8 +115,6 @@ async function refresh() {
     return;
   }
 
-  notice(chosenSession, "Loading session details...");
-
   let activeHold = null;
   if (reservation) {
     try {
@@ -135,6 +133,8 @@ async function refresh() {
     }
   }
 
+  notice(chosenSession, "Loading session details...");
+
   const sessionRequest = request("/api/slots/" + slotId)
     .then(slot => {
       if (current === generation) {
@@ -144,6 +144,7 @@ async function refresh() {
     })
   .catch(error => {
     if (current === generation) {
+      notice(chosenSession, "Session details could not be loaded. Refresh quote to try again.", true);
       notice(status, error.message, true);
     }
     return { ok: false, error };

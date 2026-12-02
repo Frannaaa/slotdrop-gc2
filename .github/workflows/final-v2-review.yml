@@ -11,6 +11,7 @@ on:
       - 'server/services/demo-reset.js'
       - 'tools/build-final-reflection.py'
       - 'tools/check-v2-browser.mjs'
+      - 'tools/check-owner-browser.mjs'
       - 'tools/check-final-hold-browser.mjs'
       - 'docs/SlotDrop_Final_Reflection.source.json'
       - 'public/js/selection.js'
@@ -30,6 +31,7 @@ on:
       - 'public/owner.html'
       - 'server/services/demo-reset.js'
       - 'tools/check-v2-browser.mjs'
+      - 'tools/check-owner-browser.mjs'
       - 'tools/check-final-hold-browser.mjs'
       - 'public/js/selection.js'
       - 'public/js/checkout.js'
@@ -58,6 +60,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/check-v2-browser.mjs
       - run: node tools/check-final-hold-browser.mjs
+      - run: node tools/check-owner-browser.mjs
       - run: node tools/check-final-readiness.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -66,6 +69,7 @@ jobs:
           path: |
             docs/evidence/v2-browser.json
             docs/evidence/final-hold-browser.json
+            docs/evidence/owner-browser.json
             docs/evidence/final-readiness.json
   reflection:
     needs: browser
@@ -90,7 +94,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/SlotDrop_Final_Reflection.md docs/SlotDrop_Final_Reflection.pdf docs/evidence/reflection-v2-page-1.png docs/evidence/reflection-v2-page-2.png docs/evidence/reflection-v2-layout.json docs/evidence/v2-browser.json docs/evidence/final-hold-browser.json docs/evidence/final-readiness.json
+          git add docs/SlotDrop_Final_Reflection.md docs/SlotDrop_Final_Reflection.pdf docs/evidence/reflection-v2-page-1.png docs/evidence/reflection-v2-page-2.png docs/evidence/reflection-v2-layout.json docs/evidence/v2-browser.json docs/evidence/final-hold-browser.json docs/evidence/owner-browser.json docs/evidence/final-readiness.json
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 1) {
             git commit -m "Build two-page V2 reflection and save browser QA"

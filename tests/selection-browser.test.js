@@ -181,3 +181,35 @@ test("invalid typed quantity names the field without leaving session details loa
   }
   assert.equal(requests, 0);
 });
+
+test("Selection replaces a failed session request with an error and recovers on Retry", async () => {
+  handlers.clear();
+  elements.clear();
+  const source = (await readFile(new URL("../public/js/selection.js", import.meta.url), "utf8"))
+    .replace(/^import\s*\{[\s\S]*?\}\s*from\s*["'][^"']+["'];\s*/m, "")
+    .replace(/\ntry\s*\{\s*const params = pageParameters[\s\S]*$/, "");
+  let unavailable = true;
+  const context = {
+    document: { querySelector: selector => getElement(selector.replace("#", "")) },
+    location: { assign() {} }, URLSearchParams,
+    positive: Number, money: value => String(value), date: () => "DATE",
+    hasBookingTotal: () => true,
+    notice(element, message) { element.textContent = message; },
+    request: async path => {
+      if (path === "/api/slots/1") {
+        if (unavailable) throw new Error("Session temporarily unavailable");
+        return { serviceName: "Recovered session", startsAt: "2026-12-05T10:00:00Z" };
+      }
+      return { slotId: 1, quantity: 1, unitPriceCentavos: 1500, totalPriceCentavos: 1500, pricingType: "standard" };
+    },
+  };
+  await runInNewContext(source + "\nslotId = 1; refresh();", context);
+  assert.doesNotMatch(getElement("chosenSession").textContent, /loading/i);
+  assert.match(getElement("chosenSession").textContent, /could not be loaded/i);
+  assert.equal(getElement("status").textContent, "Session temporarily unavailable");
+  assert.equal(getElement("continue").disabled, true);
+  unavailable = false;
+  await handlers.get("retry:click")();
+  assert.equal(getElement("chosenSession").textContent, "Recovered session DATE");
+  assert.equal(getElement("continue").disabled, false);
+});
