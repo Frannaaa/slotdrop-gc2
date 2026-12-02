@@ -27,19 +27,31 @@ async function selection() {
   await page.goto(url("/detail.html?slotId=1"));
   await page.locator("#continue").waitFor({ state: "visible" });
   await page.locator("#continue").click();
-  await page.waitForFunction(() => !document.querySelector("#continue")?.disabled);
+  await page.waitForURL(/\/selection\.html\?/);
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#continue");
+    return button?.tagName === "BUTTON" && !button.disabled;
+  });
 }
 async function checkout() {
   await selection();
   await page.locator("#continue").click();
-  await page.waitForFunction(() => !document.querySelector("#acceptPrice")?.disabled);
+  await page.waitForURL(/\/checkout\.html\?/);
+  await page.waitForFunction(() => {
+    const checkbox = document.querySelector("#acceptPrice");
+    return checkbox && !checkbox.disabled;
+  });
 }
 async function backToSelection() {
   // BFCache can restore a page without a new load event.
   try { await page.goBack({ waitUntil: "commit", timeout: 4000 }); }
   catch (error) { if (!page.url().includes("/selection.html?")) throw error; }
+  await page.waitForURL(/\/selection\.html\?/);
   assert.ok(page.url().includes("/selection.html?"), "Back should return to Selection");
-  await page.waitForFunction(() => !document.querySelector("#continue")?.disabled);
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#continue");
+    return button?.tagName === "BUTTON" && !button.disabled;
+  });
 }
 try {
   await check("Back midway through the flow", async () => {
