@@ -3,7 +3,7 @@
   "pageSize": "A4",
   "fontFamily": "Times New Roman",
   "fontSizes": [
-    10
+    10.0
   ],
   "fonts": [
     "/AAAAAA+TimesNewRomanPS-BoldMT",
@@ -12,7 +12,14 @@
   ],
   "bodyLeadingPoints": 10,
   "lineSpacing": 1,
-  "wordCount": 1499,
-  "pdfBytes": 97580,
-  "visualInspection": "Codex inspected both generated pages on 2026-12-02: legible Times New Roman 10 pt; no clipping or overlap; updated deployment sentence, numerical final decision and footers intact."
+  "wordCount": 1728,
+  "sectionHeadings": [
+    "1. What we improved, and why",
+    "2. Our USP, visible on screen",
+    "3. The one GC2 comment we prioritized",
+    "4. What broke, and what we learned from fixing it",
+    "5. What we know now, and what we would build next"
+  ],
+  "pdfBytes": 98566,
+  "visualInspection": "Required after rendering"
 }

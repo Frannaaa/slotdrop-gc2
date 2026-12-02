@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-02T11:43:57.145Z",
-  "sourceCommit": "ac0a26d54b709534dcf9f03f894d6083bdee5191",
+  "checkedAt": "2026-12-02T13:35:52.016Z",
+  "sourceCommit": "55003ad10d68ab6c523560efb37101585a22583f",
   "environment": "Actual Chromium, HTTP routes and disposable PGlite/PostgreSQL fixtures. Controlled server clock for expiry; no deployed writes.",
   "checks": [
     {
       "name": "Full Browse flow, five-field handoff, own-held zero availability and duplicate Confirm",
       "status": "passed",
-      "holdId": "89ea9389-8351-4693-994d-c1996ccee2a7",
-      "receiptId": "eb388619-1e89-4066-85b5-5f78f253bfa2",
+      "holdId": "5dc8fed9-30b7-4576-b4a9-7b397fa7a5b0",
+      "receiptId": "b555bfdc-628c-49d9-967f-3d9f770cb420",
       "bookings": 1,
       "bookingPosts": 1,
       "publicSeatsWhileHeld": 0
@@ -23,8 +23,8 @@
     {
       "name": "Checkout refresh ignores forged URL clocks and creates no second hold",
       "status": "passed",
-      "holdId": "8c8b45d6-1d57-46a8-959d-16b925faf9e0",
-      "expiresAt": "2026-12-02T11:54:02.059Z",
+      "holdId": "4a340bd0-6a0d-45fa-be9c-c068c0192dcc",
+      "expiresAt": "2026-12-02T13:45:55.867Z",
       "holdRows": 1
     },
     {
@@ -37,8 +37,8 @@
     {
       "name": "Back restores the same hold; Change seats releases it before another hold",
       "status": "passed",
-      "releasedHoldId": "cdedce08-1560-46da-80ef-4fe9aeeac516",
-      "activeHoldId": "3ba0dc92-321e-4b26-8af5-8b87609363ea",
+      "releasedHoldId": "c9b66716-1ccc-40cc-bee5-9106375b6713",
+      "activeHoldId": "6c46616e-2068-4a68-9c04-85fed81cbfcd",
       "bookings": 0
     },
     {
@@ -56,7 +56,7 @@
     {
       "name": "Lost booking response, Refresh and later expiry recover the original receipt",
       "status": "passed",
-      "holdId": "df8c9553-3776-4607-ab4a-3ef4972fcb47",
+      "holdId": "84f91d95-b526-45bf-80e2-6b185b575f60",
       "bookings": 1,
       "identicalRequest": true
     },
@@ -72,7 +72,7 @@
       "status": "passed",
       "legacyQuoteLoaded": true,
       "wrongHoldRefused": true,
-      "holdId": "3fe6ee8c-62bd-4582-b54c-5ce9ad63164d",
+      "holdId": "6a2750c5-b239-402d-b4de-34b9c74c2cf6",
       "bookings": 0
     },
     {
