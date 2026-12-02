@@ -38,3 +38,14 @@ The new repeatable Owner browser runner verifies practice-first ordering, read-o
 The first fresh hosted preflight timed out on Health and Home (12 seconds per request); its other fourteen checks passed and found 21 discoverable offers. A repeat after warm-up passed all sixteen. The last observed scheduled health run was still December 2 at 07:43 UTC+8, despite the ten-minute cron configuration. The schedule therefore does not establish continuous warmth. Keep the local README startup as the reliable presentation/grading option, and open the deployed site in advance if using it. No paid host change or new external monitoring account was made.
 
 Main's one-teammate-approval rule remains in force. After approval, merge the finished branch, verify the actual Render release commit, then tag reviewed main `final-v1.0`. The current hosted app is the prior reviewed main; candidate-only fixes are not described as live. The four uninterrupted room proofs, actual speaking/timing, slides, signed ranking ballot and submission cannot be certified by automated checks.
+
+
+## Group 3 and pending-PR follow-up
+
+Fran's explicit correction identifies the class team as Group 3. The active README, reflection source/subtitle, PDF footer/author and slide-content label are corrected; legacy g1 branch/history identifiers are retained. The rebuilt two-page, 1,728-word PDF was visually inspected again on both pages, with the Group 3 labels visible and no clipping.
+
+PR101 contained a still-unmerged recovery fix absent from the candidate. Its regression reproduced two seat holds after a lost POST reply and a transient HTTP 429. The Selection correction preserves the original reservation request ID on HTTP 408/425/429. The copied real-browser regression then passed with three identical attempts, one hold and zero bookings. All eleven hold/browser scenarios passed locally. This brings the candidate to thirty browser scenarios: eleven V2, eleven hold and eight Owner checks; fresh CI reruns the complete 193-test PostgreSQL suite and the three browser runners.
+
+The code fix and regression from PR101 are consolidated into PR104 while retaining the newer reflection. PR101's older PDF/source must not replace the current reflection. PR90 already has a teammate approval but remains an older optional Home change, and PR73/74 are backup PRs requiring a keep/close decision rather than blanket approval. No legacy PR was merged or closed.
+
+The new attached brief was re-read and retains the same V2 floor, seven tinker checks, four live proofs, two-page reflection, numerical closing decision, AI disclosure and final-v1.0 release requirement. The classroom proofs and final submission remain human evidence, separate from passing automated checks.

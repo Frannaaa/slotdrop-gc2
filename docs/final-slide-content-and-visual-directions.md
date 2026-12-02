@@ -30,7 +30,7 @@ Empty slot, better price.
 
 A workshop seat held while you finish booking.
 
-Group 1 · ITMGT 45.03 · Final V2
+Group 3 · ITMGT 45.03 · Final V2
 
 **Visual direction**
 

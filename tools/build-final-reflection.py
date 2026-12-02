@@ -45,7 +45,7 @@ section = ParagraphStyle("section", parent=body, fontName="ReflectionTimesBold",
 def footer(canvas, document):
     canvas.saveState()
     canvas.setFont("ReflectionTimes", 10)
-    canvas.drawString(54, 34, "SlotDrop, Group 1")
+    canvas.drawString(54, 34, "SlotDrop, Group 3")
     canvas.drawRightString(A4[0] - 54, 34, str(document.page))
     canvas.restoreState()
 
@@ -63,7 +63,7 @@ for index, paragraphs in enumerate(source["pages"]):
         story.append(Paragraph(escape(text), body))
 SimpleDocTemplate(str(out), pagesize=A4, leftMargin=54, rightMargin=54,
                   topMargin=48, bottomMargin=50,
-                  title=source["title"], author="SlotDrop Group 1").build(
+                  title=source["title"], author="SlotDrop Group 3").build(
                       story, onFirstPage=footer, onLaterPages=footer)
 reader = PdfReader(str(out))
 assert len(reader.pages) == 2, f"Expected exactly 2 pages, got {len(reader.pages)}"

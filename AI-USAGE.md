@@ -1,6 +1,6 @@
 # Assistance record
 
-This records Group 1’s AI assistance. Each teammate records their own uses and links the relevant entry from their PR.
+This records Group 3’s AI assistance. Each teammate records their own uses and links the relevant entry from their PR.
 
 | Date | Member | Tool | What we asked for | What we kept or changed | How we checked it |
 |---|---|---|---|---|---|
@@ -236,3 +236,11 @@ The sweep reproduced a Selection recovery bug: a failed session request left the
 Local verification passed 190 of 193 tests with zero failures and three PostgreSQL-only skips, all 11 tinker/browser checks, ten hold/browser scenarios, eight Owner/browser scenarios, eight SQL groups and four HTTP rehearsal groups. Fresh PostgreSQL CI is a release gate. No live booking mutation, independent review, final tag, room performance or submission is claimed. See docs/qa-final-sweep-2026-12-02.md for the measured scope and limits.
 
 The first follow-up source passed 193 of 193 tests on real PostgreSQL with no skips. One of its two browser jobs exposed an existing test-helper navigation race while the other passed. Codex replaced absent-element readiness predicates with exact destination-URL and existing-control waits, retaining the same Back and no-save assertions. The corrected runner is rechecked locally and in CI before reporting the branch complete.
+
+## 2026-12-02 - Group 3 correction and pending-PR retry integration
+
+Fran explicitly corrected the class group number to Group 3. Codex corrected the active README, reflection subtitle, PDF footer/author and slide-content label. Existing branch names and historical commits keep their legacy g1 identifiers. The corrected reflection remains two pages, 1,728 words, TNR 10 pt and single spacing; both pages were inspected.
+
+Checking the open PRs found Fran's unmerged PR101 retry fix. Codex reproduced its lost hold response followed by HTTP 429 on the current candidate: the next attempt created two holds instead of one. It retained PR101's Selection correction and real-browser regression in PR104, preserving the newer reflection and current Owner work. The corrected regression now makes three attempts with one identical request body, one hold and no booking. All eleven hold-browser scenarios passed locally; the full suite and all thirty browser scenarios are rerun for this updated candidate. PR101 remains open as an explicitly superseded source, not a separate final PDF to merge. PR90 is an older approved Home change; PR73/74 are backup branches. No old PR was merged or closed by this check.
+
+The latest supplied Final Phase 2 V2 brief was read again. No extra cancelled written deliverables were introduced. The GC message is a draft only; no group message or review-request notification was sent.

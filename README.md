@@ -1,6 +1,6 @@
 # SlotDrop
 
-Group 1 · ITMGT 45.03-YZW
+Group 3 · ITMGT 45.03-YZW
 
 SlotDrop helps people near Katipunan find and book released workshop seats. Studios set their own allocation, booking cutoff and optional buddy price. The course demo uses sourced studio details and simulates all offers, bookings and payments.
 
