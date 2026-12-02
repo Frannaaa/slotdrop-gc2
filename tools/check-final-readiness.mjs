@@ -8,7 +8,7 @@ let now;
 const f = await fixture({ clock: () => now });
 now = f.now;
 const report = {
-  checkedAt: new Date().toISOString(), sourceBaseCommit: 'd7d5a49d915b053b0599e267b39c8663c7dd9ba0',
+  checkedAt: new Date().toISOString(), sourceBaseCommit: process.env.GITHUB_SHA || 'local working tree',
   environment: 'Disposable local database and actual HTTP routes; not a deployed release', node: process.version,
   backendReady: false, checks: [], exchanges: [],
   manualChecksStillRequired: ['V2 four live proofs: complete flow, saved readback, visible USP with two outcomes, refusal with nothing saved',

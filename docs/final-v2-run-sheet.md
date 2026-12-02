@@ -5,13 +5,13 @@ December 2, SOM 205. **15-minute hard stop, then 5-minute Q&A.** Chonel's absenc
 | Time | Speaker/operator | Show and say |
 |---|---|---|
 | 0:00–1:30 | Fran | Empty workshop seats expire; trace GC1 problem to released seats. Say the USP and one cold-start feedback choice. State the 10% pilot decision and modeled 27-seat checkpoint. |
-| 1:30–2:30 | Kirsten | One architecture slide: browser → Express routes/services → PostgreSQL; customer and Owner views. |
-| 2:30–7:30 | Fran + Janelle | Live full booking, exact server quote, stable request identity, saved ID readback and seat change in Owner. Run a refusal with its reason and no extra saved row. |
+| 1:30–3:00 | Kirsten | One architecture slide: browser → Express routes/services → PostgreSQL; customer and Owner views. |
+| 3:00–7:30 | Fran + Janelle | Live full booking, exact server quote, stable request identity, saved ID readback and seat change in Owner. Run a refusal with its reason and no extra saved row. |
 | 7:30–11:30 | Kat + Kaitlyn | Show where the hold appears, pass one hold through screens, demonstrate active versus pre-expired outcome. The USP itself runs in under one minute; use remaining time to explain server expiry and recovery, not wait for the timer. |
 | 11:30–13:30 | Fran, Janelle supports | Trace the real saved ID through browser handler, POST route, booking service and bookings table. Name actual hold rule and conversion files. Explain client wrong-total refusal and retry. Show five Owner metrics if claiming bonus. |
 | 13:30–15:00 | All, Kirsten closes | Recovery buffer; optional one concrete next pilot learning if all four proofs already landed. Stop at 15:00. |
 
-Local browser integration passes; independent review, main CI and deployed verification remain the release gate. Prepare an expired fixture before the slot; never lower production expiry or wait ten minutes live.
+The hold integration passed independent review in PR100 and was deployed on December 1. The separate Owner reset/editor change in PR104 still needs its own review. Prepare an expired fixture before the slot; never lower production expiry or wait ten minutes live.
 
 Working timings reconcile Janelle's November 30 review. Kirsten has 1:30, Janelle has 3:00 and Kat/Kaitlyn share 3:00. Fran covers the remaining material and operates the app. No speaking slot or new recording is assigned to Chonel.
 

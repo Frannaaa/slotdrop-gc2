@@ -16,6 +16,10 @@ import pypdfium2 as pdfium
 
 root = Path(__file__).resolve().parents[1]
 source = json.loads((root / "docs/SlotDrop_Final_Reflection.source.json").read_text(encoding="utf-8"))
+markdown = ["# " + source["title"], source["subtitle"]]
+for paragraphs in source["pages"]:
+    markdown.extend(paragraphs)
+(root / "docs/SlotDrop_Final_Reflection.md").write_text("\n\n".join(markdown) + "\n", encoding="utf-8")
 font_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
 pdfmetrics.registerFont(TTFont("ReflectionTimes", str(font_dir / "times.ttf")))
 pdfmetrics.registerFont(TTFont("ReflectionTimesBold", str(font_dir / "timesbd.ttf")))

@@ -1,96 +1,59 @@
-# Final V2 execution checklist
+# Final V2 release audit, 2 December 2026
 
-Updated 30 November 2026 after Janelle's PR96 approval and Kaitlyn's published PR98/99. Grounded in Ma'am Nirel Marie M. Ibarra's Nov 27 V2 announcement, the supplied assignment and verified project status. Historical GC2 evidence remains unchanged.
+This is the active checklist for the supplied Final Project Phase 2 V2 brief. Historical November QA reports remain unchanged. The separate individual React/Supabase assignment and its ia-b-v1.0 tag are not the group Final.
 
-## Submission and defense
+## Current build and review boundary
 
-| Item | Requirement and current status |
-| --- | --- |
-| Prototype | A visible USP and ONE highest-impact GC2 feedback choice. Home PR93, V2/browser fixes PR94 and hold-aware quote/atomic conversion PR95 are merged. The captain integration branch now passes ten actual-browser hold scenarios. Independent review, merge and deployed verification remain pending. |
-| Reflection | Exactly two pages, PDF, Times New Roman 10 pt, single spacing. Fran owns the complete shared paper. PR96 was independently approved by Janelle and merged. The updated November 30 PDF/source/previews accompany the integration branch for review. |
-| Repository | Reviewed, tested main tagged `final-v1.0`; deployed link OR runnable README; AI-USAGE current through Dec 1. The final tag is not yet created. Keep `gc2-v1.0` fixed. |
-| Deadline | December 1, 11:59 PM PHT. Use the date because the supplied announcement's weekday is inconsistent with the 2026 calendar. |
-| Defense | December 2, SOM 205, 15-minute presentation/live demo and 5-minute Q&A. Slides and live demo are required. Five presenters; Chonel's absence is teacher-approved. |
-| Availability | Keep the app usable through December 5. |
-| Peer ballot | Rank the other three groups, give concrete reasons on demo/business/explanation, sign and submit in the room. An incomplete or missing ballot scores 2.75 for this 10% component. |
+- Reviewed main: `6cfb87328fa9a3654c4221c2db6610c344c4d732`. Janelle approved PR100 at its exact head `8aa2ba5` on December 1; the merge was deployed that day.
+- PR104 contains the December 2 Owner reset/editor change. Its original head `3ff37a9` passed all 192 tests against PostgreSQL, with no skips, plus production-container build/restart checks. The follow-up V2 documentation and reflection update needs fresh CI on its new head.
+- The hosted app still uses reviewed main. Render's service-level `DEMO_RESET_ENABLED=true` setting is prepared for the new version; that flag does not add the reset feature to the old code.
+- PR104 has no independent teammate approval as of this audit. CONTRIBUTING.md requires a teammate to run the branch, leave a specific comment and approve. No review requirement has been bypassed.
+- `final-v1.0` was not found. Create it only on the final reviewed, tested main commit after the release is verified. Do not move `gc2-v1.0` or the individual tag.
 
-Cancelled deliverables: `docs/refusals.md`, `docs/changes-since-gc2.md`, `docs/gc2-feedback-response.md`, the old declaration/step checklist and the six-section technical report. Existing old files remain reference history. Final does not add a second outside-group tester, a new GC2 video, a React migration, accounts or real payment.
+## Requirement evidence
 
-## Verified implementation
+| V2 requirement | Evidence and result | Remaining boundary |
+|---|---|---|
+| Browse, Detail, Selection, review, confirm, save | Integrated on reviewed main; prior exact-head browser review passed; fresh V2 browser CI runs on this candidate | The team's uninterrupted live room demo is a human performance |
+| Receipt read by saved ID | HTTP receipt lookup, transaction smoke and Owner readback passed on December 2 | Refresh a real saved demo ID during proof 2 |
+| Server recomputes prices | Quote/booking share pricing rules; a changed acknowledged total is refused with a fresh quote before saving | Do not describe a browser total as authoritative |
+| Save changes availability atomically | Booking and hold conversion use a session lock and one transaction; smoke checked 4 seats becoming 3 exactly once | Reset is an administrative demo action, not a sale |
+| Persistence | PostgreSQL container restart CI passed; stored receipts survive restart tests | Local backup must be started on the actual laptop |
+| Readable invalid-input refusal | API tests and V2 tinker/browser runner cover invalid quantities, unknown sessions, capacity and hold refusals | Show an actual refusal in the room and verify no extra record |
+| Loading, empty, error, phone and clean main flow | Existing customer recovery tests and actual Owner Chrome checks; 375 x 812 reset check had no page overflow and 48 px controls | Fresh browser CI and final reviewed-main verification |
+| Visible USP | Persisted ten-minute-or-cutoff hold, visible countdown/status and saved hold reference | Demonstrate active conversion and expired refusal as two visibly different outcomes |
+| One GC2 comment | About 22 seconds on the first visit; health endpoint, configured ten-minute ping, warm-up and local fallback | A ping schedule does not guarantee continuous warmth |
+| Financial decision | Ten-percent one-studio pilot; 27 of 64 modeled break-even seats; expand only if both sides have positive contribution | Assumptions must be tested in a consenting studio pilot |
+| Reflection | One shared PDF answering all five V2 prompts; two A4 pages, TNR 10 pt and 10 pt leading; current source corrects the already completed PR100 review/deployment | Regenerated PDF and page images require inspection before delivery |
+| AI-USAGE.md | Existing code help and this V2 audit disclosed | Keep later meaningful work current |
+| Repository and run instructions | Public group repo; Node 22+, npm ci then npm run demo; PGlite persists in .local-data; PostgreSQL env names documented | No secrets or filled config in Git |
+| Slides and system explanation | Run sheet covers business, three-box architecture, save trace, USP file, money decision and recovery | Actual slide contents, spoken timing and every member's contribution are not established by a test suite |
+| Peer ranking and submission | Signed in-room ranking and Canvas submission are required | No ballot or Canvas submission is claimed by this audit |
+| Owner analytics bonus | Explicitly claimed in reflection; all five server-computed metrics matched a disposable fixture | Show the claim and saved-record arithmetic in the demo |
 
-PR96 merged as main `a5d1af553f91f5484d3645a79f29aa916b4757ca` after Janelle's exact-head approval. Main deployment is checked separately; the new frontend integration is not yet a reviewed main release.
+Cancelled written deliverables stay cancelled: no new refusals.md, changes-since-gc2.md, or gc2-feedback-response.md is required. A second outsider recording/test, a React rewrite, accounts and real payment are not V2 requirements.
 
-- PR93: Fran independently reviewed, approved and merged Chonel's Home implementation. Grouped cards, full booking/receipt/Owner read-back, Home empty/error/retry and mobile checks passed. Chonel retains authorship.
-- PR94: Janelle approved the V2 clarification and browser Back/quantity fixes, and it was merged.
-- PR95: Fran reviewed and merged Janelle's hold-aware quote and atomic conversion. A matching hold is accepted by quote and booking. The former unsupported-holdId HTTP 400 is resolved.
-- PR96: Janelle approved head 2331a02 and it was merged. PR98/99 retain Kaitlyn's authorship in the captain integration branch. Fran adds the published Selection bridge, recovery fixes and missing/restored regression coverage; these new changes need independent review.
-- The hold server owns expiry. It ends a reservation at the earlier of ten minutes or the studio cutoff. Effective expiry removes held seats from availability even if the old row still exists.
-- Saving inserts one booking and converts its hold in one transaction. Remaining availability is computed from capacity, confirmed bookings and active unexpired holds.
+## Measured December 2 checks
 
-## One feedback choice
+The deployed read-only preflight passed all 16 checks: seven pages, database readiness, Browse, available sample inventory, Detail, quote, receipt route, Owner catalog, Owner booking list and metrics. It found 21 discoverable offers. No live booking or bulk reset was performed.
 
-The actual prioritized GC2 comment is the approximately 22-second cold start. GC2 scored 105/100 and praised the lock, stale-price refusal, identical retry behavior and financial model. Do not invent another criticism.
+A disposable actual-HTTP Final rehearsal passed standard/buddy saves, saved-ID readback, identical retry, matching Owner rows, all five metrics, hold reserve/release/expiry, own-held availability, conversion and an expired-hold refusal. Transaction smoke saved one fictional row locally, read the same ID, changed availability from four to three, found the Owner row and replayed without duplication.
 
-Implemented response: health route, ten-minute ping schedule, presentation warm-up and local fallback. Scheduled run 45928020576 on Nov 27 at 10:23 AM PHT logged `attempt 1: HTTP 200`; run 45883779764 also succeeded. Observed runs establish execution, not guaranteed continuous warmth. Check recent logs and the actual first click before choosing the defense environment.
+The latest observed successful scheduled health run was [46772476007](https://github.com/Frannaaa/slotdrop-gc2/actions/runs/46772476007), December 2 at 07:43 UTC+8. That is an observed execution, not evidence of uninterrupted ten-minute traffic. The current deployed preflight succeeded later that day. Keep the configured schedule enabled through December 5, warm the site before use and retain the local fallback.
 
-## Selection-to-Checkout contract
+## Money cross-check
 
-[The exact receiving contract and acceptance matrix](final-hold-handoff.md) distinguishes the five browser fields from API fields. The current Checkout parser rejects the held URL before fetching; quote/save also need the same holdId. The gap was reproduced against the real parser. Kaitlyn owns these receiving updates; Kat does not need to expand her Selection PR. Kat's local implementation/results remain reported, not independently verified.
+The modeled mix is 24 single bookings and four two-person buddy bookings: 32 seats across 28 transactions. Platform fees are 24 x PHP 270 plus 8 x PHP 256.50 = PHP 8,532. Assumed support is 28 x PHP 50 = PHP 1,400; fixed outreach/operations is PHP 6,000; modeled contribution is PHP 1,132. At the same mix, PHP 6,000 divided by PHP 222.875 contribution per seat rounds up to 27 seats.
 
-## Current handoffs
+Two standard seats leave the studio PHP 4,860 after commission; two buddy seats leave PHP 4,617. The PHP 243 difference must be justified by added attendance or contribution, not merely by a correct discount calculation.
 
-| Member | Concrete finish | Review/status |
-| --- | --- | --- |
-| Janelle | Backend quote/conversion complete; PR96 independently approved and merged | Independent review of the new captain integration is required. |
-| Kat | Original Selection ownership and local hold report retained | No new Selection hold PR was published during this sweep. Fran bridges the published screen; Kat reviews/explains that handoff without claiming her unpublished code was used. |
-| Kaitlyn | PR98/99 published: held Checkout and receipt reference | Commit histories retained in the integration branch; captain fixes and regression checks await independent review. |
-| Kirsten | Check shared reservation/expiry/error states and Owner labels at 320/390 px; prepare one question for another group | Home review/merge is complete. Fran/Janelle cover style reviews during Chonel's absence. |
-| Chonel | All required Home work complete; original authorship retained | PR93 merged/live and Home issue 3 closed. No new task during approved absence. Fran owns remaining Home/integration/style-review follow-ups and later presentation coordination. |
-| Fran | Selection bridge, integration/recovery fixes, complete group paper, run sheet and release checks | Local checks pass. Independent review, main/deployment verification, final tag and Canvas submission remain. Actual deck assembly is still deferred. |
+## Publication checklist
 
-Fran writes the complete group reflection with Codex assistance. Separate member sections or two reflection bullets are not required. Teammates may correct project facts.
+1. Inspect the regenerated PDF pages and the new browser/API workflow results.
+2. Obtain one independent teammate approval on the finished PR104 head.
+3. Merge through the normal PR workflow after green checks.
+4. Verify the Render deployment's actual commit and the Owner/reset/editor behavior. Use disposable data for bulk-reset tests.
+5. Create `final-v1.0` on that reviewed main commit, preserving older tags.
+6. Confirm the submitted repository/tag, two-page group reflection, AI disclosure and deployed link or run instructions in Canvas. Slides and the signed peer ballot are the in-room items.
 
-Next gates: independently review the November 30 integration branch; merge after CI; verify the deployed main commit; create final-v1.0 without moving gc2-v1.0; then submit by December 1, 11:59 PM PHT. Rehearsals and actual slide assembly remain human tasks. Earlier November 28/29 internal targets are historical, not new deadlines.
-
-## Four live proofs
-
-1. Complete one uninterrupted customer transaction.
-2. Refresh/read the saved booking ID and match it in Owner, with the actual change in available seats.
-3. Run the visible USP with two correct outcomes: active hold converts; expired hold refuses and releases availability. Prepare expiry beforehand and run the feature itself in under one minute.
-4. Show a named refusal on screen and verify no new booking was saved.
-
-Backend API coverage does not complete the visible proof. Keep the frontend integration gate open until a customer can see and finish the same reservation journey.
-
-## Integrated tinker checks and rehearsal
-
-Run the seven V2 checks after integrating the final frontend:
-- Back mid-flow.
-- Refresh the saved receipt.
-- Empty selection.
-- Manually entered invalid quantities.
-- Repeated Confirm.
-- Direct valid and invalid Detail links.
-- Unmatched search.
-
-Also verify Back after a successful save, 320/390 px layouts, hold mismatch/expiry, a retry after the original deadline, and cutoff edits. Run the complete 15 minutes aloud twice with a timer. The team's release target also includes three uninterrupted full booking flows on the final build.
-
-## Presentation and bonus
-
-The grading weights remain 35% live demo, 20% business alignment, 15% system explanation, 20% answering AND asking in Q&A, and 10% peer ranking.
-
-[Slide content and visual directions](final-slide-content-and-visual-directions.md) contains exact copy, layouts, speaker timings and live-proof cues. It is a brief, not a finished deck.
-
-Owner analytics is the only optional +5 bonus. The reflection and slide brief explicitly claim it. Show five server-computed figures: booking count, platform fee revenue, average booking value, top-selling workshop and nearly full sessions. The automation bonus is cancelled.
-
-Explain one actual save from browser handler to route to function to database. Name `server/services/holds.js` and `server/services/bookings.js`, explain wrong-total refusal and own the AI-assisted code. The numerical business decision is a 10% commission for a one-studio pilot, with modeled break-even around 27 of 64 released seats. Expand only after actual studio contribution and platform margin are positive.
-
-## Release gates still open
-
-- Kat/Kaitlyn's visible hold/countdown integration, independent reviews and exact-head CI.
-- Janelle's independent review of the updated reflection/preparation PR96.
-- All four live proofs and integrated tinker checks on the final deployed/local build.
-- Update the reflection's honest frontend-status paragraph only after that visible proof passes.
-- Build slides later from the prepared content, run two timed rehearsals, prepare questions and the in-room signed ballot.
-- Tag reviewed/tested main `final-v1.0` and upload the required reflection/repository/link on Canvas by December 1, 11:59 PM.
-
-Both group and individual Canvas submissions remain pending. The individual recording and its React/Supabase repository are separate from these group deliverables.
+The one-page Individual Submission PDF is a cover/index for `slotdrop-fran-individual` and its separate `ia-b-v1.0` tag. It is not the required two-page group reflection.

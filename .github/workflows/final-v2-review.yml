@@ -1,9 +1,14 @@
 name: Final V2 browser and reflection review
 on:
   push:
-    branches: ['g1/m1-final-testing-clarification', 'g1/m1-final-hold-integration-20261130']
+    branches: ['g1/m1-final-testing-clarification', 'g1/m1-final-hold-integration-20261130', 'g1/m1-owner-reset-20261202']
     paths:
       - '.github/workflows/final-v2-review.yml'
+      - 'public/js/owner.js'
+      - 'public/js/owner-policy.js'
+      - 'public/css/owner.css'
+      - 'public/owner.html'
+      - 'server/services/demo-reset.js'
       - 'tools/build-final-reflection.py'
       - 'tools/check-v2-browser.mjs'
       - 'tools/check-final-hold-browser.mjs'
@@ -17,6 +22,13 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/final-v2-review.yml'
+      - 'tools/build-final-reflection.py'
+      - 'docs/SlotDrop_Final_Reflection.source.json'
+      - 'public/js/owner.js'
+      - 'public/js/owner-policy.js'
+      - 'public/css/owner.css'
+      - 'public/owner.html'
+      - 'server/services/demo-reset.js'
       - 'tools/check-v2-browser.mjs'
       - 'tools/check-final-hold-browser.mjs'
       - 'public/js/selection.js'
@@ -46,6 +58,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/check-v2-browser.mjs
       - run: node tools/check-final-hold-browser.mjs
+      - run: node tools/check-final-readiness.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -53,13 +66,14 @@ jobs:
           path: |
             docs/evidence/v2-browser.json
             docs/evidence/final-hold-browser.json
+            docs/evidence/final-readiness.json
   reflection:
     needs: browser
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
       contents: write
-    if: github.ref == 'refs/heads/g1/m1-final-testing-clarification'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/g1/m1-final-testing-clarification' || github.ref == 'refs/heads/g1/m1-owner-reset-20261202')
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -76,12 +90,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/SlotDrop_Final_Reflection.pdf docs/evidence/reflection-v2-page-1.png docs/evidence/reflection-v2-page-2.png docs/evidence/reflection-v2-layout.json docs/evidence/v2-browser.json
+          git add docs/SlotDrop_Final_Reflection.md docs/SlotDrop_Final_Reflection.pdf docs/evidence/reflection-v2-page-1.png docs/evidence/reflection-v2-page-2.png docs/evidence/reflection-v2-layout.json docs/evidence/v2-browser.json docs/evidence/final-hold-browser.json docs/evidence/final-readiness.json
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 1) {
             git commit -m "Build two-page V2 reflection and save browser QA"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            git push origin HEAD:refs/heads/g1/m1-final-testing-clarification
+            git push origin "HEAD:$env:GITHUB_REF"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } elseif ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
