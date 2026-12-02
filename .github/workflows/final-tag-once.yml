@@ -34,8 +34,7 @@ jobs:
           test "$good" -ge 1
           bad="$(gh api "repos/$SLOTDROP_REPO/commits/$SLOTDROP_RELEASE_SHA/check-runs" --jq '[.check_runs[] | select(.status != "completed" or (.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral"))] | length')"
           test "$bad" -eq 0
-          existing="$(gh api "repos/$SLOTDROP_REPO/git/ref/tags/final-v1.0" --jq '.object.sha' 2>/dev/null || true)"
-          if [ -n "$existing" ]; then
+          if existing="$(gh api "repos/$SLOTDROP_REPO/git/ref/tags/final-v1.0" --jq '.object.sha' 2>/dev/null)"; then
             test "$existing" = "$SLOTDROP_RELEASE_SHA"
             echo "The existing final-v1.0 already matches reviewed main."
           else
