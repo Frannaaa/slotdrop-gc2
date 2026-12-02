@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-02T13:36:10.984Z",
-  "sourceCommit": "55003ad10d68ab6c523560efb37101585a22583f",
+  "checkedAt": "2026-12-02T14:03:43.422Z",
+  "sourceCommit": "040725c92852544a823c25eae59f986c8a569b8c",
   "environment": "Actual Chromium, HTTP routes and a disposable fixture; no deployed writes",
   "checks": [
     {

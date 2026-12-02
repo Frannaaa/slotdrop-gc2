@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-02T13:36:14.517Z",
-  "sourceBaseCommit": "55003ad10d68ab6c523560efb37101585a22583f",
+  "checkedAt": "2026-12-02T14:03:47.608Z",
+  "sourceBaseCommit": "040725c92852544a823c25eae59f986c8a569b8c",
   "environment": "Disposable local database and actual HTTP routes; not a deployed release",
   "node": "v22.23.5",
   "backendReady": true,
@@ -27,7 +27,7 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "d6bb2106-089e-4e80-80a2-1e3cb59ea934",
+        "requestId": "8cc3e124-c086-44a4-85a3-faf92adbaf91",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
@@ -37,7 +37,7 @@
       },
       "status": 201,
       "body": {
-        "id": "46a07cb5-f7be-419f-9949-ca067da934a0",
+        "id": "47f11698-d10a-4d41-90a4-ac0e5c9f5de1",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
@@ -55,7 +55,7 @@
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
         "holdId": null,
-        "createdAt": "2026-12-02T13:36:14.547Z"
+        "createdAt": "2026-12-02T14:03:47.647Z"
       }
     },
     {
@@ -74,14 +74,14 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "discountPercent": 14.5,
-        "quotedAt": "2026-12-02T13:36:14.509Z"
+        "quotedAt": "2026-12-02T14:03:47.597Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "986557f8-d5f6-4ece-a832-86e8ee0f251f",
+        "requestId": "9adb2afc-1bb0-42f4-a6ae-45b5f94f2c1e",
         "slotId": 1,
         "quantity": 2,
         "customerName": "Final rehearsal fixture",
@@ -91,7 +91,7 @@
       },
       "status": 201,
       "body": {
-        "id": "4e571be7-a8dc-4f23-83a9-70ede7e3cd68",
+        "id": "987656a8-f268-41b5-8d13-0e0ff6bf1405",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
@@ -109,15 +109,15 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-12-02T13:36:14.568Z"
+        "createdAt": "2026-12-02T14:03:47.674Z"
       }
     },
     {
       "method": "GET",
-      "path": "/api/bookings/4e571be7-a8dc-4f23-83a9-70ede7e3cd68",
+      "path": "/api/bookings/987656a8-f268-41b5-8d13-0e0ff6bf1405",
       "status": 200,
       "body": {
-        "id": "4e571be7-a8dc-4f23-83a9-70ede7e3cd68",
+        "id": "987656a8-f268-41b5-8d13-0e0ff6bf1405",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
@@ -135,14 +135,14 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-12-02T13:36:14.568Z"
+        "createdAt": "2026-12-02T14:03:47.674Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "986557f8-d5f6-4ece-a832-86e8ee0f251f",
+        "requestId": "9adb2afc-1bb0-42f4-a6ae-45b5f94f2c1e",
         "slotId": 1,
         "quantity": 2,
         "customerName": "Final rehearsal fixture",
@@ -152,7 +152,7 @@
       },
       "status": 200,
       "body": {
-        "id": "4e571be7-a8dc-4f23-83a9-70ede7e3cd68",
+        "id": "987656a8-f268-41b5-8d13-0e0ff6bf1405",
         "slotId": 1,
         "quantity": 2,
         "paymentMethod": "mock_card",
@@ -170,7 +170,7 @@
         "platformFeeCentavos": 51300,
         "providerPayoutCentavos": 461700,
         "holdId": null,
-        "createdAt": "2026-12-02T13:36:14.568Z"
+        "createdAt": "2026-12-02T14:03:47.674Z"
       }
     },
     {
@@ -179,7 +179,7 @@
       "status": 200,
       "body": [
         {
-          "id": "4e571be7-a8dc-4f23-83a9-70ede7e3cd68",
+          "id": "987656a8-f268-41b5-8d13-0e0ff6bf1405",
           "slotId": 1,
           "quantity": 2,
           "status": "confirmed",
@@ -192,12 +192,12 @@
           "totalPriceCentavos": 513000,
           "platformFeeCentavos": 51300,
           "providerPayoutCentavos": 461700,
-          "createdAt": "2026-12-02T13:36:14.568Z",
+          "createdAt": "2026-12-02T14:03:47.674Z",
           "serviceName": "Beginner Mug Handbuilding",
           "providerName": "Demo Clay Corner"
         },
         {
-          "id": "46a07cb5-f7be-419f-9949-ca067da934a0",
+          "id": "47f11698-d10a-4d41-90a4-ac0e5c9f5de1",
           "slotId": 1,
           "quantity": 1,
           "status": "confirmed",
@@ -210,7 +210,7 @@
           "totalPriceCentavos": 270000,
           "platformFeeCentavos": 27000,
           "providerPayoutCentavos": 243000,
-          "createdAt": "2026-12-02T13:36:14.547Z",
+          "createdAt": "2026-12-02T14:03:47.647Z",
           "serviceName": "Beginner Mug Handbuilding",
           "providerName": "Demo Clay Corner"
         }
@@ -236,18 +236,18 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "6152c2be-602a-49bd-a859-447aa10bb95f",
+        "requestId": "57405d97-58ec-4a93-bf0a-ebea8421705d",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "334b3a19-cf4c-4200-bba1-684f0362b7b6",
+        "id": "84e34785-e9c8-4296-8c1e-05e199052b47",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-12-02T13:46:14.509Z",
-        "serverNow": "2026-12-02T13:36:14.509Z",
+        "expiresAt": "2026-12-02T14:13:47.597Z",
+        "serverNow": "2026-12-02T14:03:47.597Z",
         "remainingSeats": 0
       }
     },
@@ -255,7 +255,7 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "663a7777-b7ad-41ea-b37f-d0c5835fd566",
+        "requestId": "125755cb-f5f0-49b4-a822-87e6a1d6e14b",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
@@ -289,15 +289,15 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/holds/334b3a19-cf4c-4200-bba1-684f0362b7b6",
+      "path": "/api/holds/84e34785-e9c8-4296-8c1e-05e199052b47",
       "status": 200,
       "body": {
-        "id": "334b3a19-cf4c-4200-bba1-684f0362b7b6",
+        "id": "84e34785-e9c8-4296-8c1e-05e199052b47",
         "slotId": 1,
         "quantity": 1,
         "status": "released",
-        "expiresAt": "2026-12-02T13:46:14.509Z",
-        "serverNow": "2026-12-02T13:36:14.509Z",
+        "expiresAt": "2026-12-02T14:13:47.597Z",
+        "serverNow": "2026-12-02T14:03:47.597Z",
         "remainingSeats": 1
       }
     },
@@ -305,32 +305,32 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "9187ea71-c048-4b6b-8c72-590ad5d27b2b",
+        "requestId": "d1f1a700-ebfb-4840-9014-ae9b2ad8fcb2",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "055b2294-e540-4905-aba5-85b922649cb1",
+        "id": "283203a0-0315-480f-ae39-b09fee5de68a",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-12-02T13:46:14.509Z",
-        "serverNow": "2026-12-02T13:36:14.509Z",
+        "expiresAt": "2026-12-02T14:13:47.597Z",
+        "serverNow": "2026-12-02T14:03:47.597Z",
         "remainingSeats": 0
       }
     },
     {
       "method": "GET",
-      "path": "/api/holds/055b2294-e540-4905-aba5-85b922649cb1",
+      "path": "/api/holds/283203a0-0315-480f-ae39-b09fee5de68a",
       "status": 200,
       "body": {
-        "id": "055b2294-e540-4905-aba5-85b922649cb1",
+        "id": "283203a0-0315-480f-ae39-b09fee5de68a",
         "slotId": 1,
         "quantity": 1,
         "status": "expired",
-        "expiresAt": "2026-12-02T13:46:14.509Z",
-        "serverNow": "2026-12-02T13:46:14.509Z",
+        "expiresAt": "2026-12-02T14:13:47.597Z",
+        "serverNow": "2026-12-02T14:13:47.597Z",
         "remainingSeats": 1
       }
     },
@@ -338,24 +338,24 @@
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "a0980b29-3f3f-4620-8aca-bb3061020be9",
+        "requestId": "c4bfea64-c2d1-4c99-bad5-b825090c9e74",
         "slotId": 1,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "e659be31-a827-42bf-b9d3-98c8fc74c28a",
+        "id": "65577d14-fc58-41e1-ab81-8300c528a2dd",
         "slotId": 1,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-12-02T13:56:14.509Z",
-        "serverNow": "2026-12-02T13:46:14.509Z",
+        "expiresAt": "2026-12-02T14:23:47.597Z",
+        "serverNow": "2026-12-02T14:13:47.597Z",
         "remainingSeats": 0
       }
     },
     {
       "method": "GET",
-      "path": "/api/pricing/quote?slotId=1&quantity=1&holdId=e659be31-a827-42bf-b9d3-98c8fc74c28a",
+      "path": "/api/pricing/quote?slotId=1&quantity=1&holdId=65577d14-fc58-41e1-ab81-8300c528a2dd",
       "status": 200,
       "body": {
         "slotId": 1,
@@ -369,14 +369,14 @@
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
         "discountPercent": 10,
-        "quotedAt": "2026-12-02T13:46:14.509Z",
-        "holdId": "e659be31-a827-42bf-b9d3-98c8fc74c28a",
-        "holdExpiresAt": "2026-12-02T13:56:14.509Z"
+        "quotedAt": "2026-12-02T14:13:47.597Z",
+        "holdId": "65577d14-fc58-41e1-ab81-8300c528a2dd",
+        "holdExpiresAt": "2026-12-02T14:23:47.597Z"
       }
     },
     {
       "method": "GET",
-      "path": "/api/pricing/quote?slotId=2&quantity=1&holdId=e659be31-a827-42bf-b9d3-98c8fc74c28a",
+      "path": "/api/pricing/quote?slotId=2&quantity=1&holdId=65577d14-fc58-41e1-ab81-8300c528a2dd",
       "status": 409,
       "body": {
         "error": {
@@ -389,18 +389,18 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "a1746b03-4791-4452-9500-f5a28d76ba56",
+        "requestId": "12267b7c-514c-4c59-a512-767ad8909883",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 270000,
-        "holdId": "e659be31-a827-42bf-b9d3-98c8fc74c28a"
+        "holdId": "65577d14-fc58-41e1-ab81-8300c528a2dd"
       },
       "status": 201,
       "body": {
-        "id": "4d26cbc2-04f9-4949-9f9f-9b53d45a7564",
+        "id": "eaefd6a4-4507-4953-baf1-25d56b178151",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
@@ -417,8 +417,8 @@
         "totalPriceCentavos": 270000,
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
-        "holdId": "e659be31-a827-42bf-b9d3-98c8fc74c28a",
-        "createdAt": "2026-12-02T13:36:14.637Z"
+        "holdId": "65577d14-fc58-41e1-ab81-8300c528a2dd",
+        "createdAt": "2026-12-02T14:03:47.766Z"
       }
     },
     {
@@ -466,7 +466,7 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/holds/e659be31-a827-42bf-b9d3-98c8fc74c28a",
+      "path": "/api/holds/65577d14-fc58-41e1-ab81-8300c528a2dd",
       "status": 409,
       "body": {
         "error": {
@@ -479,18 +479,18 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "a1746b03-4791-4452-9500-f5a28d76ba56",
+        "requestId": "12267b7c-514c-4c59-a512-767ad8909883",
         "slotId": 1,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 270000,
-        "holdId": "e659be31-a827-42bf-b9d3-98c8fc74c28a"
+        "holdId": "65577d14-fc58-41e1-ab81-8300c528a2dd"
       },
       "status": 200,
       "body": {
-        "id": "4d26cbc2-04f9-4949-9f9f-9b53d45a7564",
+        "id": "eaefd6a4-4507-4953-baf1-25d56b178151",
         "slotId": 1,
         "quantity": 1,
         "paymentMethod": "mock_card",
@@ -507,26 +507,26 @@
         "totalPriceCentavos": 270000,
         "platformFeeCentavos": 27000,
         "providerPayoutCentavos": 243000,
-        "holdId": "e659be31-a827-42bf-b9d3-98c8fc74c28a",
-        "createdAt": "2026-12-02T13:36:14.637Z"
+        "holdId": "65577d14-fc58-41e1-ab81-8300c528a2dd",
+        "createdAt": "2026-12-02T14:03:47.766Z"
       }
     },
     {
       "method": "POST",
       "path": "/api/holds",
       "request": {
-        "requestId": "938a3c63-4cff-4ecc-8c6b-84d1dc6eb1c3",
+        "requestId": "e4adaded-1eb1-4eef-a34b-c679b21e7b19",
         "slotId": 2,
         "quantity": 1
       },
       "status": 201,
       "body": {
-        "id": "b759b159-664e-4a28-b9a0-07ead1b121a5",
+        "id": "37c79adb-b2a8-45fd-995e-0e2627424cd5",
         "slotId": 2,
         "quantity": 1,
         "status": "active",
-        "expiresAt": "2026-12-02T14:06:14.509Z",
-        "serverNow": "2026-12-02T13:56:14.509Z",
+        "expiresAt": "2026-12-02T14:33:47.597Z",
+        "serverNow": "2026-12-02T14:23:47.597Z",
         "remainingSeats": 5
       }
     },
@@ -534,14 +534,14 @@
       "method": "POST",
       "path": "/api/bookings",
       "request": {
-        "requestId": "03838521-59f9-4ab4-80c2-a3076d9951d0",
+        "requestId": "943944ac-756c-4e5c-ac2f-8713d7c8103b",
         "slotId": 2,
         "quantity": 1,
         "customerName": "Final rehearsal fixture",
         "customerEmail": "final-rehearsal@example.com",
         "paymentMethod": "mock_card",
         "expectedTotalCentavos": 95000,
-        "holdId": "b759b159-664e-4a28-b9a0-07ead1b121a5"
+        "holdId": "37c79adb-b2a8-45fd-995e-0e2627424cd5"
       },
       "status": 409,
       "body": {
@@ -574,8 +574,8 @@
     },
     "totalBookingValueCentavos": 783000,
     "receiptIds": [
-      "46a07cb5-f7be-419f-9949-ca067da934a0",
-      "4e571be7-a8dc-4f23-83a9-70ede7e3cd68"
+      "47f11698-d10a-4d41-90a4-ac0e5c9f5de1",
+      "987656a8-f268-41b5-8d13-0e0ff6bf1405"
     ],
     "remainingSeats": 1,
     "capacity": 4

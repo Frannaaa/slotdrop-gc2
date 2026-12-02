@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-02T13:35:52.016Z",
-  "sourceCommit": "55003ad10d68ab6c523560efb37101585a22583f",
+  "checkedAt": "2026-12-02T14:03:14.438Z",
+  "sourceCommit": "040725c92852544a823c25eae59f986c8a569b8c",
   "environment": "Actual Chromium, HTTP routes and disposable PGlite/PostgreSQL fixtures. Controlled server clock for expiry; no deployed writes.",
   "checks": [
     {
       "name": "Full Browse flow, five-field handoff, own-held zero availability and duplicate Confirm",
       "status": "passed",
-      "holdId": "5dc8fed9-30b7-4576-b4a9-7b397fa7a5b0",
-      "receiptId": "b555bfdc-628c-49d9-967f-3d9f770cb420",
+      "holdId": "df788193-3154-4f3c-ba43-97b23bc0bc4c",
+      "receiptId": "70477e48-bd33-4f9a-b50a-f1ffa8212ad2",
       "bookings": 1,
       "bookingPosts": 1,
       "publicSeatsWhileHeld": 0
@@ -23,8 +23,8 @@
     {
       "name": "Checkout refresh ignores forged URL clocks and creates no second hold",
       "status": "passed",
-      "holdId": "4a340bd0-6a0d-45fa-be9c-c068c0192dcc",
-      "expiresAt": "2026-12-02T13:45:55.867Z",
+      "holdId": "b7db35fc-4235-4b69-8881-25b4706cac95",
+      "expiresAt": "2026-12-02T14:13:19.275Z",
       "holdRows": 1
     },
     {
@@ -35,10 +35,18 @@
       "bookings": 0
     },
     {
+      "name": "A rate-limited retry after a lost hold response keeps one reservation identity",
+      "status": "passed",
+      "attempts": 3,
+      "holdRows": 1,
+      "identicalRequest": true,
+      "bookings": 0
+    },
+    {
       "name": "Back restores the same hold; Change seats releases it before another hold",
       "status": "passed",
-      "releasedHoldId": "c9b66716-1ccc-40cc-bee5-9106375b6713",
-      "activeHoldId": "6c46616e-2068-4a68-9c04-85fed81cbfcd",
+      "releasedHoldId": "e1cfddcb-d723-4b08-b169-f6ecc87e5af2",
+      "activeHoldId": "b5cd2fff-5979-4db0-abd9-0f9676aeb7ac",
       "bookings": 0
     },
     {
@@ -56,7 +64,7 @@
     {
       "name": "Lost booking response, Refresh and later expiry recover the original receipt",
       "status": "passed",
-      "holdId": "84f91d95-b526-45bf-80e2-6b185b575f60",
+      "holdId": "e6d3e277-9578-4196-88ec-0c130e043d6c",
       "bookings": 1,
       "identicalRequest": true
     },
@@ -72,7 +80,7 @@
       "status": "passed",
       "legacyQuoteLoaded": true,
       "wrongHoldRefused": true,
-      "holdId": "6a2750c5-b239-402d-b4de-34b9c74c2cf6",
+      "holdId": "7ec89388-4677-4350-9107-8ba42d0b7529",
       "bookings": 0
     },
     {
@@ -82,6 +90,6 @@
       "bookings": 1
     }
   ],
-  "passed": 10,
+  "passed": 11,
   "failed": 0
 }

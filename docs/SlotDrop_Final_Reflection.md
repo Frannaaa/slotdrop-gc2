@@ -1,6 +1,6 @@
 # SlotDrop: Group Reflection
 
-ITMGT 45.03, Group 1 | Updated 2 December 2026
+ITMGT 45.03, Group 3 | Updated 2 December 2026
 
 ## 1. What we improved, and why
 
