@@ -52,6 +52,10 @@ npm run demo
 
 Open [Home](http://localhost:3000/) or [Owner](http://localhost:3000/owner.html). The demo keeps its PGlite data in `.local-data/`. Run `npm run check`, `npm test` and `npm run check:sql` to check code, API behavior and schema constraints.
 
+Owner lists reusable practice offers and upcoming dates first. Choose **Edit offer**, change the price, buddy price, released seats or dated booking deadline, then **Save session changes**. The saved offer stays selected. If the offer price drops below its existing buddy price, lower or clear the buddy price too. Past sessions are read-only under **Show past sessions**.
+
+For another classroom run, choose **Reset demo bookings** under **Your bookings**, review the seat counts, then **Confirm reset**. It cancels only the previewed demo bookings and releases the previewed active holds, refreshing availability and metrics. Saved receipt IDs and amounts remain visible. New bookings made after the preview are kept; retrying the same preview cannot cancel them. A reset does not reopen expired sessions, change allocations or process refunds. `npm run demo` enables this control; other servers require `DEMO_RESET_ENABLED=true`. This public Owner workspace and its reset control are for simulated data only.
+
 ## PostgreSQL and deployment
 
 For a new PostgreSQL course database, set `DATABASE_URL`, `NODE_ENV=production` and `PORT` through the host environment or a local `.env`. Copy [`.env.example`](.env.example) for the variable names. Keep the filled file out of Git and leave database TLS verification enabled. `TEST_DATABASE_URL` optionally points the test suite at a disposable PostgreSQL test database.

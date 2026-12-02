@@ -28,5 +28,5 @@ try {
   await database.close();
   throw error;
 }
-const server = createApp({ db }).listen(port, () => console.log('SlotDrop local course demo: http://localhost:' + port));
+const server = createApp({ db, demoResetEnabled: true }).listen(port, () => console.log('SlotDrop local course demo: http://localhost:' + port));
 for (const signal of ['SIGINT','SIGTERM']) process.once(signal, () => server.close(async () => { await database.close(); process.exit(0); }));

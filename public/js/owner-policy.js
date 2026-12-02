@@ -35,11 +35,19 @@ export function changedOfferFields(values, original) {
     Object.entries(values).filter(([key, value]) => value !== original[key]),
   );
 }
+export function ownerSessionOrder(slots, now = Date.now()) {
+  // Reusable practice offers and upcoming dates precede the historical archive.
+  const rank = slot => slot.startsAt === null ? 0 : Date.parse(slot.startsAt) > now ? 1 : 2;
+  return [...slots].sort((a, b) => rank(a) - rank(b) ||
+    (rank(a) === 2 ? Date.parse(b.startsAt) - Date.parse(a.startsAt) : 0) ||
+    (rank(a) === 1 ? Date.parse(a.startsAt) - Date.parse(b.startsAt) : 0) || a.id - b.id);
+}
 export function salesState(slot, now = Date.now(), discoveryHours) {
   if (slot.status === "cancelled")
     return { label: "Cancelled", canResume: false };
   if (Date.parse(slot.startsAt) <= now)
-    return { label: "Session started", canResume: false };
+    return { label: "Session started", canResume: false,
+      help: "Past sessions are read-only. Create a new session for a new date." };
   if (Date.parse(slot.bookingClosesAt) <= now)
     return {
       label: "Bookings closed",

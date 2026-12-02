@@ -122,6 +122,16 @@ An identical normalized retry returns its original receipt with 200, even after 
 
 ## Saved receipts and metrics
 
+### Optional classroom reset
+
+`GET /api/owner/catalog` includes `demoResetEnabled`. This is false unless explicitly configured with `DEMO_RESET_ENABLED=true` or started through `npm run demo`.
+
+`GET /api/owner/reset-bookings` returns `{bookingIds,holdIds,bookedSeats,heldSeats,hasMore}` with `Cache-Control: no-store`. It previews up to 200 confirmed bookings and 200 active, unexpired holds. If `hasMore`, confirm this batch and preview again. No contact fields or retry keys are exposed.
+
+`POST /api/owner/reset-bookings` accepts exactly `{bookingIds,holdIds,confirmation:"RESET DEMO BOOKINGS"}`. IDs must be distinct UUIDs within each list, at most 200 per list. The transaction locks affected slots in ascending order, cancels only listed confirmed bookings, releases only listed active holds, and returns `{cancelledBookings,releasedHolds,restoredSeats}`. Retrying this exact body is safe: records created later are untouched. Holds converted after the preview keep their new bookings. Existing converted-hold links, receipt amounts, dates, prices and allocations remain intact. Availability and confirmed-only metrics recalculate normally.
+
+Disabled mode returns 403 `DEMO_RESET_DISABLED`; cross-site mutation attempts return 403 `RESET_ORIGIN_REJECTED`; invalid bodies return 400. Reset does not reopen expired/cancelled sessions and does not perform a real cancellation or refund. The app's public, unauthenticated Owner interface is suitable only for course demo data.
+
 Public POST /api/bookings responses and GET /api/bookings/:id return an explicit saved receipt: id, slotId, quantity, paymentMethod, status, sessionStartsAt, originalUnitPriceCentavos, offerUnitPriceCentavos, unitPriceCentavos, pricingType, commissionBasisPoints, totalPriceCentavos, platformFeeCentavos, providerPayoutCentavos, createdAt, serviceName and providerName. Customer names/emails and requestId remain stored internally for validation and retry matching, but are omitted from all public booking responses. A public owner-list ID must not reveal contacts through receipt readback. Confirmation displays the booking reference and saved activity/amounts, without a guest-name field. Clients retain the retry key they generated; they never recover it from a public receipt.
 
 Metrics use confirmed bookings only:

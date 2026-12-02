@@ -1,10 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { ownerSessionOrder } from '../public/js/owner-policy.js';
 import {
   cutoffGuidance,
   cutoffRequestValue,
   salesState,
 } from "../public/js/owner-policy.js";
+test('Owner puts editable practice and upcoming offers before past sessions without mutating the catalog', () => {
+  const now = Date.parse('2026-12-02T10:00:00Z');
+  const slots = [
+    {id:1,startsAt:'2026-11-01T00:00:00Z'}, {id:2,startsAt:'2026-12-04T00:00:00Z'},
+    {id:3,startsAt:null}, {id:4,startsAt:'2026-12-03T00:00:00Z'},
+    {id:5,startsAt:'2026-12-02T09:00:00Z'},
+  ];
+  assert.deepEqual(ownerSessionOrder(slots,now).map(slot=>slot.id), [3,4,2,5,1]);
+  assert.deepEqual(slots.map(slot=>slot.id), [1,2,3,4,5]);
+});
 test("activity guidance updates while an explicit session deadline is preserved", () => {
   assert.match(cutoffGuidance(180, false), /180 minutes/);
   assert.equal(
